@@ -92,7 +92,7 @@ interface Step {
   lang: string;
   callsign: string;
   text: string;
-  expect: { status: string; feature_id?: string; heading_to?: string; track?: unknown };
+  expect: { status: string; feature_id?: string; heading_to?: string; track?: { n?: number } | null };
   choose?: string;
 }
 interface Scenario {
@@ -144,6 +144,16 @@ export function lastPositionOf(area: AreaId, c: Case): { lat: number; lon: numbe
   return { lat: f.lat, lon: f.lon };
 }
 
+/** A scenario whose steps carry state a single `from` cannot: tracks made by earlier steps. */
+export function stateful(sc: Scenario): boolean {
+  return sc.steps.some((s) => s.expect.track != null || /\btrack\s+\d+\b/i.test(s.text));
+}
+
+/** The clean audio of a step, in the same profile: preparation for a stateful scenario. */
+function cleanAudio(profile: string, scenario: string, step: string): string {
+  return join(degraded, profile, "clean", scenario, `${step}.wav`);
+}
+
 function one(value: string | string[] | undefined): string | null {
   if (value == null) return null;
   return Array.isArray(value) ? (value[0] ?? null) : value;
@@ -170,6 +180,7 @@ function expectedFor(step: Step, sc: Scenario, c: Case | undefined): RadioRecord
 
 export interface Reply {
   error?: string;
+  report_id?: string;
   transcript?: string;
   intent?: { relation?: string | null; distance_m?: number | null; direction?: string | null; confidence?: number } | null;
   resolution?: {
@@ -204,6 +215,34 @@ export async function sendReport(
   form.set("audio", input.audio, "clip.wav");
   const res = await fetch(`${baseUrl}/api/report`, { method: "POST", body: form });
   return (await res.json().catch(() => ({}))) as Reply;
+}
+
+/** Places the step's unit at the extraction case's `from`, as the command post does [243]. */
+async function placeUnit(code: string, area: AreaId, step: Step, c: Case | undefined): Promise<void> {
+  const from = c ? lastPositionOf(area, c) : null;
+  if (!from) return;
+  const placed = await post(`/api/sessions/${code}/units/position`, {
+    callsign: step.callsign,
+    lat: from.lat,
+    lon: from.lon,
+    radius_m: 40,
+  });
+  if (placed.status >= 300) throw new Error(`placing ${step.callsign} at ${c?.from?.feature} failed (${placed.status})`);
+}
+
+async function sendClip(code: string, area: AreaId, step: Step, seq: number, file: string): Promise<Reply> {
+  try {
+    return await sendReport(base, {
+      session: code,
+      area,
+      language: step.lang,
+      callsign: step.callsign,
+      seq,
+      audio: new Blob([readFileSync(file)], { type: "audio/wav" }),
+    });
+  } catch (err) {
+    return { error: err instanceof Error ? err.message : String(err) };
+  }
 }
 
 async function guard(): Promise<void> {
@@ -272,33 +311,27 @@ async function main(): Promise<void> {
       console.error(`skip ${plan.scenario}/${plan.step}: could not open a mission`);
       continue;
     }
-    // The case's `from` is the observer's position the expected outcome was derived from. A session
-    // report uses the unit's position in the mission log, so place it there first, as the command
-    // post does [243]. A 40 m circle is what lastPositionFor() uses.
+    // A stateful scenario is replayed in one mission: the steps before this clip set up its tracks
+    // and position, from their clean audio, and are not scored. Only this clip gets the condition.
     const c = cs.get(`${sc.area}:${normText(step.text)}`);
-    const from = c ? lastPositionOf(sc.area, c) : null;
-    if (from) {
-      const placed = await post(`/api/sessions/${code}/units/position`, {
-        callsign: step.callsign,
-        lat: from.lat,
-        lon: from.lon,
-        radius_m: 40,
-      });
-      if (placed.status >= 300) {
-        await fetch(`${base}/api/sessions/${code}`, { method: "DELETE" }).catch(() => {});
-        throw new Error(`${plan.scenario}/${plan.step}: placing the unit at ${c?.from?.feature} failed (${placed.status})`);
-      }
-    }
+    const index = sc.steps.findIndex((s) => s.id === step.id);
+    const prep = stateful(sc) ? sc.steps.slice(0, index) : [];
     let reply: Reply = {};
     try {
-      reply = await sendReport(base, {
-        session: code,
-        area: sc.area,
-        language: step.lang,
-        callsign: step.callsign,
-        seq: 1,
-        audio: new Blob([readFileSync(plan.file)], { type: "audio/wav" }),
-      });
+      for (const [i, p] of prep.entries()) {
+        const pc = cs.get(`${sc.area}:${normText(p.text)}`);
+        await placeUnit(code, sc.area, p, pc);
+        const prepped = await sendClip(code, sc.area, p, i + 1, cleanAudio(plan.profile, sc.id, p.id));
+        if (prepped.error) console.error(`prep ${plan.scenario}/${p.id}: ${prepped.error}`);
+        // A question the scenario itself answers with `choose`: the command post taps it, so the
+        // next step has the track or place the script expects. Only for preparation, never scored.
+        if (!prepped.error && p.choose && prepped.resolution?.status === "ambiguous" && prepped.report_id) {
+          const answer = await post("/api/answer", { session: code, report: prepped.report_id, choice: p.choose, by: "CP" });
+          if (answer.status >= 300) console.error(`prep ${plan.scenario}/${p.id}: answer failed (${answer.status})`);
+        }
+      }
+      await placeUnit(code, sc.area, step, c);
+      reply = await sendClip(code, sc.area, step, prep.length + 1, plan.file);
     } catch (err) {
       reply = { error: err instanceof Error ? err.message : String(err) };
     }

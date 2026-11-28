@@ -1,6 +1,6 @@
 import { createServer } from "node:http";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { lastPositionOf, sendReport } from "../scripts/eval-radio";
+import { lastPositionOf, sendReport, stateful } from "../scripts/eval-radio";
 
 let base = "";
 let server: ReturnType<typeof createServer>;
@@ -37,6 +37,13 @@ afterAll(async () => {
 });
 
 describe("radio harness client", () => {
+  it("replays only a scenario whose steps carry track state", () => {
+    const step = { id: "t1", lang: "en", callsign: "ALPHA 1", text: "I'm here.", expect: { status: "resolved" as const } };
+    expect(stateful({ id: "plain", area: "vincennes", steps: [step] })).toBe(false);
+    expect(stateful({ id: "tracks", area: "vincennes", steps: [step, { ...step, id: "t2", text: "Track 1 moved." }] })).toBe(true);
+    expect(stateful({ id: "tracks", area: "vincennes", steps: [step, { ...step, id: "t2", expect: { status: "resolved" as const, track: { n: 1 } } }] })).toBe(true);
+  });
+
   it("turns a case's from into the observer's point", () => {
     const base = { area: "vincennes" as const, text: "Je suis devant la mairie.", expect: {} };
     expect(lastPositionOf("vincennes", { ...base, id: "s-v4", from: { feature: "way/83816816" } })).toEqual({ lat: 48.84765, lon: 2.43977 });
