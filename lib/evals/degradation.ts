@@ -230,6 +230,48 @@ export function isNoiseFile(path: string): boolean {
 }
 
 /** A 16-bit mono WAV, so the harness reads the same format for every condition. */
+/** One second-order Butterworth section, direct form I. */
+function biquad(samples: Float32Array, b0: number, b1: number, b2: number, a1: number, a2: number): Float32Array {
+  const out = new Float32Array(samples.length);
+  let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+  for (let i = 0; i < samples.length; i++) {
+    const x = samples[i];
+    const y = b0 * x + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2;
+    out[i] = y;
+    x2 = x1; x1 = x; y2 = y1; y1 = y;
+  }
+  return out;
+}
+
+function highpass(samples: Float32Array, rate: number, cutoff: number): Float32Array {
+  const w0 = (2 * Math.PI * cutoff) / rate;
+  const cos = Math.cos(w0);
+  const alpha = Math.sin(w0) / (2 * Math.SQRT1_2);
+  const a0 = 1 + alpha;
+  return biquad(samples, (1 + cos) / 2 / a0, -(1 + cos) / a0, (1 + cos) / 2 / a0, (-2 * cos) / a0, (1 - alpha) / a0);
+}
+
+function lowpass(samples: Float32Array, rate: number, cutoff: number): Float32Array {
+  const w0 = (2 * Math.PI * cutoff) / rate;
+  const cos = Math.cos(w0);
+  const alpha = Math.sin(w0) / (2 * Math.SQRT1_2);
+  const a0 = 1 + alpha;
+  return biquad(samples, (1 - cos) / 2 / a0, (1 - cos) / a0, (1 - cos) / 2 / a0, (-2 * cos) / a0, (1 - alpha) / a0);
+}
+
+/**
+ * 300-3400 Hz telephone band, 7 cascaded second-order Butterworth sections each side (14th
+ * order). A fourth-order Butterworth is only -6.7 dB at 5 kHz with a 3.4 kHz corner; the
+ * benchmark's test asks for at least -20 dB, so the cascade is steeper.
+ */
+export const BANDPASS_STAGES = 7;
+export function bandpassPcm(pcm: Pcm): Pcm {
+  let samples: Float32Array = pcm.samples.slice();
+  for (let i = 0; i < BANDPASS_STAGES; i++) samples = highpass(samples, pcm.sampleRate, 300);
+  for (let i = 0; i < BANDPASS_STAGES; i++) samples = lowpass(samples, pcm.sampleRate, 3400);
+  return { sampleRate: pcm.sampleRate, samples };
+}
+
 export function writeWav16(pcm: Pcm): Uint8Array {
   const n = pcm.samples.length;
   const data = new Uint8Array(44 + n * 2);

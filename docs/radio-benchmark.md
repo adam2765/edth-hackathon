@@ -29,18 +29,21 @@ Two profiles are produced and reported separately:
 
 | profile | Chain | Codec |
 |---|---|---|
-| `analog` | 300–3400 Hz passband, noise 20/10/5/0 dB, +12 dB clipping, 50–200 ms dropouts | none |
-| `digital` | the same chain, plus Opus 6 kbps | Opus 6 kbps |
+| `analog` | effect (noise, clipping or dropouts) → 300–3400 Hz channel → output | none |
+| `digital` | the same effect → channel, then Opus 6 kbps last | Opus 6 kbps |
+| `digital/opus_6k` | clean → Opus 6 kbps, no channel filter (isolated reference) | Opus 6 kbps |
 
 `resample_8k` is a diagnostic condition available with `--conditions resample_8k`; it is not part
-of either default profile. Opus in the digital profile resamples to 8 kHz itself.
+of either default profile. Opus in the digital profile resamples to 8 kHz itself. A fourth-order
+Butterworth at 3.4 kHz is only -6.7 dB at 5 kHz and -19.1 dB at 100 Hz, so it cannot meet the
+benchmark's -20 dB test; the channel uses 7 cascaded second-order sections (14th order).
 
 ## Conditions
 
 | id | What it does |
 |---|---|
 | `resample_8k` | Resample to 8 kHz, mono, 16-bit |
-| `bandpass_300_3400` | 300–3400 Hz passband, second-order high and low pass |
+| `bandpass_300_3400` | 300–3400 Hz channel alone, 14th-order Butterworth (7 cascaded 2nd-order sections) |
 | `opus_6k` | Opus at 6 kbps, voice mode, constant bitrate, decoded back to WAV |
 | `noise_20db` | Add noise at 20 dB SNR |
 | `noise_10db` | Add noise at 10 dB SNR |
@@ -49,8 +52,10 @@ of either default profile. Opus in the digital profile resamples to 8 kHz itself
 | `clip` | +12 dB then hard clip at full scale |
 | `dropout` | Two cuts of 50–200 ms, silent |
 
-The SNR is measured on the speech's active RMS: 20 ms frames within 25 dB of the loudest frame. The
-noise is scaled to that level; the mix keeps both signals if the peak would pass full scale. The
+The SNR target is set **before the channel filter**, on the speech's active RMS: 20 ms frames
+within 25 dB of the loudest frame. The noise is scaled to that level; the channel filter then
+changes the measured SNR, which is reported after the filter as well. A 0 dB target can come out
+above 0 dB after the filter when the drawn noise is mostly outside 300–3400 Hz. The
 same seed gives the same noise file, offset and dropout positions for the same clip, condition and
 profile. Changing the profile or the condition changes the draw, so each group is reproducible.
 
@@ -82,9 +87,15 @@ npm run degrade:audio -- --conditions noise_10db,opus_6k
 npm test -- tests/degradation.test.ts
 ```
 
-Output goes to `.data/radio/degraded/<profile>/<condition>/<scenario>/<step>.wav`; the clean copy
-is under `<profile>/clean/`. `.data/` is ignored. Do not commit noise or degraded audio: the repo is
-public.
+Output goes to:
+
+- `.data/radio/degraded/analog/<condition>/<scenario>/<step>.wav`;
+- `.data/radio/degraded/digital/with_opus6k/<condition>/<scenario>/<step>.wav`;
+- `.data/radio/degraded/digital/opus_6k/<scenario>/<step>.wav`.
+
+The clean copy is under `<profile>/clean/`. `.data/` is ignored. Do not commit noise or degraded
+audio: the repo is public. The noise file used for each clip is in
+`.data/radio/degraded/manifest.json`.
 
 ## Harness and metrics, step 2
 

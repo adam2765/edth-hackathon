@@ -46,23 +46,37 @@ interface Plan {
 
 function plans(): Plan[] {
   const out: Plan[] = [];
+  const add = (profile: string, group: string, condition: string, dir: string, label: string) => {
+    if (condition === "clean") return;
+    if (conditionFilter.size && !conditionFilter.has(condition) && !conditionFilter.has(label)) return;
+    for (const scenarioDir of readdirSync(dir, { withFileTypes: true }).filter((e) => e.isDirectory())) {
+      for (const stepFile of readdirSync(join(dir, scenarioDir.name)).filter((f) => f.endsWith(".wav"))) {
+        out.push({
+          profile,
+          condition: label,
+          scenario: scenarioDir.name,
+          step: stepFile.replace(/\.wav$/, ""),
+          file: join(dir, scenarioDir.name, stepFile),
+        });
+      }
+    }
+  };
   for (const profile of profiles) {
-    if (!existsSync(join(degraded, profile))) continue;
-    for (const conditionDir of readdirSync(join(degraded, profile), { withFileTypes: true }).filter((e) => e.isDirectory())) {
-      const condition = conditionDir.name;
-      if (condition === "clean") continue;
-      if (conditionFilter.size && !conditionFilter.has(condition)) continue;
-      for (const scenarioDir of readdirSync(join(degraded, profile, condition), { withFileTypes: true }).filter((e) => e.isDirectory())) {
-        for (const stepFile of readdirSync(join(degraded, profile, condition, scenarioDir.name)).filter((f) => f.endsWith(".wav"))) {
-          out.push({
-            profile,
-            condition,
-            scenario: scenarioDir.name,
-            step: stepFile.replace(/\.wav$/, ""),
-            file: join(degraded, profile, condition, scenarioDir.name, stepFile),
-          });
+    const base = join(degraded, profile);
+    if (!existsSync(base)) continue;
+    if (profile === "analog") {
+      for (const dir of readdirSync(base, { withFileTypes: true }).filter((e) => e.isDirectory())) {
+        add(profile, "", dir.name, join(base, dir.name), dir.name);
+      }
+    } else {
+      const withOpus = join(base, "with_opus6k");
+      if (existsSync(withOpus)) {
+        for (const dir of readdirSync(withOpus, { withFileTypes: true }).filter((e) => e.isDirectory())) {
+          add(profile, "with_opus6k", dir.name, join(withOpus, dir.name), `with_opus6k/${dir.name}`);
         }
       }
+      const isolated = join(base, "opus_6k");
+      if (existsSync(isolated)) add(profile, "", "opus_6k", isolated, "opus_6k");
     }
   }
   return out.sort((a, b) => a.profile.localeCompare(b.profile) || a.condition.localeCompare(b.condition) || a.scenario.localeCompare(b.scenario) || a.step.localeCompare(b.step));

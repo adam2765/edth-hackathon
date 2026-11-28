@@ -18,8 +18,8 @@ import {
   addNoiseAtSnr,
   applyClip,
   applyDropouts,
+  bandpassPcm,
   degradationSeed,
-  ffmpegBandpass,
   ffmpegNoiseBed,
   ffmpegOpusDecode,
   ffmpegOpusEncode,
@@ -95,8 +95,8 @@ function ffmpeg(args: string[]): void {
   if (p.status !== 0) throw new Error(`ffmpeg failed (${p.status}): ${p.stderr.split("\n").slice(-3).join(" ")}`);
 }
 
-function outPath(profile: DegradationProfile, condition: string, clip: Clip): string {
-  return join(outDir, profile, condition, clip.scenario, `${clip.step}.wav`);
+function outPath(profile: DegradationProfile, group: string, condition: string, clip: Clip): string {
+  return join(outDir, profile, group, condition, clip.scenario, `${clip.step}.wav`);
 }
 
 function writePcm(path: string, pcm: Pcm): void {
@@ -136,11 +136,12 @@ function main(): void {
 
   let written = 0;
   let totalConditions = 0;
+  const manifest: { profile: string; condition: string; scenario: string; step: string; file: string; noise: string | null }[] = [];
   for (const profile of profiles) {
     const chosen = profileConditions(profile, only);
     totalConditions += chosen.length;
     for (const clip of list) {
-      const clean = outPath(profile, "clean", clip);
+      const clean = outPath(profile, "", "clean", clip);
       if (dry) {
         console.log(`clean  ${relative(root, clean)}`);
       } else if (!existsSync(clean) || force) {
@@ -148,37 +149,58 @@ function main(): void {
         copyFileSync(clip.file, clean);
         written++;
       }
+      if (!dry) manifest.push({ profile, condition: "clean", scenario: clip.scenario, step: clip.step, file: relative(outDir, clean), noise: null });
       const speech = dry ? null : parseWav(readFileSync(clip.file));
       for (const condition of chosen) {
-        const target = outPath(profile, condition, clip);
+        const isolatedOpus = profile === "digital" && condition === "opus_6k";
+        const group = profile === "digital" && !isolatedOpus ? "with_opus6k" : "";
+        const target = outPath(profile, group, condition, clip);
         if (!dry && existsSync(target) && !force) continue;
         if (dry) {
-          console.log(`${profile}/${condition}  ${relative(root, target)}`);
+          console.log(`${profile}/${group ? `${group}/` : ""}${condition}  ${relative(root, target)}`);
           continue;
         }
         mkdirSync(join(target, ".."), { recursive: true });
-        if (condition === "resample_8k") ffmpeg(ffmpegResample8k(clip.file, target));
-        else if (condition === "bandpass_300_3400") ffmpeg(ffmpegBandpass(clip.file, target));
-        else if (condition === "opus_6k") {
-          const opus = join(workDir, "opus", profile, clip.scenario, `${clip.step}.opus`);
-          mkdirSync(join(opus, ".."), { recursive: true });
-          ffmpeg(ffmpegOpusEncode(clip.file, opus));
-          ffmpeg(ffmpegOpusDecode(opus, target));
-        } else if (condition === "clip") {
-          writePcm(target, applyClip(speech!));
-        } else if (condition === "dropout") {
-          writePcm(target, applyDropouts(speech!, rngFrom(degradationSeed(seed, profile, condition, clip.scenario, clip.step, "dropout"))));
-        } else {
-          const snr = Number(condition.replace("noise_", "").replace("db", ""));
-          const noise = pickNoiseFile(noiseFiles, seed, `${clip.scenario}/${clip.step}`);
-          const rng = rngFrom(seedFrom(seed, profile, clip.scenario, clip.step, "noise"));
-          writePcm(target, addNoiseAtSnr(speech!, bed(noise), snr, rng));
+        if (condition === "resample_8k") {
+          ffmpeg(ffmpegResample8k(clip.file, target));
+          manifest.push({ profile, condition, scenario: clip.scenario, step: clip.step, file: relative(outDir, target), noise: null });
+          written++;
+          continue;
         }
+        let processed = speech!;
+        let noiseFile: string | null = null;
+        if (condition.startsWith("noise_")) {
+          const snr = Number(condition.replace("noise_", "").replace("db", ""));
+          noiseFile = pickNoiseFile(noiseFiles, seed, `${profile}/${condition}/${clip.scenario}/${clip.step}`);
+          const rng = rngFrom(degradationSeed(seed, profile, condition, clip.scenario, clip.step, "noise"));
+          processed = addNoiseAtSnr(speech!, bed(noiseFile), snr, rng);
+        } else if (condition === "clip") {
+          processed = applyClip(speech!);
+        } else if (condition === "dropout") {
+          processed = applyDropouts(speech!, rngFrom(degradationSeed(seed, profile, condition, clip.scenario, clip.step, "dropout")));
+        }
+        // The channel filter comes after the effect; the isolated Opus condition has no filter.
+        if (!isolatedOpus) processed = bandpassPcm(processed);
+        if (profile === "digital" && !isolatedOpus) {
+          const temp = join(workDir, "opus", profile, condition, clip.scenario, `${clip.step}.wav`);
+          const opus = join(workDir, "opus", profile, condition, clip.scenario, `${clip.step}.opus`);
+          mkdirSync(join(temp, ".."), { recursive: true });
+          writePcm(temp, processed);
+          ffmpeg(ffmpegOpusEncode(temp, opus));
+          ffmpeg(ffmpegOpusDecode(opus, target));
+        } else {
+          writePcm(target, processed);
+        }
+        manifest.push({ profile, condition, scenario: clip.scenario, step: clip.step, file: relative(outDir, target), noise: noiseFile ? relative(noiseDir, noiseFile) : null });
         written++;
       }
     }
   }
-  console.log(`${dry ? "dry run: " : ""}${list.length} clips × ${profiles.join("+")}, ${totalConditions} conditions, ${written} files written to ${relative(root, outDir)}`);
+  if (!dry) {
+    mkdirSync(join(outDir, ".."), { recursive: true });
+    writeFileSync(join(outDir, "manifest.json"), JSON.stringify(manifest, null, 1) + "\n");
+  }
+  console.log(`${dry ? "dry run: " : ""}${list.length} clips x ${profiles.join("+")}, ${totalConditions} conditions, ${written} files written to ${relative(root, outDir)}`);
 }
 
 try {

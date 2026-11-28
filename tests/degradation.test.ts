@@ -5,6 +5,7 @@ import {
   addNoiseAtSnr,
   applyClip,
   applyDropouts,
+  bandpassPcm,
   DEFAULT_SEED,
   degradationSeed,
   DEGRADATIONS,
@@ -46,6 +47,19 @@ describe("WAV output", () => {
     expect(back.sampleRate).toBe(RATE);
     expect(back.samples.length).toBe(pcm.samples.length);
     for (let i = 0; i < 10; i++) expect(back.samples[i]).toBeCloseTo(pcm.samples[i], 3);
+  });
+});
+
+describe("channel filter", () => {
+  it("attenuates 100 Hz and 5 kHz by at least 20 dB and keeps 1 kHz", () => {
+    const gain = (f: number) => {
+      const pcm = { sampleRate: RATE, samples: new Float32Array(RATE).map((_, i) => 0.5 * Math.sin((2 * Math.PI * f * i) / RATE)) };
+      const out = bandpassPcm(pcm);
+      return 20 * Math.log10(rms(out.samples) / rms(pcm.samples));
+    };
+    expect(gain(100)).toBeLessThanOrEqual(-20);
+    expect(gain(5000)).toBeLessThanOrEqual(-20);
+    expect(Math.abs(gain(1000))).toBeLessThanOrEqual(1);
   });
 });
 
