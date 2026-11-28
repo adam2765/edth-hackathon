@@ -1,0 +1,194 @@
+/**
+ * Markdown for the radio benchmark. Pure: records in, text out. Every group shows its n, and a
+ * difference is only claimed when the two 95% intervals do not overlap; otherwise the report says
+ * "not distinguishable with n clips".
+ */
+import { distanceM } from "../geo/geo";
+import {
+  bootstrapQuantile,
+  fieldResults,
+  placement,
+  quantile,
+  wilson,
+  wordErrorRate,
+  type Field,
+  type Interval,
+  type RadioRecord,
+} from "./radio";
+
+export const SYNTHETIC_NOTE =
+  "The source clips are synthetic macOS voices: 15 English, 3 French and 11 Ukrainian. This benchmark measures the pipeline's robustness to degradation, not its performance on real radio speech.";
+
+export interface Group {
+  key: string;
+  profile: string;
+  condition: string;
+  n: number;
+  records: RadioRecord[];
+  wer: number;
+  wer_ci: Interval;
+  fields: Record<Field, { correct: number; total: number; rate: number; ci: Interval }>;
+  placement: { n: number; median_m: number; p90_m: number; median_ci: Interval; p90_ci: Interval };
+  risk: { placed: number; wrong: number; coverage: number; risk: number; questions: number };
+}
+
+function werOf(rows: RadioRecord[]): { errors: number; words: number; rate: number } {
+  let errors = 0;
+  let words = 0;
+  for (const r of rows) {
+    const w = wordErrorRate(r.reference, r.hypothesis);
+    errors += w.errors;
+    words += w.words;
+  }
+  return { errors, words, rate: words ? errors / words : 0 };
+}
+
+function werInterval(rows: RadioRecord[], seed: number): Interval {
+  if (!rows.length) return { lo: Number.NaN, hi: Number.NaN };
+  const rng = (() => {
+    let a = seed >>> 0;
+    return () => {
+      a = (a + 0x6d2b79f5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  })();
+  const samples: number[] = [];
+  for (let k = 0; k < 500; k++) {
+    let errors = 0;
+    let words = 0;
+    for (let i = 0; i < rows.length; i++) {
+      const r = rows[Math.floor(rng() * rows.length)];
+      const w = wordErrorRate(r.reference, r.hypothesis);
+      errors += w.errors;
+      words += w.words;
+    }
+    samples.push(words ? errors / words : 0);
+  }
+  return { lo: quantile(samples, 0.025), hi: quantile(samples, 0.975) };
+}
+
+export function groups(records: RadioRecord[]): Group[] {
+  const by = new Map<string, RadioRecord[]>();
+  for (const r of records) {
+    const key = `${r.profile}/${r.condition}`;
+    by.set(key, [...(by.get(key) ?? []), r]);
+  }
+  return [...by.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([key, rows]) => {
+      const [profile, condition] = key.split("/");
+      const wer = werOf(rows);
+      const p = placement(rows);
+      const errors = rows.map((r) => (r.expected.point && r.got.point ? distanceM(r.expected.point, r.got.point) : null)).filter((x): x is number => x != null);
+      const fields: Group["fields"] = {
+        place: { correct: 0, total: 0, rate: 0, ci: { lo: Number.NaN, hi: Number.NaN } },
+        relation: { correct: 0, total: 0, rate: 0, ci: { lo: Number.NaN, hi: Number.NaN } },
+        distance: { correct: 0, total: 0, rate: 0, ci: { lo: Number.NaN, hi: Number.NaN } },
+        bearing: { correct: 0, total: 0, rate: 0, ci: { lo: Number.NaN, hi: Number.NaN } },
+      };
+      for (const r of rows) {
+        const f = fieldResults(r);
+        for (const key of Object.keys(f) as Field[]) {
+          const value = f[key];
+          if (value == null) continue;
+          fields[key].total++;
+          if (value) fields[key].correct++;
+        }
+      }
+      for (const key of Object.keys(fields) as Field[]) {
+        const x = fields[key];
+        x.rate = x.total ? x.correct / x.total : 0;
+        x.ci = wilson(x.correct, x.total);
+      }
+      let placed = 0;
+      let wrong = 0;
+      for (const r of rows) {
+        if (r.got.status !== "resolved" || (!r.got.point && !r.got.feature_id && !r.got.heading_to)) continue;
+        placed++;
+        const want = r.expected.feature_id ?? r.expected.heading_to;
+        const got = r.expected.feature_id ? r.got.feature_id : r.got.heading_to;
+        if (want != null && got !== want) wrong++;
+      }
+      return {
+        key,
+        profile,
+        condition,
+        n: rows.length,
+        records: rows,
+        wer: wer.rate,
+        wer_ci: werInterval(rows, 20261128 + rows.length),
+        fields,
+        placement: {
+          n: errors.length,
+          median_m: p.median_m,
+          p90_m: p.p90_m,
+          median_ci: bootstrapQuantile(errors, 0.5),
+          p90_ci: bootstrapQuantile(errors, 0.9),
+        },
+        risk: {
+          placed,
+          wrong,
+          coverage: rows.length ? placed / rows.length : 0,
+          risk: placed ? wrong / placed : 0,
+          questions: rows.length ? (rows.length - placed) / rows.length : 0,
+        },
+      };
+    });
+}
+
+export function overlap(a: Interval, b: Interval): boolean {
+  if (!Number.isFinite(a.lo) || !Number.isFinite(b.lo)) return true;
+  return a.lo <= b.hi && b.lo <= a.hi;
+}
+
+const pct = (x: number) => (Number.isFinite(x) ? `${(100 * x).toFixed(0)}%` : "-");
+const num = (x: number) => (Number.isFinite(x) ? x.toFixed(1) : "-");
+const ci = (i: Interval, scale = 1) => (Number.isFinite(i.lo) ? `[${(scale * i.lo).toFixed(1)}-${(scale * i.hi).toFixed(1)}]` : "-");
+const ciPct = (i: Interval) => (Number.isFinite(i.lo) ? `[${(100 * i.lo).toFixed(0)}-${(100 * i.hi).toFixed(0)}]` : "-");
+
+/** The sentence for a comparison: only a non-overlapping interval earns a direction. */
+export function compareText(labelA: string, a: Interval, labelB: string, b: Interval, nA: number, nB: number): string {
+  if (overlap(a, b)) return `not distinguishable with n = ${nA} and ${nB} clips (non distinguable avec n clips)`;
+  const direction = a.lo > b.hi ? `${labelA} is higher than ${labelB}` : `${labelB} is higher than ${labelA}`;
+  return `${direction}: ${labelA} ${ciPct(a)} vs ${labelB} ${ciPct(b)} (n = ${nA} and ${nB})`;
+}
+
+export function buildReport(records: RadioRecord[], meta: { at: string; base?: string; note?: string }): string {
+  const gs = groups(records);
+  const lines: string[] = [];
+  lines.push("# Radio benchmark");
+  lines.push("");
+  lines.push(`Generated ${meta.at}${meta.base ? ` against ${meta.base}` : ""}.`);
+  lines.push("");
+  lines.push(SYNTHETIC_NOTE);
+  lines.push("");
+  lines.push("Every group shows its n. A difference is only named when the two 95% intervals do not overlap; otherwise the report says not distinguishable with n clips. A question is never counted as a placement.");
+  lines.push("");
+  lines.push("## Groups");
+  lines.push("");
+  lines.push("| profile / condition | n | WER | place | relation | distance | bearing | placement median (n) | placement p90 | 90% coverage | risk | questions |");
+  lines.push("|---|---|---|---|---|---|---|---|---|---|---|---|");
+  for (const g of gs) {
+    lines.push(
+      `| ${g.profile} / ${g.condition} | ${g.n} | ${pct(g.wer)} ${ciPct(g.wer_ci)} | ${pct(g.fields.place.rate)} (${g.fields.place.total}) ${ciPct(g.fields.place.ci)} | ${pct(g.fields.relation.rate)} (${g.fields.relation.total}) | ${pct(g.fields.distance.rate)} (${g.fields.distance.total}) | ${pct(g.fields.bearing.rate)} (${g.fields.bearing.total}) | ${num(g.placement.median_m)} m (${g.placement.n}) ${ci(g.placement.median_ci)} | ${num(g.placement.p90_m)} m ${ci(g.placement.p90_ci)} | ${pct(g.risk.coverage)} | ${pct(g.risk.risk)} | ${pct(g.risk.questions)} |`,
+    );
+  }
+  lines.push("");
+  lines.push("## Comparison");
+  lines.push("");
+  for (let i = 0; i < gs.length; i++) {
+    for (let j = i + 1; j < gs.length; j++) {
+      const a = gs[i];
+      const b = gs[j];
+      lines.push(`- ${a.key} vs ${b.key}: WER ${compareText(a.key, a.wer_ci, b.key, b.wer_ci, a.n, b.n)}; placement median ${compareText(a.key, a.placement.median_ci, b.key, b.placement.median_ci, a.placement.n, b.placement.n)}.`);
+    }
+  }
+  lines.push("");
+  lines.push("## Limits");
+  lines.push("");
+  lines.push("Synthetic macOS voices only; no real radio recording, microphone or channel. The noise and degradation are generated from the open sets and the fixed seed in `docs/radio-benchmark.md`. No conclusion for real voices follows.");
+  return lines.join("\n") + "\n";
+}

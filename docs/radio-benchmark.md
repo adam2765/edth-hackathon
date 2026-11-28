@@ -95,7 +95,9 @@ public.
   the share of questions; a question is never counted as a placement;
 - bootstrap intervals for the placement error and Wilson intervals for proportions.
 
-The two profiles are scored separately. The harness refuses to start when the degraded clips, the
+The generated report starts with the synthetic-voice note, shows n for every group, and only
+names a difference between two profiles or conditions when their 95% intervals do not overlap;
+otherwise it writes "not distinguishable with n clips". The two profiles are scored separately. The harness refuses to start when the degraded clips, the
 coordinator or speech-to-text are missing, and it prints the planned number of speech-to-text calls;
 above 300 it needs `--yes`. It has not been run here: there is no ffmpeg, no degraded clip and no
 speech-to-text on this computer. No number is written before those exist.

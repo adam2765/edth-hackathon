@@ -16,6 +16,7 @@ import { loadGazetteer } from "../lib/geo/gazetteer";
 import type { LatLon } from "../lib/geo/geo";
 import { normText } from "../lib/evals/extraction";
 import { riskCoverage, summarise, type RadioRecord } from "../lib/evals/radio";
+import { buildReport } from "../lib/evals/radioReport";
 
 const root = join(__dirname, "..");
 if (existsSync(join(root, ".env.local"))) process.loadEnvFile(join(root, ".env.local"));
@@ -254,7 +255,9 @@ async function main(): Promise<void> {
   for (const [profile, p] of Object.entries(s.profiles)) console.log(`  ${profile}: ${p.n} clips, WER ${(100 * p.wer.rate).toFixed(1)}%, median ${p.placement.median_m.toFixed(1)} m`);
   console.log("Risk/coverage:");
   for (const p of riskCoverage(records)) console.log(`  confidence >= ${p.threshold}: coverage ${(100 * p.coverage).toFixed(0)}%, risk ${(100 * p.risk).toFixed(0)}%, questions ${(100 * p.questions).toFixed(0)}%`);
-  console.log(`Saved ${relative(root, file)}`);
+  const report = file.replace(/\.jsonl$/, ".md");
+  writeFileSync(report, buildReport(records, { at: new Date().toISOString(), base }));
+  console.log(`Saved ${relative(root, file)} and ${relative(root, report)}`);
 }
 
 main().catch((err) => {

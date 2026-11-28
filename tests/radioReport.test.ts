@@ -1,0 +1,54 @@
+import { describe, expect, it } from "vitest";
+import { buildReport, compareText, overlap, SYNTHETIC_NOTE } from "../lib/evals/radioReport";
+import type { RadioRecord } from "../lib/evals/radio";
+
+function row(id: string, profile: string, condition: string, correct: boolean): RadioRecord {
+  return {
+    id,
+    profile,
+    condition,
+    lang: "en",
+    reference: "I'm at the station",
+    hypothesis: correct ? "I'm at the station" : "I am nowhere",
+    expected: { feature_id: "node/1", point: { lat: 48.8, lon: 2.4 } },
+    got: correct
+      ? { status: "resolved", feature_id: "node/1", point: { lat: 48.8, lon: 2.4 }, confidence: 0.9 }
+      : { status: "resolved", feature_id: "node/9", point: { lat: 48.9, lon: 2.5 }, confidence: 0.9 },
+  };
+}
+
+describe("radio report", () => {
+  it("names the synthetic clips in the header", () => {
+    expect(SYNTHETIC_NOTE).toContain("synthetic macOS voices");
+    expect(SYNTHETIC_NOTE).toContain("not its performance on real radio speech");
+  });
+
+  it("shows n for every group", () => {
+    const md = buildReport([
+      row("a", "analog", "clean", true),
+      row("b", "analog", "clean", false),
+      row("c", "digital", "clean", true),
+      row("d", "digital", "clean", false),
+    ], { at: "2026-11-28" });
+    expect(md).toContain("| analog / clean | 2 |");
+    expect(md).toContain("| digital / clean | 2 |");
+    expect(md).toContain("n = 2");
+  });
+
+  it("only names a difference when the intervals do not overlap", () => {
+    expect(overlap({ lo: 0.1, hi: 0.3 }, { lo: 0.2, hi: 0.4 })).toBe(true);
+    expect(compareText("a", { lo: 0.1, hi: 0.2 }, "b", { lo: 0.2, hi: 0.3 }, 10, 12)).toContain("not distinguishable with n = 10 and 12 clips");
+    expect(compareText("a", { lo: 0, hi: 0 }, "b", { lo: 1, hi: 1 }, 10, 12)).toContain("higher than");
+  });
+
+  it("keeps identical groups as not distinguishable", () => {
+    const md = buildReport(
+      [
+        ...Array.from({ length: 5 }, (_, i) => row(`a${i}`, "analog", "clean", true)),
+        ...Array.from({ length: 5 }, (_, i) => row(`b${i}`, "digital", "clean", true)),
+      ],
+      { at: "2026-11-28" },
+    );
+    expect(md).toContain("not distinguishable with n = 5 and 5 clips");
+  });
+});
