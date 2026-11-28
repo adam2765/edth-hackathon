@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bootstrapQuantile, fieldAccuracy, fieldResults, normalizeWer, outcomeCorrect, unexpectedQuestion, wrongExpectedQuestion, placement, riskCoverage, summarise, wordErrorRate, type RadioRecord } from "../lib/evals/radio";
+import { bootstrapQuantile, candidateHit, fieldAccuracy, fieldResults, normalizeWer, outcomeCorrect, unexpectedQuestion, wrongExpectedQuestion, placement, riskCoverage, summarise, wordErrorRate, type RadioRecord } from "../lib/evals/radio";
 
 function record(id: string, extra: Partial<RadioRecord> = {}): RadioRecord {
   return {
@@ -85,6 +85,28 @@ describe("expected questions", () => {
     expect(outcomeCorrect(unexpected)).toBe(false);
     expect(unexpectedQuestion(unexpected)).toBe(true);
     expect(wrongExpectedQuestion(wrong)).toBe(true);
+  });
+});
+
+describe("candidate hit on a question", () => {
+  it("says whether the expected place is among the asked candidates", () => {
+    const hit = record("hit", {
+      expected: { status: "resolved", feature_id: "node/1" },
+      got: { status: "ambiguous", candidates: ["node/1", "node/2"], question: "Which?" },
+    });
+    expect(candidateHit(hit)).toBe(true);
+    const miss = record("miss", {
+      expected: { status: "resolved", feature_id: "node/1" },
+      got: { status: "ambiguous", candidates: ["node/2"], question: "Which?" },
+    });
+    expect(candidateHit(miss)).toBe(false);
+    const choice = record("choice", {
+      expected: { status: "ambiguous", choices: ["node/1"] },
+      got: { status: "ambiguous", candidates: ["node/1", "node/2"], question: "Which?" },
+    });
+    expect(candidateHit(choice)).toBe(true);
+    expect(candidateHit(record("none", { got: { status: "resolved", feature_id: "node/1" } }))).toBeNull();
+    expect(candidateHit(record("empty", { got: { status: "unresolved", candidates: [] } }))).toBeNull();
   });
 });
 

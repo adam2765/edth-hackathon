@@ -6,6 +6,7 @@
 import { distanceM } from "../geo/geo";
 import {
   bootstrapQuantile,
+  candidateHit,
   fieldResults,
   outcomeCorrect,
   placement,
@@ -74,6 +75,7 @@ export interface Group {
   placement: { n: number; median_m: number; p90_m: number; median_ci: Interval; p90_ci: Interval };
   risk: { placed: number; wrong: number; coverage: number; risk: number; questions: number };
   outcome: { correct: number; total: number; held: number; unexpected: number; wrong_question: number };
+  candidates: { correct: number; total: number; rate: number; ci: Interval };
 }
 
 function werOf(rows: RadioRecord[]): { errors: number; words: number; rate: number } {
@@ -157,9 +159,18 @@ export function groups(records: RadioRecord[]): Group[] {
         const got = r.expected.feature_id ? r.got.feature_id : r.got.heading_to;
         if (want != null && got !== want) wrong++;
       }
+      const candidateResults = rows.map(candidateHit).filter((x): x is boolean => x != null);
+      const candidateCorrect = candidateResults.filter(Boolean).length;
+      const candidates = {
+        correct: candidateCorrect,
+        total: candidateResults.length,
+        rate: candidateResults.length ? candidateCorrect / candidateResults.length : 0,
+        ci: candidateResults.length >= MIN_INTERVAL_N ? wilson(candidateCorrect, candidateResults.length) : { lo: Number.NaN, hi: Number.NaN },
+      };
       return {
         key,
         outcome: { correct: rows.filter(outcomeCorrect).length, total: rows.length, held: rows.filter((r) => r.got.held != null).length, unexpected: rows.filter(unexpectedQuestion).length, wrong_question: rows.filter(wrongExpectedQuestion).length },
+        candidates,
         profile,
         condition,
         n: rows.length,
@@ -346,11 +357,14 @@ export function buildReport(
   lines.push("");
   lines.push("## Groups");
   lines.push("");
-  lines.push("| profile / condition | n | WER | outcome | held | unexpected Q | wrong expected Q | place | relation | distance | bearing | placement median (n) | placement p90 | 90% coverage | risk | questions |");
-  lines.push("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|");
+  lines.push("| profile / condition | n | WER | outcome | held | unexpected Q | wrong expected Q | place | relation | distance | bearing | placement median (n) | placement p90 | 90% coverage | risk | questions | candidate hit |");
+  lines.push("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|");
   for (const g of gs) {
+    const candidate = g.candidates.total
+      ? `${pct(g.candidates.rate)} (${g.candidates.total}) ${g.candidates.total < MIN_INTERVAL_N ? small : ciPct(g.candidates.ci)}`
+      : "- (0)";
     lines.push(
-      `| ${g.profile} / ${g.condition} | ${g.n} | ${pct(g.wer)} ${g.n < MIN_INTERVAL_N ? small : ciPct(g.wer_ci)} | ${pct(g.outcome.correct / Math.max(1, g.outcome.total))} (${g.outcome.correct}/${g.outcome.total}) | ${g.outcome.held} | ${g.outcome.unexpected} | ${g.outcome.wrong_question} | ${pct(g.fields.place.rate)} (${g.fields.place.total}) ${g.fields.place.total < MIN_INTERVAL_N ? small : ciPct(g.fields.place.ci)} | ${pct(g.fields.relation.rate)} (${g.fields.relation.total}) ${g.fields.relation.total < MIN_INTERVAL_N ? small : ciPct(g.fields.relation.ci)} | ${pct(g.fields.distance.rate)} (${g.fields.distance.total}) ${g.fields.distance.total < MIN_INTERVAL_N ? small : ciPct(g.fields.distance.ci)} | ${pct(g.fields.bearing.rate)} (${g.fields.bearing.total}) ${g.fields.bearing.total < MIN_INTERVAL_N ? small : ciPct(g.fields.bearing.ci)} | ${num(g.placement.median_m)} m (${g.placement.n}) ${g.placement.n < MIN_INTERVAL_N ? small : ci(g.placement.median_ci)} | ${num(g.placement.p90_m)} m ${g.placement.n < MIN_INTERVAL_N ? small : ci(g.placement.p90_ci)} | ${pct(g.risk.coverage)} | ${pct(g.risk.risk)} | ${pct(g.risk.questions)} |`,
+      `| ${g.profile} / ${g.condition} | ${g.n} | ${pct(g.wer)} ${g.n < MIN_INTERVAL_N ? small : ciPct(g.wer_ci)} | ${pct(g.outcome.correct / Math.max(1, g.outcome.total))} (${g.outcome.correct}/${g.outcome.total}) | ${g.outcome.held} | ${g.outcome.unexpected} | ${g.outcome.wrong_question} | ${pct(g.fields.place.rate)} (${g.fields.place.total}) ${g.fields.place.total < MIN_INTERVAL_N ? small : ciPct(g.fields.place.ci)} | ${pct(g.fields.relation.rate)} (${g.fields.relation.total}) ${g.fields.relation.total < MIN_INTERVAL_N ? small : ciPct(g.fields.relation.ci)} | ${pct(g.fields.distance.rate)} (${g.fields.distance.total}) ${g.fields.distance.total < MIN_INTERVAL_N ? small : ciPct(g.fields.distance.ci)} | ${pct(g.fields.bearing.rate)} (${g.fields.bearing.total}) ${g.fields.bearing.total < MIN_INTERVAL_N ? small : ciPct(g.fields.bearing.ci)} | ${num(g.placement.median_m)} m (${g.placement.n}) ${g.placement.n < MIN_INTERVAL_N ? small : ci(g.placement.median_ci)} | ${num(g.placement.p90_m)} m ${g.placement.n < MIN_INTERVAL_N ? small : ci(g.placement.p90_ci)} | ${pct(g.risk.coverage)} | ${pct(g.risk.risk)} | ${pct(g.risk.questions)} | ${candidate} |`,
     );
   }
   lines.push("");

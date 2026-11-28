@@ -71,6 +71,15 @@ describe("radio report", () => {
     expect(md).toContain("not distinguishable with n = 5 and 5 clips");
   });
 
+  it("shows the candidate hit rate separately from placement", () => {
+    const asked = row("analog/noise_0db/a", "analog", "noise_0db", false);
+    asked.expected = { status: "resolved", feature_id: "node/1" };
+    asked.got = { status: "ambiguous", candidates: ["node/1", "node/2"], question: "Which?" };
+    const md = buildReport([asked], { at: "2026-11-28" });
+    expect(md).toContain("candidate hit");
+    expect(md).toContain("100% (1)");
+  });
+
   it("names the speech-to-text model in the header", () => {
     const md = buildReport([row("a", "analog", "clean", true)], { at: "2026-11-28", stt: "mistral:test-stt" });
     expect(md).toContain("Speech-to-text model: `mistral:test-stt`.");

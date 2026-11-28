@@ -195,6 +195,26 @@ export function outcomeCorrect(r: RadioRecord): boolean {
   );
 }
 
+/**
+ * When the coordinator asks with candidates, whether the place the case expects is one of them.
+ * Null when there is no such question, or the case expects no named place.
+ */
+export function candidateHit(r: RadioRecord): boolean | null {
+  const g = r.got;
+  if ((g.status !== "ambiguous" && g.status !== "unresolved") || !g.candidates?.length) return null;
+  const e = r.expected;
+  if (e.status === "ambiguous") {
+    if (!e.choices?.length) return null;
+    return e.choices.some((id) => g.candidates!.includes(id));
+  }
+  if (e.status === "resolved" || !e.status) {
+    const want = [e.feature_id, e.heading_to].filter((id): id is string => id != null);
+    if (!want.length) return null;
+    return want.some((id) => g.candidates!.includes(id));
+  }
+  return null;
+}
+
 /** An expected placement answered by a question, or any question when a placement was expected. */
 export function unexpectedQuestion(r: RadioRecord): boolean {
   if (r.got.held != null) return false;
