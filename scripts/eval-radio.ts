@@ -48,7 +48,7 @@ interface Plan {
 function plans(): Plan[] {
   const out: Plan[] = [];
   const add = (profile: string, group: string, condition: string, dir: string, label: string) => {
-    if (condition === "clean") return;
+    if (condition === "clean" && !conditionFilter.has("clean")) return;
     if (conditionFilter.size && !conditionFilter.has(condition) && !conditionFilter.has(label)) return;
     for (const scenarioDir of readdirSync(dir, { withFileTypes: true }).filter((e) => e.isDirectory())) {
       for (const stepFile of readdirSync(join(dir, scenarioDir.name)).filter((f) => f.endsWith(".wav"))) {
