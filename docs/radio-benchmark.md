@@ -14,7 +14,9 @@ French clips cannot support a French conclusion.
 Built and run on this Windows computer. FFmpeg 9.1 with libopus was installed with winget; the
 MUSAN noise subset is under `.data/noise/`, and 493 degraded files were generated under
 `.data/radio/degraded/` (232 analog, 261 digital, clean copies included). The harness has not run:
-there is no speech-to-text yet, so no WER, field or placement number exists.
+there is no speech-to-text yet, so no WER, field or placement number exists. The degradation chain
+is validated by measurements only; no one has listened to the clips, so it is **not validated by
+listening (chaîne non validée à l'écoute)**.
 
 ## Clips
 

@@ -33,6 +33,7 @@ const profileArg = opt("profile") ?? "both";
 if (!["analog", "digital", "both"].includes(profileArg)) throw new Error("profile must be analog, digital or both");
 const profiles = profileArg === "both" ? ["analog", "digital"] : [profileArg];
 const conditionFilter = new Set((opt("condition") ?? "").split(",").filter(Boolean));
+const onlyClips = new Set((opt("only") ?? "").split(",").filter(Boolean));
 const limit = Number(opt("limit") ?? 0);
 const degraded = resolve(root, opt("degraded") ?? ".data/radio/degraded");
 
@@ -51,6 +52,8 @@ function plans(): Plan[] {
     if (conditionFilter.size && !conditionFilter.has(condition) && !conditionFilter.has(label)) return;
     for (const scenarioDir of readdirSync(dir, { withFileTypes: true }).filter((e) => e.isDirectory())) {
       for (const stepFile of readdirSync(join(dir, scenarioDir.name)).filter((f) => f.endsWith(".wav"))) {
+        const clipKey = `${scenarioDir.name}/${stepFile.replace(/\.wav$/, "")}`;
+        if (onlyClips.size && !onlyClips.has(clipKey)) continue;
         out.push({
           profile,
           condition: label,
@@ -194,7 +197,10 @@ async function main(): Promise<void> {
     throw new Error(message);
   }
   if (flag("dry-run")) {
-    console.log(`${list.length} clips: ${profiles.join("+")}${conditionFilter.size ? `, conditions ${[...conditionFilter].join(",")}` : ""}`);
+    const counts = new Map<string, number>();
+    for (const plan of list) counts.set(plan.profile, (counts.get(plan.profile) ?? 0) + 1);
+    console.log(`${list.length} clips: ${profiles.join("+")}${conditionFilter.size ? `, conditions ${[...conditionFilter].join(",")}` : ""}${onlyClips.size ? `, only ${[...onlyClips].join(",")}` : ""}`);
+    for (const profile of profiles) console.log(`  ${profile}: ${counts.get(profile) ?? 0} STT calls`);
     console.log("No network call was made. The real run needs ffmpeg, a coordinator and speech-to-text.");
     return;
   }

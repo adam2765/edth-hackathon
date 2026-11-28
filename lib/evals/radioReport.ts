@@ -19,6 +19,8 @@ import {
 export const MIN_INTERVAL_N = 5;
 export const SMALL_N_NOTE = "n trop petit pour un intervalle";
 
+export const CHAIN_NOTE = "The degradation chain has not been validated by listening (cha?ne non valid?e ? l'?coute).";
+
 export const SYNTHETIC_NOTE =
   "The source clips are synthetic macOS voices: 15 English, 3 French and 11 Ukrainian. This benchmark measures the pipeline's robustness to degradation, not its performance on real radio speech.";
 
@@ -170,6 +172,8 @@ export function buildReport(records: RadioRecord[], meta: { at: string; base?: s
   lines.push(`Generated ${meta.at}${meta.base ? ` against ${meta.base}` : ""}.`);
   lines.push("");
   lines.push(SYNTHETIC_NOTE);
+  lines.push("");
+  lines.push(CHAIN_NOTE);
   lines.push("");
   lines.push("Every group shows its n. A group under 5 clips shows raw values and 'n trop petit pour un intervalle', with no bootstrap interval. A difference is only named when the two 95% intervals do not overlap; otherwise the report says not distinguishable with n clips. A question is never counted as a placement.");
   lines.push("");
