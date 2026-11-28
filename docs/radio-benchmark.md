@@ -104,7 +104,10 @@ audio: the repo is public. The noise file used for each clip is in
 
 ## Harness and metrics, step 2
 
-`scripts/eval-radio.ts` sends each degraded clip to a running coordinator and scores the reply:
+`scripts/eval-radio.ts` sends each degraded clip to a running coordinator and scores the reply.
+It opens a fresh mission with the scenario's roster, then sends the step's call sign and a `seq`,
+as the transmitter does; with a session it does not send `lastPosition`, and it sends no state from
+a previous step. It scores the reply:
 
 - word error rate against the scenario's words, with both sides normalised (case, punctuation and
   common number words, so ???????? equals 300);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bootstrapQuantile, fieldAccuracy, normalizeWer, placement, riskCoverage, summarise, wordErrorRate, type RadioRecord } from "../lib/evals/radio";
+import { bootstrapQuantile, fieldAccuracy, normalizeWer, outcomeCorrect, unexpectedQuestion, wrongExpectedQuestion, placement, riskCoverage, summarise, wordErrorRate, type RadioRecord } from "../lib/evals/radio";
 
 function record(id: string, extra: Partial<RadioRecord> = {}): RadioRecord {
   return {
@@ -49,6 +49,28 @@ describe("fields and placement", () => {
     expect(p.n).toBe(2);
     expect(p.median_m).toBeGreaterThan(0);
     expect(p.p90_m).toBeGreaterThanOrEqual(p.median_m);
+  });
+});
+
+describe("expected questions", () => {
+  it("accepts an expected ambiguous answer with the expected choice and rejects a missing call sign", () => {
+    const ask = record("ask", {
+      expected: { status: "ambiguous", choices: ["node/1"] },
+      got: { status: "ambiguous", candidates: ["node/1", "node/2"], question: "Which?" },
+    });
+    expect(outcomeCorrect(ask)).toBe(true);
+    expect(fieldAccuracy([ask]).place.total).toBe(0);
+    const wrong = record("wrong", {
+      expected: { status: "ambiguous", choices: ["node/1"] },
+      got: { status: "ambiguous", candidates: ["node/2"] },
+    });
+    expect(outcomeCorrect(wrong)).toBe(false);
+    const held = record("held", { expected: { status: "resolved", feature_id: "node/1" }, got: { status: null, held: { reason: "none", question: "No call sign heard." } } });
+    expect(outcomeCorrect(held)).toBe(false);
+    const unexpected = record("unexpected", { expected: { status: "resolved", feature_id: "node/1" }, got: { status: "ambiguous", candidates: [] } });
+    expect(outcomeCorrect(unexpected)).toBe(false);
+    expect(unexpectedQuestion(unexpected)).toBe(true);
+    expect(wrongExpectedQuestion(wrong)).toBe(true);
   });
 });
 

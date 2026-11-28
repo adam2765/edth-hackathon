@@ -6,6 +6,9 @@
 import { distanceM, type LatLon } from "../geo/geo";
 
 export interface RadioExpected {
+  status?: "resolved" | "ambiguous" | "unresolved" | null;
+  /** Accepted candidate ids when the expected answer is a question. */
+  choices?: string[];
   feature_id?: string | null;
   heading_to?: string | null;
   relation?: string | null;
@@ -16,6 +19,10 @@ export interface RadioExpected {
 
 export interface RadioGot {
   status?: "resolved" | "ambiguous" | "unresolved" | null;
+  candidates?: string[];
+  question?: string | null;
+  /** Set when the coordinator held the report, for example no call sign heard. */
+  held?: { reason: string; question?: string | null } | null;
   feature_id?: string | null;
   heading_to?: string | null;
   relation?: string | null;
@@ -105,11 +112,12 @@ function same(a: unknown, b: unknown): boolean {
 export function fieldResults(r: RadioRecord): Record<Field, boolean | null> {
   const e = r.expected;
   const g = r.got;
+  const resolved = !e.status || e.status === "resolved";
   return {
-    place: e.feature_id == null && e.heading_to == null ? null : same(e.feature_id, g.feature_id) && same(e.heading_to, g.heading_to),
-    relation: e.relation == null ? null : same(e.relation, g.relation),
-    distance: e.distance_m == null ? null : e.distance_m === g.distance_m,
-    bearing: e.direction == null ? null : same(e.direction, g.direction),
+    place: !resolved || (e.feature_id == null && e.heading_to == null) ? null : same(e.feature_id, g.feature_id) && same(e.heading_to, g.heading_to),
+    relation: !resolved || e.relation == null ? null : same(e.relation, g.relation),
+    distance: !resolved || e.distance_m == null ? null : e.distance_m === g.distance_m,
+    bearing: !resolved || e.direction == null ? null : same(e.direction, g.direction),
   };
 }
 
@@ -167,10 +175,32 @@ function placed(r: RadioRecord): boolean {
   return r.got.status === "resolved" && (r.got.point != null || r.got.feature_id != null || r.got.heading_to != null);
 }
 
-function rightPlace(r: RadioRecord): boolean {
+/** Whether the coordinator's answer matches the expected answer, including an expected question. */
+export function outcomeCorrect(r: RadioRecord): boolean {
   const e = r.expected;
+  const g = r.got;
+  if (e.status === "ambiguous") {
+    return g.status === "ambiguous" && (!e.choices?.length || e.choices.some((id) => (g.candidates ?? []).includes(id)));
+  }
+  if (e.status === "unresolved") return g.status === "unresolved";
   if (e.feature_id == null && e.heading_to == null) return false;
-  return same(e.feature_id, r.got.feature_id) && same(e.heading_to, r.got.heading_to);
+  return g.status === "resolved" && same(e.feature_id, g.feature_id) && same(e.heading_to, g.heading_to);
+}
+
+/** An expected placement answered by a question, or any question when a placement was expected. */
+export function unexpectedQuestion(r: RadioRecord): boolean {
+  if (r.got.held != null) return false;
+  const expectedResolved = !r.expected.status || r.expected.status === "resolved";
+  return expectedResolved && (r.got.status === "ambiguous" || r.got.status === "unresolved");
+}
+
+/** An expected choice question answered differently (wrong candidates or another kind of question). */
+export function wrongExpectedQuestion(r: RadioRecord): boolean {
+  return r.expected.status === "ambiguous" && r.got.held == null && !outcomeCorrect(r);
+}
+
+function rightPlace(r: RadioRecord): boolean {
+  return outcomeCorrect(r);
 }
 
 export interface RiskPoint {
@@ -251,6 +281,7 @@ export function bootstrapQuantile(values: number[], q: number, seed = 20261128, 
 export interface RadioSummary {
   n: number;
   wer: Wer;
+  outcomes: { correct: number; total: number; held: number; unexpected_questions: number; wrong_expected_question: number };
   fields: Record<Field, FieldTally>;
   placement: Placement;
   risk: RiskPoint[];
@@ -282,9 +313,17 @@ export function summarise(records: RadioRecord[], thresholds?: number[]): RadioS
     wer.rate = wer.words ? wer.errors / wer.words : 0;
     profiles[profile] = { n: rows.length, wer, placement: placement(rows) };
   }
+  const outcomes = {
+    correct: records.filter(outcomeCorrect).length,
+    total: records.length,
+    held: records.filter((r) => r.got.held != null).length,
+    unexpected_questions: records.filter(unexpectedQuestion).length,
+    wrong_expected_question: records.filter(wrongExpectedQuestion).length,
+  };
   return {
     n: records.length,
     wer: { errors: totalErrors, words: totalWords, rate: totalWords ? totalErrors / totalWords : 0 },
+    outcomes,
     fields: fieldAccuracy(records),
     placement: placement(records),
     risk: riskCoverage(records, thresholds),

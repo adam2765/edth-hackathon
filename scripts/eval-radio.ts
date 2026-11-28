@@ -11,6 +11,7 @@
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import type { AreaId } from "../lib/geo/areas";
 import { loadGazetteer } from "../lib/geo/gazetteer";
 import type { LatLon } from "../lib/geo/geo";
@@ -88,6 +89,7 @@ function plans(): Plan[] {
 interface Step {
   id: string;
   lang: string;
+  callsign: string;
   text: string;
   expect: { status: string; feature_id?: string; heading_to?: string; track?: unknown };
   choose?: string;
@@ -134,21 +136,25 @@ function one(value: string | string[] | undefined): string | null {
 }
 
 function expectedFor(step: Step, sc: Scenario, c: Case | undefined): RadioRecord["expected"] {
-  const feature = one(c?.outcome?.feature_id) ?? step.expect.feature_id ?? step.choose ?? null;
-  const heading = one(c?.outcome?.heading_to) ?? step.expect.heading_to ?? null;
-  const point = pointOf(sc.area, feature) ?? pointOf(sc.area, heading);
+  const status = step.expect.status as "resolved" | "ambiguous" | "unresolved";
+  const resolved = status === "resolved";
+  const feature = resolved ? (one(c?.outcome?.feature_id) ?? step.expect.feature_id ?? null) : null;
+  const heading = resolved ? (one(c?.outcome?.heading_to) ?? step.expect.heading_to ?? null) : null;
+  const point = resolved ? (pointOf(sc.area, feature) ?? pointOf(sc.area, heading)) : null;
   const e = c?.expect ?? {};
   return {
+    status,
+    choices: status === "ambiguous" && step.choose ? [step.choose] : [],
     feature_id: feature,
     heading_to: heading,
-    relation: typeof e.relation === "string" ? e.relation : null,
-    distance_m: typeof e.distance_m === "number" ? e.distance_m : null,
-    direction: typeof e.direction === "string" ? e.direction : null,
+    relation: resolved && typeof e.relation === "string" ? e.relation : null,
+    distance_m: resolved && typeof e.distance_m === "number" ? e.distance_m : null,
+    direction: resolved && typeof e.direction === "string" ? e.direction : null,
     point,
   };
 }
 
-interface Reply {
+export interface Reply {
   error?: string;
   transcript?: string;
   intent?: { relation?: string | null; distance_m?: number | null; direction?: string | null; confidence?: number } | null;
@@ -158,12 +164,32 @@ interface Reply {
     heading_to?: { id: string; lat: number; lon: number };
     track?: { placement?: { pin?: LatLon } };
     evidence?: { feature_id?: string };
+    candidates?: { id: string }[];
+    question?: string | null;
   };
+  held?: { reason: string; question?: string | null } | null;
 }
 
 async function post(path: string, body: unknown): Promise<{ status: number; data: Record<string, unknown> }> {
   const res = await fetch(base + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
   return { status: res.status, data: (await res.json().catch(() => ({}))) as Record<string, unknown> };
+}
+
+/** The form the transmitter sends for a scenario step: session, call sign, seq and audio. */
+export async function sendReport(
+  baseUrl: string,
+  input: { session: string; area: string; language: string; callsign: string; seq: number; audio: Blob },
+): Promise<Reply> {
+  const form = new FormData();
+  form.set("session", input.session);
+  form.set("area", input.area);
+  form.set("language", input.language);
+  form.set("callsign", input.callsign);
+  form.set("seq", String(input.seq));
+  form.set("clientTs", String(Date.now()));
+  form.set("audio", input.audio, "clip.wav");
+  const res = await fetch(`${baseUrl}/api/report`, { method: "POST", body: form });
+  return (await res.json().catch(() => ({}))) as Reply;
 }
 
 async function guard(): Promise<void> {
@@ -220,22 +246,22 @@ async function main(): Promise<void> {
       console.error(`skip ${plan.scenario}/${plan.step}: no scenario step`);
       continue;
     }
-    const opened = await post("/api/sessions", { area: sc.area, name: `Radio ${plan.profile} ${plan.condition} ${plan.step}` });
+    const opened = await post("/api/sessions", { area: sc.area, name: `Radio ${plan.profile} ${plan.condition} ${plan.step}`, roster: [...new Set(sc.steps.map((s) => s.callsign))] });
     const code = (opened.data.mission as { code?: string } | undefined)?.code;
     if (!code) {
       console.error(`skip ${plan.scenario}/${plan.step}: could not open a mission`);
       continue;
     }
-    const form = new FormData();
-    form.set("session", code);
-    form.set("area", sc.area);
-    form.set("language", step.lang);
-    form.set("clientTs", String(Date.now()));
-    form.set("audio", new Blob([readFileSync(plan.file)], { type: "audio/wav" }), "clip.wav");
     let reply: Reply = {};
     try {
-      const res = await fetch(`${base}/api/report`, { method: "POST", body: form });
-      reply = (await res.json()) as Reply;
+      reply = await sendReport(base, {
+        session: code,
+        area: sc.area,
+        language: step.lang,
+        callsign: step.callsign,
+        seq: 1,
+        audio: new Blob([readFileSync(plan.file)], { type: "audio/wav" }),
+      });
     } catch (err) {
       reply = { error: err instanceof Error ? err.message : String(err) };
     }
@@ -253,6 +279,9 @@ async function main(): Promise<void> {
       expected: expectedFor(step, sc, c),
       got: {
         status: res.status ?? null,
+        candidates: (res.candidates ?? []).map((c) => c.id),
+        question: res.question ?? reply.held?.question ?? null,
+        held: reply.held ?? null,
         feature_id: res.evidence?.feature_id ?? null,
         heading_to: res.heading_to?.id ?? null,
         relation: reply.intent?.relation ?? null,
@@ -267,7 +296,7 @@ async function main(): Promise<void> {
   }
   const outDir = join(root, "evals/results");
   mkdirSync(outDir, { recursive: true });
-  const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-");
+  const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-");
   const file = join(outDir, `radio-${profileArg}-${stamp}.jsonl`);
   writeFileSync(file, records.map((r) => JSON.stringify(r)).join("\n") + "\n");
   const s = summarise(records);
@@ -280,7 +309,10 @@ async function main(): Promise<void> {
   console.log(`Saved ${relative(root, file)} and ${relative(root, report)}`);
 }
 
-main().catch((err) => {
-  console.error(err instanceof Error ? err.message : err);
-  process.exit(1);
-});
+const isMain = process.argv[1] != null && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
+  main().catch((err) => {
+    console.error(err instanceof Error ? err.message : err);
+    process.exit(1);
+  });
+}
