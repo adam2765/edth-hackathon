@@ -41,6 +41,25 @@ describe("radio report", () => {
     expect(compareText("a", { lo: 0, hi: 0 }, "b", { lo: 1, hi: 1 }, 10, 12)).toContain("higher than");
   });
 
+  it("shows raw values and no interval below five clips", () => {
+    const four = buildReport(Array.from({ length: 4 }, (_, i) => row(`a${i}`, "analog", "clean", true)), { at: "2026-11-28" });
+    expect(four).toContain("n trop petit pour un intervalle");
+    expect(four).not.toMatch(/\d+% \[/);
+    const five = buildReport(Array.from({ length: 5 }, (_, i) => row(`b${i}`, "analog", "clean", true)), { at: "2026-11-28" });
+    expect(five).toContain("% [");
+  });
+
+  it("never turns an overlap or a small group into no difference", () => {
+    const four = buildReport(Array.from({ length: 4 }, (_, i) => row(`a${i}`, "analog", "clean", true)), { at: "2026-11-28" });
+    expect(compareText("a", { lo: Number.NaN, hi: Number.NaN }, "b", { lo: Number.NaN, hi: Number.NaN }, 4, 4)).toContain("not distinguishable");
+    for (const text of [four, compareText("a", { lo: 0.1, hi: 0.2 }, "b", { lo: 0.15, hi: 0.3 }, 10, 10)]) {
+      expect(text.toLowerCase()).not.toContain("no difference");
+      expect(text.toLowerCase()).not.toContain("equivalent");
+      expect(text.toLowerCase()).not.toContain("pas de diff?rence");
+      expect(text.toLowerCase()).not.toContain("?quivalent");
+    }
+  });
+
   it("keeps identical groups as not distinguishable", () => {
     const md = buildReport(
       [

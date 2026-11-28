@@ -16,6 +16,9 @@ import {
   type RadioRecord,
 } from "./radio";
 
+export const MIN_INTERVAL_N = 5;
+export const SMALL_N_NOTE = "n trop petit pour un intervalle";
+
 export const SYNTHETIC_NOTE =
   "The source clips are synthetic macOS voices: 15 English, 3 French and 11 Ukrainian. This benchmark measures the pipeline's robustness to degradation, not its performance on real radio speech.";
 
@@ -101,7 +104,7 @@ export function groups(records: RadioRecord[]): Group[] {
       for (const key of Object.keys(fields) as Field[]) {
         const x = fields[key];
         x.rate = x.total ? x.correct / x.total : 0;
-        x.ci = wilson(x.correct, x.total);
+        x.ci = x.total >= MIN_INTERVAL_N ? wilson(x.correct, x.total) : { lo: Number.NaN, hi: Number.NaN };
       }
       let placed = 0;
       let wrong = 0;
@@ -119,14 +122,14 @@ export function groups(records: RadioRecord[]): Group[] {
         n: rows.length,
         records: rows,
         wer: wer.rate,
-        wer_ci: werInterval(rows, 20261128 + rows.length),
+        wer_ci: rows.length >= MIN_INTERVAL_N ? werInterval(rows, 20261128 + rows.length) : { lo: Number.NaN, hi: Number.NaN },
         fields,
         placement: {
           n: errors.length,
           median_m: p.median_m,
           p90_m: p.p90_m,
-          median_ci: bootstrapQuantile(errors, 0.5),
-          p90_ci: bootstrapQuantile(errors, 0.9),
+          median_ci: errors.length >= MIN_INTERVAL_N ? bootstrapQuantile(errors, 0.5) : { lo: Number.NaN, hi: Number.NaN },
+          p90_ci: errors.length >= MIN_INTERVAL_N ? bootstrapQuantile(errors, 0.9) : { lo: Number.NaN, hi: Number.NaN },
         },
         risk: {
           placed,
@@ -148,9 +151,12 @@ const pct = (x: number) => (Number.isFinite(x) ? `${(100 * x).toFixed(0)}%` : "-
 const num = (x: number) => (Number.isFinite(x) ? x.toFixed(1) : "-");
 const ci = (i: Interval, scale = 1) => (Number.isFinite(i.lo) ? `[${(scale * i.lo).toFixed(1)}-${(scale * i.hi).toFixed(1)}]` : "-");
 const ciPct = (i: Interval) => (Number.isFinite(i.lo) ? `[${(100 * i.lo).toFixed(0)}-${(100 * i.hi).toFixed(0)}]` : "-");
+const small = `(${SMALL_N_NOTE})`;
 
 /** The sentence for a comparison: only a non-overlapping interval earns a direction. */
 export function compareText(labelA: string, a: Interval, labelB: string, b: Interval, nA: number, nB: number): string {
+  const small = nA < MIN_INTERVAL_N || nB < MIN_INTERVAL_N;
+  if (small) return `not distinguishable with n = ${nA} and ${nB} clips (${SMALL_N_NOTE}) (non distinguable avec n clips)`;
   if (overlap(a, b)) return `not distinguishable with n = ${nA} and ${nB} clips (non distinguable avec n clips)`;
   const direction = a.lo > b.hi ? `${labelA} is higher than ${labelB}` : `${labelB} is higher than ${labelA}`;
   return `${direction}: ${labelA} ${ciPct(a)} vs ${labelB} ${ciPct(b)} (n = ${nA} and ${nB})`;
@@ -165,7 +171,7 @@ export function buildReport(records: RadioRecord[], meta: { at: string; base?: s
   lines.push("");
   lines.push(SYNTHETIC_NOTE);
   lines.push("");
-  lines.push("Every group shows its n. A difference is only named when the two 95% intervals do not overlap; otherwise the report says not distinguishable with n clips. A question is never counted as a placement.");
+  lines.push("Every group shows its n. A group under 5 clips shows raw values and 'n trop petit pour un intervalle', with no bootstrap interval. A difference is only named when the two 95% intervals do not overlap; otherwise the report says not distinguishable with n clips. A question is never counted as a placement.");
   lines.push("");
   lines.push("## Groups");
   lines.push("");
@@ -173,7 +179,7 @@ export function buildReport(records: RadioRecord[], meta: { at: string; base?: s
   lines.push("|---|---|---|---|---|---|---|---|---|---|---|---|");
   for (const g of gs) {
     lines.push(
-      `| ${g.profile} / ${g.condition} | ${g.n} | ${pct(g.wer)} ${ciPct(g.wer_ci)} | ${pct(g.fields.place.rate)} (${g.fields.place.total}) ${ciPct(g.fields.place.ci)} | ${pct(g.fields.relation.rate)} (${g.fields.relation.total}) | ${pct(g.fields.distance.rate)} (${g.fields.distance.total}) | ${pct(g.fields.bearing.rate)} (${g.fields.bearing.total}) | ${num(g.placement.median_m)} m (${g.placement.n}) ${ci(g.placement.median_ci)} | ${num(g.placement.p90_m)} m ${ci(g.placement.p90_ci)} | ${pct(g.risk.coverage)} | ${pct(g.risk.risk)} | ${pct(g.risk.questions)} |`,
+      `| ${g.profile} / ${g.condition} | ${g.n} | ${pct(g.wer)} ${g.n < MIN_INTERVAL_N ? small : ciPct(g.wer_ci)} | ${pct(g.fields.place.rate)} (${g.fields.place.total}) ${g.fields.place.total < MIN_INTERVAL_N ? small : ciPct(g.fields.place.ci)} | ${pct(g.fields.relation.rate)} (${g.fields.relation.total}) ${g.fields.relation.total < MIN_INTERVAL_N ? small : ciPct(g.fields.relation.ci)} | ${pct(g.fields.distance.rate)} (${g.fields.distance.total}) ${g.fields.distance.total < MIN_INTERVAL_N ? small : ciPct(g.fields.distance.ci)} | ${pct(g.fields.bearing.rate)} (${g.fields.bearing.total}) ${g.fields.bearing.total < MIN_INTERVAL_N ? small : ciPct(g.fields.bearing.ci)} | ${num(g.placement.median_m)} m (${g.placement.n}) ${g.placement.n < MIN_INTERVAL_N ? small : ci(g.placement.median_ci)} | ${num(g.placement.p90_m)} m ${g.placement.n < MIN_INTERVAL_N ? small : ci(g.placement.p90_ci)} | ${pct(g.risk.coverage)} | ${pct(g.risk.risk)} | ${pct(g.risk.questions)} |`,
     );
   }
   lines.push("");

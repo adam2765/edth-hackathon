@@ -97,7 +97,8 @@ public.
 
 The generated report starts with the synthetic-voice note, shows n for every group, and only
 names a difference between two profiles or conditions when their 95% intervals do not overlap;
-otherwise it writes "not distinguishable with n clips". The two profiles are scored separately. The harness refuses to start when the degraded clips, the
+otherwise it writes "not distinguishable with n clips". A group under 5 clips has no bootstrap
+interval: it shows the raw values and "n trop petit pour un intervalle". The two profiles are scored separately. The harness refuses to start when the degraded clips, the
 coordinator or speech-to-text are missing, and it prints the planned number of speech-to-text calls;
 above 300 it needs `--yes`. It has not been run here: there is no ffmpeg, no degraded clip and no
 speech-to-text on this computer. No number is written before those exist.
