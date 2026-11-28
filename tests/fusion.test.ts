@@ -9,6 +9,7 @@ import {
   fromLocal,
   fuseObservations,
   fuseSigmaMixture,
+  gaussianCircleRadius,
   invertCov,
   observationGaussian,
   toLocal,
@@ -133,6 +134,12 @@ describe("bearing-only fusion", () => {
 });
 
 describe("robust likelihoods", () => {
+  it("finds the Gaussian circle radius without a 2*pi error", () => {
+    const circular: Covariance = [[100, 0], [0, 100]];
+    expect(gaussianCircleRadius(circular, 0.5)).toBeCloseTo(10 * Math.sqrt(-2 * Math.log(0.5)), 4);
+    expect(gaussianCircleRadius(circular, 0.9)).toBeCloseTo(10 * Math.sqrt(-2 * Math.log(0.1)), 4);
+  });
+
   const target = at(0, 500);
   const obs = [sighting("a", "A", at(-500, 0), target), sighting("b", "B", at(500, 0), target)];
 

@@ -704,11 +704,12 @@ export function fuseObservations(observations: FusionObservation[], opts: Fusion
 }
 
 /** The radius of a circle around the mean that holds `mass` of a 2D Gaussian. */
-function gaussianCircleRadius(c: Covariance, mass: number): number {
+export function gaussianCircleRadius(c: Covariance, mass: number): number {
   const inv = invertCov(c);
   const det = detCov(c);
   if (!inv || !(det > 0)) return 0;
-  const norm = 1 / (2 * Math.PI * Math.sqrt(det));
+  // The angular average already divides by 2*pi; only sqrt(det) stays.
+  const norm = 1 / Math.sqrt(det);
   const p = (radius: number) => {
     const n = 360;
     let sum = 0;
