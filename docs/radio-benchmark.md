@@ -11,15 +11,17 @@ French clips cannot support a French conclusion.
 
 ## Status, 28 November
 
-Built, not run. `scripts/degrade-audio.ts`, its tests and the noise downloader are in the branch.
-This Windows computer has no `ffmpeg` on `PATH`, so no degraded file has been produced here and no
-number from the benchmark exists yet. `npx tsc --noEmit`, eslint and `npx vitest run` pass.
+Built and run on this Windows computer. FFmpeg 9.1 with libopus was installed with winget; the
+MUSAN noise subset is under `.data/noise/`, and 493 degraded files were generated under
+`.data/radio/degraded/` (232 analog, 261 digital, clean copies included). The harness has not run:
+there is no speech-to-text yet, so no WER, field or placement number exists.
 
 ## Clips
 
 The source is `transmitter/scenarios/audio/`: 29 clips, synthetic macOS voices, 15 English, 3 French
 and 11 Ukrainian. They are not radio recordings; the report must say so and must not draw a French
-conclusion from three clips.
+conclusion from three clips. The clips are about 1.6 s long (1.58-1.71 s in the six checked), so a
+dropout of 50-200 ms removes a large share of the speech: roughly 3 to 13% of a clip.
 
 ## Profiles
 
@@ -63,8 +65,10 @@ the downloader and this catalogue are committed.
 | DEMAND | 16 kHz environmental scenes | https://zenodo.org/records/1227121 | CC BY-SA 3.0 per the dataset description; Zenodo metadata says CC BY 4.0 |
 | MUSAN noise | The noise subset of MUSAN | https://www.openslr.org/17/ | CC BY 4.0 |
 
-ESC-50 and four DEMAND scenes (STRAFFIC, NPARK, OOFFICE, TMETRO) are the default. MUSAN is about
-11 GB and needs `--yes`.
+ESC-50 and four DEMAND scenes (STRAFFIC, NPARK, OOFFICE, TMETRO) are the default. The full MUSAN
+archive is about 10.3 GB and needs `--yes`. The copy used on this computer is the 774-file MUSAN
+noise subset (557 MB) from the FluidInference/musan Hugging Face mirror; the full archive was not
+downloaded. Its licence is the one above (CC BY 4.0 overall, mixed by source inside MUSAN).
 
 ## Run it
 
