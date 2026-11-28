@@ -106,3 +106,13 @@ Entry heading: `## YYYY-MM-DD, attack|tune|baseline: <rule> [<extractor>]`.
 - Final reproducible run: commit 20963fa2d29e25db4c017318d5076f5cfc3c672e, seed 20261128, 2,000 trials (500 for corrections and thresholds), 1,665 s, command `npx tsx scripts/sim-fusion.ts --trials 2000`.
 - Additive logging is built: TrackSighting keeps observer radius and continuous bearing; old entries read unchanged; resolver untouched.
 - Next: decide with Alex whether a ghost overlay is worth building, and whether to log the observer radius and continuous bearing first.
+
+
+## 2026-11-28, branch state: claude/fusion, ready but not wired
+
+- Branch `claude/fusion`: pure fusion module, simulator, tests and report; no app import and no display. The main simulator run and the correction/threshold runs are reproducible from the report's command and seed.
+- Pending decision 1: Student-t nu=3 or nu=4. nu=3 is closest to nominal over the eight cases (mean 90% deviation 6.9 against 20.4 for the baseline) but over-covers the matched and Laplace cases; nu=4 is the less conservative compromise. Neither is a default.
+- Pending decision 2: wiring. A ghost overlay only, never a replacement of the resolver's placement; the unresolved and ambiguous cases must show no point.
+- Pending decision 3: decision 260 collides with 260 to 278 on `claude/command-post`; renumber it when the branches merge.
+- Field measurement needed before trusting the assumptions: bearing error by eye (the 5 degree human sigma) and distance error by eye (the 0.25 r sigma), in metres and degrees, from real observers and real radios. Also need at least three observers or stated distances for a two-dimensional fix; two observers at 800 m and a 2,500 m prior resolve only near-perpendicular geometry, with 68% still unresolved at the 15 degree threshold.
+- No adapter or display has been started.
