@@ -76,6 +76,23 @@ describe("sighting geometry", () => {
     expect(g.from?.radius_m).toBe(18);
   });
 
+  it("turns a clock hour to the facing said", () => {
+    const g = sightingGeometry("facing east, 300 metres at my 3 o'clock", intent(), null);
+    expect(g.bearing_deg).toBe(180);
+    expect(g.bearing_source).toBe("clock");
+    expect(g.facing_deg).toBe(90);
+  });
+
+  it("does not turn a bearing in degrees or mils", () => {
+    const deg = sightingGeometry("facing east, bearing 060, 300 metres", intent(), null);
+    expect(deg.bearing_deg).toBe(60);
+    expect(deg.bearing_source).toBe("degrees");
+    expect(deg.facing_deg).toBe(90);
+    const mils = sightingGeometry("facing east, 1600 mils", intent(), null);
+    expect(mils.bearing_deg).toBe(90);
+    expect(mils.bearing_source).toBe("mils");
+  });
+
   it("keeps the compass bin when no exact angle was said", () => {
     const g = sightingGeometry("enemy vehicle north of the church", intent({ direction: "north" }), null);
     expect(g.bearing_deg).toBe(0);

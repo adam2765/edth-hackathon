@@ -104,7 +104,7 @@ export interface TrackState {
   seenBy: string;
   seenTs: number;
   /** Where the observer was at the latest sighting, for the line of sight. */
-  from: { lat: number; lon: number; radius_m?: number; bearing_deg?: number | null; bearing_source?: "degrees" | "mils" | "clock" | "compass8" | null } | null;
+  from: { lat: number; lon: number; radius_m?: number; bearing_deg?: number | null; bearing_source?: "degrees" | "mils" | "clock" | "compass8" | null; facing_deg?: number | null } | null;
   openedBy: string;
   openedTs: number;
   /** The report whose question about where the track is still waits for an answer. */
@@ -421,6 +421,7 @@ export function foldLog(entries: LogEntry[], upTo = Number.POSITIVE_INFINITY, co
           ...s.from,
           ...(s.bearing_deg !== undefined ? { bearing_deg: s.bearing_deg } : {}),
           ...(s.bearing_source !== undefined ? { bearing_source: s.bearing_source } : {}),
+          ...(s.facing_deg !== undefined ? { facing_deg: s.facing_deg } : {}),
         }
       : null;
 

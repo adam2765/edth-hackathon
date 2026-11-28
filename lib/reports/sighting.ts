@@ -3,7 +3,7 @@
  * place, and the bearing as it was said. Additive only: old log entries have none of it, and
  * nothing places a track from these fields yet.
  */
-import { bearingSaid, clockSaid } from "../geo/clock";
+import { bearingSaid, clockSaid, facingSaid, turnClock } from "../geo/clock";
 import type { Direction, Intent, LastPosition } from "../geo/types";
 
 export type TrackBearingSource = "degrees" | "mils" | "clock" | "compass8";
@@ -12,6 +12,8 @@ export interface SightingGeometry {
   from: { lat: number; lon: number; radius_m: number } | null;
   bearing_deg: number | null;
   bearing_source: TrackBearingSource | null;
+  /** Where the speaker said they faced, degrees from north; null when not said. */
+  facing_deg: number | null;
 }
 
 const DIRECTION_DEG: Record<Direction, number> = {
@@ -35,15 +37,22 @@ export function sightingGeometry(
   last: LastPosition | null | undefined,
 ): SightingGeometry {
   const from = last ? { lat: last.lat, lon: last.lon, radius_m: Math.round(last.radius_m ?? last.uncertainty_m ?? 0) } : null;
+  const facing = facingSaid(transcript);
   const clock = clockSaid(transcript);
-  const bearing = clock ?? bearingSaid(transcript);
-  if (clock) return { from, bearing_deg: clock.deg, bearing_source: "clock" };
-  if (bearing) return { from, bearing_deg: bearing.deg, bearing_source: bearing.source ?? "degrees" };
+  if (clock) {
+    // A clock hour is the speaker's own: turn it when they said which way they face [224].
+    const turned = facing == null ? clock : turnClock(clock, facing);
+    return { from, bearing_deg: turned.deg, bearing_source: "clock", facing_deg: facing };
+  }
+  // A stated bearing is already from north: a facing does not turn it [229].
+  const bearing = bearingSaid(transcript);
+  if (bearing) return { from, bearing_deg: bearing.deg, bearing_source: bearing.source ?? "degrees", facing_deg: facing };
   const relation = intent?.relation && /_of$/.test(intent.relation) ? intent.relation.replace(/_of$/, "") : null;
   const direction = (intent?.direction ?? (relation as Direction | null)) ?? null;
   return {
     from,
     bearing_deg: direction ? DIRECTION_DEG[direction] : null,
     bearing_source: direction ? "compass8" : null,
+    facing_deg: facing,
   };
 }

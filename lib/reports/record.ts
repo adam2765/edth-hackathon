@@ -285,6 +285,7 @@ export async function saveReport(full: ReportInput, now = Date.now()): Promise<S
         from: geometry.from,
         ...(geometry.bearing_deg != null ? { bearing_deg: geometry.bearing_deg } : {}),
         ...(geometry.bearing_source != null ? { bearing_source: geometry.bearing_source } : {}),
+        ...(geometry.facing_deg != null ? { facing_deg: geometry.facing_deg } : {}),
       };
     }
     // A report about a track never moves the speaker.

@@ -47,6 +47,8 @@ export interface TrackSighting {
   /** The continuous bearing as said, or the centre of a compass bin; null when none. */
   bearing_deg?: number | null;
   bearing_source?: "degrees" | "mils" | "clock" | "compass8" | null;
+  /** Where the speaker said they faced, degrees from north. */
+  facing_deg?: number | null;
 }
 
 export interface ReportEntry {
