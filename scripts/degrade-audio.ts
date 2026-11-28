@@ -156,6 +156,7 @@ function main(): void {
           console.log(`${profile}/${condition}  ${relative(root, target)}`);
           continue;
         }
+        mkdirSync(join(target, ".."), { recursive: true });
         if (condition === "resample_8k") ffmpeg(ffmpegResample8k(clip.file, target));
         else if (condition === "bandpass_300_3400") ffmpeg(ffmpegBandpass(clip.file, target));
         else if (condition === "opus_6k") {
