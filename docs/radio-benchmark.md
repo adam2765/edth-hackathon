@@ -1,0 +1,71 @@
+# Radio benchmark: degraded audio
+
+The radio benchmark measures how the pipeline behaves on speech degraded like a radio net. This
+page covers the first step: producing the degraded clips. It is measurement only; nothing in the
+app changes.
+
+## Status, 28 November
+
+Built, not run. `scripts/degrade-audio.ts`, its tests and the noise downloader are in the branch.
+This Windows computer has no `ffmpeg` on `PATH`, so no degraded file has been produced here and no
+number from the benchmark exists yet. `npx tsc --noEmit`, eslint and `npx vitest run` pass.
+
+## Clips
+
+The source is `transmitter/scenarios/audio/`: 29 clips, synthetic macOS voices, 15 English, 3 French
+and 11 Ukrainian. They are not radio recordings; the report must say so and must not draw a French
+conclusion from three clips.
+
+## Conditions
+
+| id | What it does |
+|---|---|
+| `resample_8k` | Resample to 8 kHz, mono, 16-bit |
+| `bandpass_300_3400` | 300–3400 Hz passband, second-order high and low pass |
+| `opus_6k` | Opus at 6 kbps, voice mode, constant bitrate, decoded back to WAV |
+| `noise_20db` | Add noise at 20 dB SNR |
+| `noise_10db` | Add noise at 10 dB SNR |
+| `noise_5db` | Add noise at 5 dB SNR |
+| `noise_0db` | Add noise at 0 dB SNR |
+| `clip` | +12 dB then hard clip at full scale |
+| `dropout` | Two cuts of 50–200 ms, silent |
+
+The SNR is measured on the speech's active RMS: 20 ms frames within 25 dB of the loudest frame. The
+noise is scaled to that level; the mix keeps both signals if the peak would pass full scale. The
+same seed gives the same noise file, offset and dropout positions.
+
+## Noise sets
+
+The sets are not in the repo. The downloader writes them under the git-ignored `.data/noise/`; only
+the downloader and this catalogue are committed.
+
+| Set | What | Source | Licence |
+|---|---|---|---|
+| ESC-50 | 2,000 five-second environmental recordings | https://github.com/karoldvl/ESC-50 | CC BY-NC 3.0 (non-commercial) |
+| DEMAND | 16 kHz environmental scenes | https://zenodo.org/records/1227121 | CC BY-SA 3.0 per the dataset description; Zenodo metadata says CC BY 4.0 |
+| MUSAN noise | The noise subset of MUSAN | https://www.openslr.org/17/ | CC BY 4.0 |
+
+ESC-50 and four DEMAND scenes (STRAFFIC, NPARK, OOFFICE, TMETRO) are the default. MUSAN is about
+11 GB and needs `--yes`.
+
+## Run it
+
+```bash
+npm run noise:download                       # ESC-50 and four DEMAND scenes
+npx tsx scripts/download-noise.ts --list      # names and licences
+npx tsx scripts/degrade-audio.ts --dry-run    # plan, no ffmpeg
+npm run degrade:audio                         # all conditions
+npm run degrade:audio -- --conditions noise_10db,opus_6k
+npm test -- tests/degradation.test.ts
+```
+
+Output goes to `.data/radio/degraded/<condition>/<scenario>/<step>.wav`; the clean copy is under
+`clean/`. `.data/` is ignored. Do not commit noise or degraded audio: the repo is public.
+
+## Limits
+
+- Codec2 is not used: stock ffmpeg rarely includes it, and Opus at 6 kbps is the default. A local
+  ffmpeg built with libcodec2 can add it later without changing the condition names.
+- The clips are synthetic and clean. The benchmark is about degradation, not about a real radio
+  microphone, a real speaker or real channel noise.
+- No speech-to-text or coordinator is called here; the harness is a later step.

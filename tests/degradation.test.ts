@@ -1,0 +1,140 @@
+import { describe, expect, it } from "vitest";
+import { parseWav } from "../lib/audio/levels";
+import {
+  activeRms,
+  addNoiseAtSnr,
+  applyClip,
+  applyDropouts,
+  DEFAULT_SEED,
+  DEGRADATIONS,
+  dropoutCuts,
+  ffmpegBandpass,
+  ffmpegOpusEncode,
+  ffmpegResample8k,
+  isNoiseFile,
+  isDegradation,
+  NOISE_SETS,
+  pickNoiseFile,
+  rms,
+  rngFrom,
+  seedFrom,
+  writeWav16,
+} from "../lib/evals/degradation";
+
+const RATE = 16000;
+
+function speech(seconds = 1): Float32Array {
+  const out = new Float32Array(Math.round(RATE * seconds));
+  for (let i = 0; i < out.length; i++) out[i] = 0.1 * Math.sin((2 * Math.PI * 440 * i) / RATE);
+  return out;
+}
+
+function noise(seconds = 1): Float32Array {
+  const rng = rngFrom(7);
+  const out = new Float32Array(Math.round(RATE * seconds));
+  for (let i = 0; i < out.length; i++) out[i] = (rng() - 0.5) * 0.2;
+  return out;
+}
+
+describe("WAV output", () => {
+  it("writes 16-bit mono that parseWav reads back", () => {
+    const pcm = { sampleRate: RATE, samples: speech(0.1) };
+    const back = parseWav(writeWav16(pcm));
+    expect(back.sampleRate).toBe(RATE);
+    expect(back.samples.length).toBe(pcm.samples.length);
+    for (let i = 0; i < 10; i++) expect(back.samples[i]).toBeCloseTo(pcm.samples[i], 3);
+  });
+});
+
+describe("signal-to-noise mix", () => {
+  it("puts the noise at the requested level on the speech's active RMS", () => {
+    const s = { sampleRate: RATE, samples: speech() };
+    const n = { sampleRate: RATE, samples: noise() };
+    const mixed = addNoiseAtSnr(s, n, 10, rngFrom(3));
+    const residual = new Float32Array(mixed.samples.length);
+    for (let i = 0; i < residual.length; i++) residual[i] = mixed.samples[i] - s.samples[i];
+    const expected = activeRms(s.samples, RATE) / 10 ** (10 / 20);
+    expect(rms(residual) / expected).toBeCloseTo(1, 2);
+  });
+
+  it("is deterministic for the same seed", () => {
+    const s = { sampleRate: RATE, samples: speech(0.2) };
+    const n = { sampleRate: RATE, samples: noise(0.5) };
+    const a = addNoiseAtSnr(s, n, 5, rngFrom(42));
+    const b = addNoiseAtSnr(s, n, 5, rngFrom(42));
+    expect(Array.from(a.samples)).toEqual(Array.from(b.samples));
+    const c = addNoiseAtSnr(s, n, 5, rngFrom(43));
+    expect(Array.from(a.samples)).not.toEqual(Array.from(c.samples));
+  });
+});
+
+describe("clipping and dropouts", () => {
+  it("clips a hot signal and leaves a quiet one alone", () => {
+    const pcm = { sampleRate: RATE, samples: new Float32Array([0.5, -0.5, 0.01, -0.01]) };
+    const out = applyClip(pcm, 12);
+    expect(out.samples[0]).toBe(1);
+    expect(out.samples[1]).toBe(-1);
+    expect(out.samples[2]).toBeCloseTo(0.01 * 10 ** (12 / 20), 6);
+  });
+
+  it("cuts 50 to 200 ms ranges and silences exactly them", () => {
+    const pcm = { sampleRate: RATE, samples: new Float32Array(RATE).fill(1) };
+    const cuts = dropoutCuts(pcm.samples.length, RATE, rngFrom(5), { count: 2 });
+    expect(cuts).toHaveLength(2);
+    for (const cut of cuts) {
+      const ms = ((cut.end - cut.start) / RATE) * 1000;
+      expect(ms).toBeGreaterThanOrEqual(49);
+      expect(ms).toBeLessThanOrEqual(201);
+    }
+    const out = applyDropouts(pcm, rngFrom(5), { count: 2 });
+    for (const cut of cuts) {
+      expect(out.samples[cut.start]).toBe(0);
+      expect(out.samples[cut.end - 1]).toBe(0);
+    }
+    expect(out.samples[0]).toBe(1);
+  });
+});
+
+describe("noise catalogue and choice", () => {
+  it("names a source and a licence for each set", () => {
+    expect(NOISE_SETS).toHaveLength(3);
+    for (const set of NOISE_SETS) {
+      expect(set.source).toMatch(/^https:\/\//);
+      expect(set.licence.length).toBeGreaterThan(3);
+    }
+  });
+
+  it("picks the same file for the same seed and clip", () => {
+    const files = ["b.wav", "a.wav", "c.wav"];
+    expect(pickNoiseFile(files, DEFAULT_SEED, "vincennes-demo/v1")).toBe(pickNoiseFile(files, DEFAULT_SEED, "vincennes-demo/v1"));
+    expect(files).toContain(pickNoiseFile(files, DEFAULT_SEED, "kyiv-demo/k1"));
+  });
+
+  it("does not treat MUSAN music or speech as noise", () => {
+    expect(isNoiseFile("musan/noise/free-sound/a.wav")).toBe(true);
+    expect(isNoiseFile("musan/music/a.wav")).toBe(false);
+    expect(isNoiseFile("esc50/audio/a.wav")).toBe(true);
+    expect(isNoiseFile("notes.txt")).toBe(false);
+  });
+});
+
+describe("conditions", () => {
+  it("lists every condition once", () => {
+    expect(new Set(DEGRADATIONS).size).toBe(DEGRADATIONS.length);
+    expect(isDegradation("opus_6k")).toBe(true);
+    expect(isDegradation("nope")).toBe(false);
+  });
+
+  it("builds the ffmpeg arguments the benchmark promises", () => {
+    expect(ffmpegResample8k("a.wav", "b.wav")).toContain("8000");
+    expect(ffmpegBandpass("a.wav", "b.wav").join(" ")).toContain("highpass=f=300");
+    expect(ffmpegBandpass("a.wav", "b.wav").join(" ")).toContain("lowpass=f=3400");
+    expect(ffmpegOpusEncode("a.wav", "b.opus")).toContain("6k");
+    expect(ffmpegOpusEncode("a.wav", "b.opus")).toContain("libopus");
+  });
+
+  it("hashes seeds reproducibly", () => {
+    expect(seedFrom("a", 1)).toBe(seedFrom("a", 1));
+    expect(seedFrom("a", 1)).not.toBe(seedFrom("a", 2));
+  });
+});
