@@ -6,6 +6,7 @@ import {
   applyClip,
   applyDropouts,
   DEFAULT_SEED,
+  degradationSeed,
   DEGRADATIONS,
   dropoutCuts,
   ffmpegBandpass,
@@ -67,6 +68,28 @@ describe("signal-to-noise mix", () => {
     expect(Array.from(a.samples)).toEqual(Array.from(b.samples));
     const c = addNoiseAtSnr(s, n, 5, rngFrom(43));
     expect(Array.from(a.samples)).not.toEqual(Array.from(c.samples));
+  });
+});
+
+describe("deterministic regeneration", () => {
+  it("gives the same samples when a profile/condition/clip is made twice", () => {
+    const speechPcm = { sampleRate: RATE, samples: speech(0.4) };
+    const noisePcm = { sampleRate: RATE, samples: noise(0.8) };
+    const seed = degradationSeed(DEFAULT_SEED, "analog", "noise_5db", "vincennes-demo", "v1", "noise");
+    const a = addNoiseAtSnr(speechPcm, noisePcm, 5, rngFrom(seed));
+    const b = addNoiseAtSnr(speechPcm, noisePcm, 5, rngFrom(seed));
+    expect(Array.from(a.samples)).toEqual(Array.from(b.samples));
+    const other = degradationSeed(DEFAULT_SEED, "digital", "noise_5db", "vincennes-demo", "v1", "noise");
+    const c = addNoiseAtSnr(speechPcm, noisePcm, 5, rngFrom(other));
+    expect(Array.from(a.samples)).not.toEqual(Array.from(c.samples));
+  });
+
+  it("gives the same dropout samples for the same seed", () => {
+    const pcm = { sampleRate: RATE, samples: speech(0.5) };
+    const seed = degradationSeed(DEFAULT_SEED, "analog", "dropout", "vincennes-demo", "v1", "dropout");
+    const a = applyDropouts(pcm, rngFrom(seed));
+    const b = applyDropouts(pcm, rngFrom(seed));
+    expect(Array.from(a.samples)).toEqual(Array.from(b.samples));
   });
 });
 

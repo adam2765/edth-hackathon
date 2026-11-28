@@ -90,6 +90,11 @@ export function seedFrom(...parts: (string | number)[]): number {
   return h >>> 0;
 }
 
+/** The seed for one clip's noise or dropout: profile, condition and clip all take part. */
+export function degradationSeed(seed: number, profile: string, condition: string, scenario: string, step: string, kind: "noise" | "dropout"): number {
+  return seedFrom("radio-degradation", seed, profile, condition, scenario, step, kind);
+}
+
 export function rngFrom(seed: number): () => number {
   let a = seed >>> 0;
   return () => {

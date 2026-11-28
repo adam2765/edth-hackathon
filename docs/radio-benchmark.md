@@ -49,7 +49,8 @@ of either default profile. Opus in the digital profile resamples to 8 kHz itself
 
 The SNR is measured on the speech's active RMS: 20 ms frames within 25 dB of the loudest frame. The
 noise is scaled to that level; the mix keeps both signals if the peak would pass full scale. The
-same seed gives the same noise file, offset and dropout positions.
+same seed gives the same noise file, offset and dropout positions for the same clip, condition and
+profile. Changing the profile or the condition changes the draw, so each group is reproducible.
 
 ## Noise sets
 

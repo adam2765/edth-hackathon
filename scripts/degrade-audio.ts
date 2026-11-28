@@ -18,6 +18,7 @@ import {
   addNoiseAtSnr,
   applyClip,
   applyDropouts,
+  degradationSeed,
   ffmpegBandpass,
   ffmpegNoiseBed,
   ffmpegOpusDecode,
@@ -165,7 +166,7 @@ function main(): void {
         } else if (condition === "clip") {
           writePcm(target, applyClip(speech!));
         } else if (condition === "dropout") {
-          writePcm(target, applyDropouts(speech!, rngFrom(seedFrom(seed, profile, clip.scenario, clip.step, "dropout"))));
+          writePcm(target, applyDropouts(speech!, rngFrom(degradationSeed(seed, profile, condition, clip.scenario, clip.step, "dropout"))));
         } else {
           const snr = Number(condition.replace("noise_", "").replace("db", ""));
           const noise = pickNoiseFile(noiseFiles, seed, `${clip.scenario}/${clip.step}`);
