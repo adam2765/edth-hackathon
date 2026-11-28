@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { parseWav } from "../lib/audio/levels";
 import {
   activeRms,
+  addFilteredNoiseAtSnr,
+  NOISE_MIX_GAIN,
   addNoiseAtSnr,
   applyClip,
   applyDropouts,
@@ -63,6 +65,21 @@ describe("channel filter", () => {
   });
 });
 
+describe("filtered-noise SNR", () => {
+  it("hits the target after the channel filter", () => {
+    const speechPcm = { sampleRate: RATE, samples: speech(0.5) };
+    const noisePcm = { sampleRate: RATE, samples: noise(1) };
+    const mixed = addFilteredNoiseAtSnr(speechPcm, noisePcm, 10, rngFrom(9));
+    const filtered = bandpassPcm(speechPcm);
+    const reference = new Float32Array(filtered.samples.length);
+    for (let i = 0; i < reference.length; i++) reference[i] = filtered.samples[i] * NOISE_MIX_GAIN;
+    const residual = new Float32Array(mixed.samples.length);
+    for (let i = 0; i < residual.length; i++) residual[i] = mixed.samples[i] - reference[i];
+    const snr = 20 * Math.log10(activeRms(reference, RATE) / rms(residual));
+    expect(snr).toBeCloseTo(10, 1);
+  });
+});
+
 describe("signal-to-noise mix", () => {
   it("puts the noise at the requested level on the speech's active RMS", () => {
     const s = { sampleRate: RATE, samples: speech() };
@@ -86,21 +103,21 @@ describe("signal-to-noise mix", () => {
 });
 
 describe("deterministic regeneration", () => {
-  it("gives the same samples when a profile/condition/clip is made twice", () => {
+  it("gives the same noise to both profiles and a different one to another condition", () => {
     const speechPcm = { sampleRate: RATE, samples: speech(0.4) };
     const noisePcm = { sampleRate: RATE, samples: noise(0.8) };
-    const seed = degradationSeed(DEFAULT_SEED, "analog", "noise_5db", "vincennes-demo", "v1", "noise");
-    const a = addNoiseAtSnr(speechPcm, noisePcm, 5, rngFrom(seed));
-    const b = addNoiseAtSnr(speechPcm, noisePcm, 5, rngFrom(seed));
-    expect(Array.from(a.samples)).toEqual(Array.from(b.samples));
-    const other = degradationSeed(DEFAULT_SEED, "digital", "noise_5db", "vincennes-demo", "v1", "noise");
-    const c = addNoiseAtSnr(speechPcm, noisePcm, 5, rngFrom(other));
-    expect(Array.from(a.samples)).not.toEqual(Array.from(c.samples));
+    const seed = degradationSeed(DEFAULT_SEED, "noise_5db", "vincennes-demo", "v1", "noise");
+    const analog = addFilteredNoiseAtSnr(speechPcm, noisePcm, 5, rngFrom(seed));
+    const digital = addFilteredNoiseAtSnr(speechPcm, noisePcm, 5, rngFrom(seed));
+    expect(Array.from(analog.samples)).toEqual(Array.from(digital.samples));
+    const other = degradationSeed(DEFAULT_SEED, "noise_0db", "vincennes-demo", "v1", "noise");
+    const changed = addFilteredNoiseAtSnr(speechPcm, noisePcm, 5, rngFrom(other));
+    expect(Array.from(analog.samples)).not.toEqual(Array.from(changed.samples));
   });
 
   it("gives the same dropout samples for the same seed", () => {
     const pcm = { sampleRate: RATE, samples: speech(0.5) };
-    const seed = degradationSeed(DEFAULT_SEED, "analog", "dropout", "vincennes-demo", "v1", "dropout");
+    const seed = degradationSeed(DEFAULT_SEED, "dropout", "vincennes-demo", "v1", "dropout");
     const a = applyDropouts(pcm, rngFrom(seed));
     const b = applyDropouts(pcm, rngFrom(seed));
     expect(Array.from(a.samples)).toEqual(Array.from(b.samples));

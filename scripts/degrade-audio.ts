@@ -15,7 +15,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFi
 import { join, relative, resolve } from "node:path";
 import { parseWav, type Pcm } from "../lib/audio/levels";
 import {
-  addNoiseAtSnr,
+  addFilteredNoiseAtSnr,
   applyClip,
   applyDropouts,
   bandpassPcm,
@@ -171,16 +171,16 @@ function main(): void {
         let noiseFile: string | null = null;
         if (condition.startsWith("noise_")) {
           const snr = Number(condition.replace("noise_", "").replace("db", ""));
-          noiseFile = pickNoiseFile(noiseFiles, seed, `${profile}/${condition}/${clip.scenario}/${clip.step}`);
-          const rng = rngFrom(degradationSeed(seed, profile, condition, clip.scenario, clip.step, "noise"));
-          processed = addNoiseAtSnr(speech!, bed(noiseFile), snr, rng);
+          noiseFile = pickNoiseFile(noiseFiles, seed, `${condition}/${clip.scenario}/${clip.step}`);
+          const rng = rngFrom(degradationSeed(seed, condition, clip.scenario, clip.step, "noise"));
+          processed = addFilteredNoiseAtSnr(speech!, bed(noiseFile), snr, rng);
         } else if (condition === "clip") {
           processed = applyClip(speech!);
         } else if (condition === "dropout") {
-          processed = applyDropouts(speech!, rngFrom(degradationSeed(seed, profile, condition, clip.scenario, clip.step, "dropout")));
+          processed = applyDropouts(speech!, rngFrom(degradationSeed(seed, condition, clip.scenario, clip.step, "dropout")));
         }
-        // The channel filter comes after the effect; the isolated Opus condition has no filter.
-        if (!isolatedOpus) processed = bandpassPcm(processed);
+        // Noise is already a filtered-speech + filtered-noise mix; the other effects take the filter here.
+        if (!isolatedOpus && !condition.startsWith("noise_")) processed = bandpassPcm(processed);
         if (profile === "digital" && !isolatedOpus) {
           const temp = join(workDir, "opus", profile, condition, clip.scenario, `${clip.step}.wav`);
           const opus = join(workDir, "opus", profile, condition, clip.scenario, `${clip.step}.opus`);

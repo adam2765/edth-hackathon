@@ -91,8 +91,8 @@ export function seedFrom(...parts: (string | number)[]): number {
 }
 
 /** The seed for one clip's noise or dropout: profile, condition and clip all take part. */
-export function degradationSeed(seed: number, profile: string, condition: string, scenario: string, step: string, kind: "noise" | "dropout"): number {
-  return seedFrom("radio-degradation", seed, profile, condition, scenario, step, kind);
+export function degradationSeed(seed: number, condition: string, scenario: string, step: string, kind: "noise" | "dropout"): number {
+  return seedFrom("radio-degradation", seed, condition, scenario, step, kind);
 }
 
 export function rngFrom(seed: number): () => number {
@@ -175,6 +175,31 @@ export function applyClip(pcm: Pcm, gainDb = 12): Pcm {
     out[i] = Math.max(-1, Math.min(1, x));
   }
   return { sampleRate: pcm.sampleRate, samples: out };
+}
+
+/**
+ * Mix noise that has already gone through the channel: filter the speech and the noise with the
+ * same 300-3400 Hz filter, scale the filtered noise on the filtered speech's active RMS, then add.
+ * The target is therefore the SNR after the filter, not before it.
+ */
+export const NOISE_MIX_GAIN = 0.3;
+export function addFilteredNoiseAtSnr(speech: Pcm, noise: Pcm, snrDb: number, rng: () => number): Pcm {
+  const speechF = bandpassPcm(speech);
+  const noiseF = bandpassPcm(noise);
+  if (speechF.sampleRate !== noiseF.sampleRate) throw new Error("speech and noise sample rates differ");
+  const n = speechF.samples.length;
+  if (!n || !noiseF.samples.length) throw new Error("empty speech or noise");
+  const offset = noiseF.samples.length > n ? Math.floor(rng() * (noiseF.samples.length - n)) : 0;
+  const bed = new Float32Array(n);
+  for (let i = 0; i < n; i++) bed[i] = noiseF.samples[(offset + i) % noiseF.samples.length];
+  const speechLevel = activeRms(speechF.samples, speechF.sampleRate);
+  const noiseLevel = rms(bed);
+  if (!(speechLevel > 0)) throw new Error("speech is silent after the filter");
+  if (!(noiseLevel > 0)) throw new Error("noise is silent after the filter");
+  const gain = speechLevel / 10 ** (snrDb / 20) / noiseLevel;
+  const out = new Float32Array(n);
+  for (let i = 0; i < n; i++) out[i] = NOISE_MIX_GAIN * (speechF.samples[i] + bed[i] * gain);
+  return { sampleRate: speechF.sampleRate, samples: out };
 }
 
 export interface DropoutOptions {

@@ -36,7 +36,9 @@ Two profiles are produced and reported separately:
 `resample_8k` is a diagnostic condition available with `--conditions resample_8k`; it is not part
 of either default profile. Opus in the digital profile resamples to 8 kHz itself. A fourth-order
 Butterworth at 3.4 kHz is only -6.7 dB at 5 kHz and -19.1 dB at 100 Hz, so it cannot meet the
-benchmark's -20 dB test; the channel uses 7 cascaded second-order sections (14th order).
+benchmark's -20 dB test; the channel uses 7 cascaded second-order sections (14th order). This is
+an idealised digital filter, not a measured radio channel. The analog output stays at 16 kHz; the
+Opus path decodes to 8 kHz.
 
 ## Conditions
 
@@ -52,12 +54,13 @@ benchmark's -20 dB test; the channel uses 7 cascaded second-order sections (14th
 | `clip` | +12 dB then hard clip at full scale |
 | `dropout` | Two cuts of 50–200 ms, silent |
 
-The SNR target is set **before the channel filter**, on the speech's active RMS: 20 ms frames
-within 25 dB of the loudest frame. The noise is scaled to that level; the channel filter then
-changes the measured SNR, which is reported after the filter as well. A 0 dB target can come out
-above 0 dB after the filter when the drawn noise is mostly outside 300–3400 Hz. The
-same seed gives the same noise file, offset and dropout positions for the same clip, condition and
-profile. Changing the profile or the condition changes the draw, so each group is reproducible.
+The SNR target is defined **after the channel**. The speech and the noise are filtered with the
+same 300?3400 Hz filter; the filtered noise is scaled so that its RMS against the filtered
+speech's active RMS (20 ms frames within 25 dB of the loudest frame) equals the target; then they
+are added. The written file is checked independently and must be within 0.5 dB of the target. The
+noise mixes are written at 0.3 of full scale to leave headroom; the SNR is unchanged. The same seed
+gives the same noise file, offset and dropout positions for the same clip and condition: the analog
+and digital profiles draw the same noise. Changing the condition changes the draw.
 
 ## Noise sets
 
