@@ -536,6 +536,37 @@ function main() {
   }
   console.log("");
 
+  console.log("### Intermediate bearing spreads, 500 trials per row\n");
+  console.log("| spread | min 10? / wide .25 | 10? / .5 | 15? / .25 | 15? / .5 | 25? / .25 | 25? / .5 |");
+  console.log("|---|---|---|---|---|---|---|");
+  for (const spread of [10, 15, 20, 30, 45]) {
+    const distance = 800;
+    const half = distance * Math.tan((spread * Math.PI) / 360);
+    const scenario: Scenario = {
+      id: `intermediate-${spread}`,
+      title: `spread ${spread}`,
+      area: "vincennes",
+      observers: [
+        { id: "A", e: -half, n: 0, sigma_m: OBSERVER_SIGMA_M },
+        { id: "B", e: half, n: 0, sigma_m: OBSERVER_SIGMA_M },
+      ],
+      start: { e: 0, n: distance - 50 },
+      end: { e: 0, n: distance + 50 },
+      kind: "bearings",
+      maxRange: 2500,
+    };
+    const cells: string[] = [];
+    for (const minSpreadDeg of [10, 15, 25]) {
+      for (const wideFraction of [0.25, 0.5]) {
+        const { fused } = runScenario(scenario, 5, seed, 500, { bearingSigmaDeg: 5 }, "uniform-area", { minSpreadDeg, wideFraction });
+        const total = fused.n + fused.unresolved + fused.failed;
+        cells.push(total ? p(fused.unresolved / total) : "-");
+      }
+    }
+    console.log(`| ${spread}? | ${cells.join(" | ")} |`);
+  }
+  console.log("");
+
   console.log("### Unresolved thresholds, 500 trials per row\n");
   console.log("| scenario | min spread | wide fraction | fused CEP50 | NEES | unresolved |");
   console.log("|---|---|---|---|---|---|");
