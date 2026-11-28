@@ -91,7 +91,7 @@ Entry heading: `## YYYY-MM-DD, attack|tune|baseline: <rule> [<extractor>]`.
 |---|---|---|
 | `claude/command-post` | 260 to 278 | yes, after 259 from main |
 | `claude/fusion` | 260 | yes |
-| `claude/radio-benchmark` | 260 | yes |
+| `claude/radio-benchmark` | 260 to 261 | yes |
 
 Nothing is renumbered now. The first branch merged back after main keeps 260; the others move after
 the highest line present at that moment. This table is the reminder, not a decision.

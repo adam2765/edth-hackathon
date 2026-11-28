@@ -76,6 +76,29 @@ Output goes to `.data/radio/degraded/<profile>/<condition>/<scenario>/<step>.wav
 is under `<profile>/clean/`. `.data/` is ignored. Do not commit noise or degraded audio: the repo is
 public.
 
+## Harness and metrics, step 2
+
+`scripts/eval-radio.ts` sends each degraded clip to a running coordinator and scores the reply:
+
+- word error rate against the scenario's words, with both sides normalised (case, punctuation and
+  common number words, so ???????? equals 300);
+- place, relation, distance and bearing accuracy, against the scenario's expected outcome and the
+  extraction case's fields;
+- placement error in metres (median and 90th percentile), against the expected gazetteer point;
+- the risk/coverage curve: coverage of confident placements, the share of those that are wrong, and
+  the share of questions; a question is never counted as a placement;
+- bootstrap intervals for the placement error and Wilson intervals for proportions.
+
+The two profiles are scored separately. The harness refuses to start when the degraded clips, the
+coordinator or speech-to-text are missing, and it prints the planned number of speech-to-text calls;
+above 300 it needs `--yes`. It has not been run here: there is no ffmpeg, no degraded clip and no
+speech-to-text on this computer. No number is written before those exist.
+
+```bash
+npm run eval:radio -- --dry-run
+npm run eval:radio -- --profile analog --base http://localhost:3117
+```
+
 ## Limits
 
 - Codec2 is not used: stock ffmpeg rarely includes it, and Opus at 6 kbps is the default. A local
