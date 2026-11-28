@@ -137,9 +137,12 @@ and its n is that count. Clips that fail clean are listed apart, with their tran
 answer and the coordinator's answer. A degraded run that has no clean rows of its own takes the
 baseline with `--baseline <clean.jsonl>`.
 
-Speech-to-text results are cached under `.data/stt-cache/`, out of git. The key is the model and a
-SHA-256 of the audio, with the request's language, prompt and bias terms; a preparation clip or a
-rerun in the same context does not call the provider again.
+Speech-to-text results are cached under `.data/stt-cache/`, out of git. The cache is **off by
+default**: only a coordinator started with `STT_CACHE=1` reads or writes it. `--start` starts the
+coordinator with that variable set. The key is the model and a SHA-256 of the audio, with the
+request's language, prompt and bias terms; a preparation clip or a rerun in the same context does
+not call the provider again. A dry run prints the clips to evaluate, the coordinator sends, the
+STT calls left outside the cache, and the time at `--pace`.
 
 The harness refuses to start when the degraded clips, the coordinator or speech-to-text are
 missing, and it prints the planned number of speech-to-text calls; above 300 it needs `--yes`.

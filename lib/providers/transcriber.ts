@@ -188,8 +188,8 @@ export function getTranscriber(): Transcriber {
   else if (process.env.MISTRAL_API_KEY) inner = new MistralTranscriber(process.env.MISTRAL_API_KEY);
   else if (process.env.GRADIUM_API_KEY) throw new Error("GRADIUM_API_KEY is set but the Gradium transcriber is not built in stage 1");
   else throw new Error("No speech-to-text key: set MISTRAL_API_KEY, or run offline with PROVIDER_MODE=local (docs/setup.md, part 3)");
-  // The provider is not called again for the same clip in the same context; the cache is in .data/.
-  cached = process.env.NODE_ENV === "test" ? inner : new CachedTranscriber(inner);
+  // Off by default: only a benchmark run, started with STT_CACHE=1, keeps the cache in .data/.
+  cached = process.env.STT_CACHE === "1" ? new CachedTranscriber(inner) : inner;
   return cached;
 }
 

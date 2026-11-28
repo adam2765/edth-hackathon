@@ -1,23 +1,27 @@
 /**
  * Radio benchmark harness: sends each degraded clip through the coordinator and scores the reply.
  *
- *   npx tsx scripts/eval-radio.ts --dry-run          plan and call count, no network
- *   npx tsx scripts/eval-radio.ts --profile analog
+ *   npx tsx scripts/eval-radio.ts --dry-run          plan, calls and time, no network
+ *   npx tsx scripts/eval-radio.ts --start --profile analog
  *   npx tsx scripts/eval-radio.ts --base http://localhost:3117 --yes
+ *
+ * `--start` starts the coordinator with STT_CACHE=1; otherwise the coordinator must already run.
  *
  * It needs degraded clips (npm run degrade:audio, which needs ffmpeg), a running coordinator and
  * speech-to-text (MISTRAL_API_KEY, or PROVIDER_MODE=local with whisper-server). Every one of those
  * is checked before a call; the script stops with a message instead of inventing a result.
  */
+import { spawn, spawnSync, type ChildProcess } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { AreaId } from "../lib/geo/areas";
-import { loadGazetteer } from "../lib/geo/gazetteer";
+import { AREAS, speechHints, whisperPrompt, WHISPER_PROMPT_PLACES, type AreaId } from "../lib/geo/areas";
+import { biasTerms, loadGazetteer } from "../lib/geo/gazetteer";
 import type { LatLon } from "../lib/geo/geo";
 import { normText } from "../lib/evals/extraction";
-import { riskCoverage, summarise, type RadioRecord } from "../lib/evals/radio";
-import { buildReport } from "../lib/evals/radioReport";
+import { outcomeCorrect, riskCoverage, summarise, type RadioRecord } from "../lib/evals/radio";
+import { buildReport, clipKey } from "../lib/evals/radioReport";
+import { FileSttCache } from "../lib/providers/sttCache";
 
 const root = join(__dirname, "..");
 if (existsSync(join(root, ".env.local"))) process.loadEnvFile(join(root, ".env.local"));
@@ -156,6 +160,61 @@ function cleanAudio(profile: string, scenario: string, step: string): string {
   return join(degraded, profile, "clean", scenario, `${step}.wav`);
 }
 
+function prepSteps(sc: Scenario, step: Step): Step[] {
+  const index = sc.steps.findIndex((s) => s.id === step.id);
+  return stateful(sc) ? sc.steps.slice(0, index) : [];
+}
+
+function loadBaseline(): RadioRecord[] | undefined {
+  if (!baselineArg) return undefined;
+  return readFileSync(resolve(root, baselineArg), "utf8")
+    .trim()
+    .split(/\r?\n/)
+    .filter(Boolean)
+    .map((line) => JSON.parse(line) as RadioRecord);
+}
+
+/** The clips the clean baseline says are correct; a degraded group scores only these. */
+function cleanCorrectClips(baseline: RadioRecord[] | undefined): Set<string> | null {
+  const clean = (baseline ?? []).filter((r) => r.condition === "clean");
+  if (!clean.length) return null;
+  return new Set(clean.filter(outcomeCorrect).map(clipKey));
+}
+
+const cache = new FileSttCache();
+const biasByArea = new Map<AreaId, string[]>();
+const promptByArea = new Map<AreaId, string | null>();
+
+function hintsFor(area: AreaId, lang: string): string[] {
+  let bias = biasByArea.get(area);
+  if (!bias) {
+    const words = AREAS[area].speechWords;
+    bias = [...words, ...biasTerms(loadGazetteer(area), 100 - words.length)];
+    biasByArea.set(area, bias);
+  }
+  return speechHints(AREAS[area], bias, lang as "en" | "fr" | "uk");
+}
+
+function promptFor(area: AreaId): string | null {
+  let prompt = promptByArea.get(area);
+  if (prompt === undefined) {
+    prompt = whisperPrompt([], biasTerms(loadGazetteer(area), WHISPER_PROMPT_PLACES));
+    promptByArea.set(area, prompt);
+  }
+  return prompt;
+}
+
+function sttCacheModel(): string {
+  return process.env.PROVIDER_MODE === "local" ? "whisper-server" : `mistral:${process.env.MISTRAL_STT_MODEL || "voxtral-mini-transcribe-3"}`;
+}
+
+function cacheKeyFor(area: AreaId, step: Step, file: string): string {
+  return cache.key(sttCacheModel(), readFileSync(file), hintsFor(area, step.lang), {
+    language: step.lang,
+    prompt: promptFor(area),
+  });
+}
+
 function one(value: string | string[] | undefined): string | null {
   if (value == null) return null;
   return Array.isArray(value) ? (value[0] ?? null) : value;
@@ -276,8 +335,57 @@ function sttModel(): string {
   return `mistral:${process.env.MISTRAL_STT_MODEL || "voxtral-mini-transcribe-3"}`;
 }
 
+let coordinator: ChildProcess | null = null;
+
+function stopChild(child: ChildProcess): void {
+  if (child.exitCode != null) return;
+  if (process.platform === "win32" && child.pid) {
+    spawnSync("taskkill", ["/pid", String(child.pid), "/T", "/F"], { stdio: "ignore" });
+  } else {
+    child.kill("SIGTERM");
+  }
+}
+
+process.on("exit", () => {
+  if (coordinator) stopChild(coordinator);
+});
+
+async function coordinatorUp(): Promise<boolean> {
+  try {
+    const res = await fetch(`${base}/api/sessions`, { signal: AbortSignal.timeout(1_500) });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+/** Starts the coordinator with STT_CACHE=1, so only a benchmark run keeps the cache. */
+async function startCoordinator(): Promise<ChildProcess> {
+  if (await coordinatorUp()) throw new Error(`A coordinator already answers at ${base}; stop it before --start.`);
+  const port = new URL(base).port || "3117";
+  const child = spawn("npm", ["run", "dev", "--", "-p", port], {
+    cwd: root,
+    env: { ...process.env, STT_CACHE: "1" },
+    stdio: "inherit",
+    shell: process.platform === "win32",
+  });
+  for (let i = 0; i < 120; i++) {
+    if (await coordinatorUp()) return child;
+    if (child.exitCode != null) throw new Error(`The coordinator stopped while starting (${child.exitCode}).`);
+    await sleep(500);
+  }
+  stopChild(child);
+  throw new Error(`The coordinator did not answer at ${base} after 60 s.`);
+}
+
 async function main(): Promise<void> {
-  const list = plans();
+  const scs = scenarios();
+  const cs = cases();
+  const baseline = loadBaseline();
+  const allowed = cleanCorrectClips(baseline);
+  const all = plans();
+  const list = allowed ? all.filter((p) => allowed.has(`${p.scenario}/${p.step}`)) : all;
+  const excluded = all.length - list.length;
   if (!list.length) {
     const message = `No degraded clips under ${degraded}. Run npm run degrade:audio first; it needs ffmpeg and the noise sets (npm run noise:download).`;
     if (flag("dry-run")) {
@@ -288,19 +396,37 @@ async function main(): Promise<void> {
   }
   if (flag("dry-run")) {
     const counts = new Map<string, number>();
-    for (const plan of list) counts.set(plan.profile, (counts.get(plan.profile) ?? 0) + 1);
+    let prep = 0;
+    const keys = new Set<string>();
+    for (const plan of list) {
+      counts.set(plan.profile, (counts.get(plan.profile) ?? 0) + 1);
+      const sc = scs.get(plan.scenario);
+      const step = sc?.steps.find((s) => s.id === plan.step);
+      if (!sc || !step) continue;
+      keys.add(cacheKeyFor(sc.area, step, plan.file));
+      for (const p of prepSteps(sc, step)) {
+        prep++;
+        keys.add(cacheKeyFor(sc.area, p, cleanAudio(plan.profile, sc.id, p.id)));
+      }
+    }
+    const stt = [...keys].filter((key) => !existsSync(join(cache.dir, `${key}.json`))).length;
+    const sends = list.length + prep;
+    const seconds = Math.ceil((sends * paceMs) / 1000);
     console.log(`${list.length} clips: ${profiles.join("+")}${conditionFilter.size ? `, conditions ${[...conditionFilter].join(",")}` : ""}${onlyClips.size ? `, only ${[...onlyClips].join(",")}` : ""}`);
-    for (const profile of profiles) console.log(`  ${profile}: ${counts.get(profile) ?? 0} STT calls`);
-    console.log("No network call was made. The real run needs ffmpeg, a coordinator and speech-to-text.");
+    for (const profile of profiles) console.log(`  ${profile}: ${counts.get(profile) ?? 0} clips`);
+    console.log(`  evaluated clips: ${list.length}${excluded ? ` (${excluded} excluded by the clean baseline)` : ""}`);
+    console.log(`  coordinator sends: ${sends} (${list.length} target + ${prep} preparation)`);
+    console.log(`  STT calls outside the cache (with STT_CACHE=1): ${stt}`);
+    console.log(`  estimated time at ${paceMs} ms per send: ${seconds} s`);
+    console.log("No network call was made. The real run needs ffmpeg, a coordinator and speech-to-text; --start starts the coordinator with STT_CACHE=1.");
     return;
   }
+  if (flag("start")) coordinator = await startCoordinator();
   await guard();
   const calls = limit > 0 ? Math.min(limit, list.length) : list.length;
   if (calls > 300 && !flag("yes")) {
     throw new Error(`${calls} speech-to-text calls are planned. Re-run with --yes if that is acceptable, or use --profile, --condition or --limit.`);
   }
-  const scs = scenarios();
-  const cs = cases();
   const records: RadioRecord[] = [];
   let done = 0;
   for (const plan of list.slice(0, calls)) {
@@ -319,8 +445,7 @@ async function main(): Promise<void> {
     // A stateful scenario is replayed in one mission: the steps before this clip set up its tracks
     // and position, from their clean audio, and are not scored. Only this clip gets the condition.
     const c = cs.get(`${sc.area}:${normText(step.text)}`);
-    const index = sc.steps.findIndex((s) => s.id === step.id);
-    const prep = stateful(sc) ? sc.steps.slice(0, index) : [];
+    const prep = prepSteps(sc, step);
     let reply: Reply = {};
     try {
       for (const [i, p] of prep.entries()) {
@@ -368,13 +493,6 @@ async function main(): Promise<void> {
     done++;
     if (reply.error) console.error(`${plan.profile}/${plan.condition}/${plan.scenario}/${plan.step}: ${reply.error}`);
   }
-  const baseline = baselineArg
-    ? readFileSync(resolve(root, baselineArg), "utf8")
-        .trim()
-        .split(/\r?\n/)
-        .filter(Boolean)
-        .map((line) => JSON.parse(line) as RadioRecord)
-    : undefined;
   const outDir = join(root, "evals/results");
   mkdirSync(outDir, { recursive: true });
   const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-");
@@ -388,6 +506,10 @@ async function main(): Promise<void> {
   const report = file.replace(/\.jsonl$/, ".md");
   writeFileSync(report, buildReport(records, { at: new Date().toISOString(), base, stt: sttModel(), baseline }));
   console.log(`Saved ${relative(root, file)} and ${relative(root, report)}`);
+  if (coordinator) {
+    stopChild(coordinator);
+    coordinator = null;
+  }
 }
 
 const isMain = process.argv[1] != null && resolve(process.argv[1]) === fileURLToPath(import.meta.url);

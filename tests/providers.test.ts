@@ -41,6 +41,32 @@ describe("provider mode", () => {
     expect(getExtractor().name).toBe("ollama:ministral-3:8b");
   });
 
+  it("keeps the speech-to-text cache off unless STT_CACHE=1", async () => {
+    const { mkdtemp, readdir, rm } = await import("node:fs/promises");
+    const { tmpdir } = await import("node:os");
+    const { join } = await import("node:path");
+    const dir = await mkdtemp(join(tmpdir(), "stt-cache-provider-"));
+    try {
+      vi.stubEnv("PROVIDER_MODE", "");
+      vi.stubEnv("MISTRAL_API_KEY", "test-key");
+      vi.stubEnv("STT_CACHE", "");
+      vi.stubEnv("STT_CACHE_DIR", dir);
+      const response = () => new Response(JSON.stringify({ text: "I'm at Bérault.", language: "en" }));
+      vi.stubGlobal("fetch", vi.fn(async () => response()));
+      const off = await providers();
+      const clip = new Blob([new Uint8Array([1, 2, 3])], { type: "audio/wav" });
+      await off.getTranscriber().transcribe(clip, "audio/wav", []);
+      expect(await readdir(dir)).toEqual([]);
+
+      vi.stubEnv("STT_CACHE", "1");
+      const on = await providers();
+      await on.getTranscriber().transcribe(clip, "audio/wav", []);
+      expect((await readdir(dir)).filter((f) => f.endsWith(".json"))).toHaveLength(1);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
   it("never sends audio to Mistral in local mode, even with a key", async () => {
     vi.stubEnv("PROVIDER_MODE", "local");
     vi.stubEnv("MISTRAL_API_KEY", "test-key");
