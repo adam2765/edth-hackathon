@@ -9,6 +9,7 @@
  */
 import { providerMode, whisperUrl } from "./mode";
 import { fetchRetrying } from "./retry";
+import { CachedTranscriber } from "./sttCache";
 
 export interface TranscribeResult {
   text: string;
@@ -181,11 +182,14 @@ let cached: Transcriber | null = null;
 
 export function getTranscriber(): Transcriber {
   if (cached) return cached;
+  let inner: Transcriber;
   // Local mode never sends audio to Mistral, even with a key set.
-  if (providerMode() === "local") cached = new WhisperServerTranscriber();
-  else if (process.env.MISTRAL_API_KEY) cached = new MistralTranscriber(process.env.MISTRAL_API_KEY);
+  if (providerMode() === "local") inner = new WhisperServerTranscriber();
+  else if (process.env.MISTRAL_API_KEY) inner = new MistralTranscriber(process.env.MISTRAL_API_KEY);
   else if (process.env.GRADIUM_API_KEY) throw new Error("GRADIUM_API_KEY is set but the Gradium transcriber is not built in stage 1");
   else throw new Error("No speech-to-text key: set MISTRAL_API_KEY, or run offline with PROVIDER_MODE=local (docs/setup.md, part 3)");
+  // The provider is not called again for the same clip in the same context; the cache is in .data/.
+  cached = process.env.NODE_ENV === "test" ? inner : new CachedTranscriber(inner);
   return cached;
 }
 

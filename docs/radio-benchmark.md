@@ -126,10 +126,20 @@ intervals do not overlap; otherwise it writes "not distinguishable with n clips"
 clips has no bootstrap interval: it shows the raw values and "n trop petit pour un intervalle".
 The two profiles are scored separately.
 
+A stateful scenario (one whose steps carry track numbers, such as `vincennes-tracks`) is replayed
+in one mission per tested clip: the earlier steps go in order with their clean audio and their
+case's `from`, and only the tested clip gets the condition. A preparation question the scenario
+answers with `choose` is tapped as the command post, so the next step sees the track the script
+expects.
+
 The clean run is the baseline. A degraded group keeps only the clips whose clean run is correct,
 and its n is that count. Clips that fail clean are listed apart, with their transcript, expected
 answer and the coordinator's answer. A degraded run that has no clean rows of its own takes the
 baseline with `--baseline <clean.jsonl>`.
+
+Speech-to-text results are cached under `.data/stt-cache/`, out of git. The key is the model and a
+SHA-256 of the audio, with the request's language, prompt and bias terms; a preparation clip or a
+rerun in the same context does not call the provider again.
 
 The harness refuses to start when the degraded clips, the coordinator or speech-to-text are
 missing, and it prints the planned number of speech-to-text calls; above 300 it needs `--yes`.
