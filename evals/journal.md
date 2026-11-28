@@ -83,3 +83,15 @@ Entry heading: `## YYYY-MM-DD, attack|tune|baseline: <rule> [<extractor>]`.
 - At 4,096 (the cut prompt, `results/ollama_ministral-3_3b-2026-11-22-11-12-cut-at-4096.jsonl`): 174 of 357 (49%), outcomes 339 of 357, 6 wrong pins (`a-two-places-5` and `-9` new), median 3.7 s. Worst tags: two-places 6 of 30, adversarial 24 of 105, compass-only 3 of 21, track 33 of 129.
 - With `num_ctx` 8,192 on every call (`results/ollama_ministral-3_3b-2026-11-22-11-31.jsonl`): 237 of 357 (66%), outcomes 333 of 357, 9 wrong pins, median 2.5 s. The same as the baseline, case by case. Replies: 345 of 372, no regression.
 - So the baselines were taken on the whole prompt (their median, 3.4 s, is too fast for a cut prompt), and the prompt has been over 4,095 tokens since `2fc3bd9` (21 Nov 11:05). Anything seen live through an Ollama started at 4,096, with `docs/setup.md` from 21 Nov 11:06 or the launcher from 21 Nov 19:57, was on the cut prompt: read those observations again before tuning for them.
+
+
+## 2026-11-28, decision numbering across branches
+
+| Branch | Decisions used | Renumber when merging |
+|---|---|---|
+| `claude/command-post` | 260 to 278 | yes, after 259 from main |
+| `claude/fusion` | 260 | yes |
+| `claude/radio-benchmark` | 260 | yes |
+
+Nothing is renumbered now. The first branch merged back after main keeps 260; the others move after
+the highest line present at that moment. This table is the reminder, not a decision.
