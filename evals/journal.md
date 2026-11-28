@@ -95,3 +95,10 @@ Entry heading: `## YYYY-MM-DD, attack|tune|baseline: <rule> [<extractor>]`.
 
 Nothing is renumbered now. The first branch merged back after main keeps 260; the others move after
 the highest line present at that moment. This table is the reminder, not a decision.
+
+## 2026-11-28, correction: heading_to [mistral:voxtral-mini-transcribe-3]
+
+- Clean analog baseline, 29 clips: before 18/29 outcomes (62%), after 23/29 (79%). Same 29 calls; the report was rebuilt from `evals/results/radio-analog-2026-11-28-21-46-49.jsonl`, with no new speech-to-text call.
+- Reason: `outcomeCorrect` and `fieldResults` required both `feature_id` and `heading_to` to match. A movement report ("Moving towards the town hall", `vincennes-demo/v3`, and `izium-demo/i2`, `izium-demo/i5`, `kyiv-demo/k2`) came back with both the current feature and the heading, so the extra `got.feature_id` was scored as a miss. The same test also rejected a resolved outcome with no named place (`izium-demo/i4`, "500 metres east", dead reckoning). Now only a field the case expects is compared, and an expected resolved with no feature or heading is correct when the coordinator resolves.
+- Cases recovered: the four `heading_to` cases (`i2`, `i5`, `k2`, `v3`) and the resolved-without-place case (`i4`). No expected outcome changed.
+- Rule from now on: a change to the scoring made after seeing results is entered here with the before and after counts, the reason, and whether any new call was made.
