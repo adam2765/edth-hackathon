@@ -109,3 +109,10 @@ the highest line present at that moment. This table is the reminder, not a decis
 - Reason: `vincennes-tracks` referred to Track 1 and Track 2 made by earlier steps, and `t4`, `t5` and `t9` used the unit's position from earlier steps, but every clip opened a fresh mission. The harness now replays a stateful scenario in one mission, sends the earlier steps from their clean audio, keeps each case's `from`, and taps a preparation question with the scenario's `choose`. `t7`, `t8`, `t4`, `t5` and `t9` now pass.
 - Remaining clean failure: `izium-demo/i1`, whose transcript is "I'm at the station." without "Izium"; the case has no `start` or `from`, and the report is about an absolute station. It needs the name in the transcript, not an invented position.
 - The report endpoint's 30 posts a minute needed a 2.1 s pace between posts (`--pace`); this changed no score.
+
+## 2026-11-28, correction: paired comparisons [mistral:voxtral-mini-transcribe-3]
+
+- After the analog `noise_0db` pilot: 7 clips correct→wrong, 0 wrong→correct, on the 28 clips correct in clean. Exact two-sided McNemar/sign test p = 0.015625, about 0.016.
+- Before: the report compared clean and degraded as independent groups, with non-overlapping 95% intervals. That ignores that the same clips are used and loses the pairing.
+- Now each degraded condition against clean uses the same clips: exact McNemar for correct/false, with both directions counted, and a paired bootstrap for the WER difference. The non-overlap rule remains only for independent groups, such as analog against digital.
+- No new speech-to-text call: the pilot records and the clean baseline are recomputed.

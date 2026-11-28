@@ -195,6 +195,9 @@ const num = (x: number) => (Number.isFinite(x) ? x.toFixed(1) : "-");
 const ci = (i: Interval, scale = 1) => (Number.isFinite(i.lo) ? `[${(scale * i.lo).toFixed(1)}-${(scale * i.hi).toFixed(1)}]` : "-");
 const ciPct = (i: Interval) => (Number.isFinite(i.lo) ? `[${(100 * i.lo).toFixed(0)}-${(100 * i.hi).toFixed(0)}]` : "-");
 const small = `(${SMALL_N_NOTE})`;
+const pText = (p: number) => (p < 0.001 ? "<0.001" : p.toFixed(3));
+const diffPct = (x: number) => `${x >= 0 ? "+" : ""}${(100 * x).toFixed(1)}`;
+const diffCi = (i: Interval) => (Number.isFinite(i.lo) ? `[${(100 * i.lo).toFixed(1)}; ${(100 * i.hi).toFixed(1)}]` : "-");
 
 /** The sentence for a comparison: only a non-overlapping interval earns a direction. */
 export function compareText(labelA: string, a: Interval, labelB: string, b: Interval, nA: number, nB: number): string {
@@ -203,6 +206,103 @@ export function compareText(labelA: string, a: Interval, labelB: string, b: Inte
   if (overlap(a, b)) return `not distinguishable with n = ${nA} and ${nB} clips (non distinguable avec n clips)`;
   const direction = a.lo > b.hi ? `${labelA} is higher than ${labelB}` : `${labelB} is higher than ${labelA}`;
   return `${direction}: ${labelA} ${ciPct(a)} vs ${labelB} ${ciPct(b)} (n = ${nA} and ${nB})`;
+}
+
+/** Two-sided exact McNemar/sign test on the discordant pairs. */
+export function mcnemarExact(correctToWrong: number, wrongToCorrect: number): number {
+  const n = correctToWrong + wrongToCorrect;
+  if (n === 0) return 1;
+  const k = Math.min(correctToWrong, wrongToCorrect);
+  let tail = 0;
+  let choose = 1;
+  for (let i = 0; i <= k; i++) {
+    tail += choose;
+    choose = (choose * (n - i)) / (i + 1);
+  }
+  return Math.min(1, (2 * tail) / 2 ** n);
+}
+
+export interface PairedComparison {
+  n: number;
+  correctToWrong: number;
+  wrongToCorrect: number;
+  bothCorrect: number;
+  bothWrong: number;
+  p: number;
+  werClean: number;
+  werDegraded: number;
+  delta: number;
+  interval: Interval;
+}
+
+/** The same clips in clean and degraded: outcome changes and a paired bootstrap of the WER difference. */
+export function pairedComparison(cleanRows: RadioRecord[], degradedRows: RadioRecord[]): PairedComparison | null {
+  const clean = new Map(cleanRows.map((r) => [clipKey(r), r]));
+  const pairs: { clean: RadioRecord; degraded: RadioRecord }[] = [];
+  for (const degraded of degradedRows) {
+    const c = clean.get(clipKey(degraded));
+    if (c) pairs.push({ clean: c, degraded });
+  }
+  if (!pairs.length) return null;
+  let correctToWrong = 0;
+  let wrongToCorrect = 0;
+  let bothCorrect = 0;
+  let bothWrong = 0;
+  for (const { clean: c, degraded: d } of pairs) {
+    const a = outcomeCorrect(c);
+    const b = outcomeCorrect(d);
+    if (a && b) bothCorrect++;
+    else if (!a && !b) bothWrong++;
+    else if (a) correctToWrong++;
+    else wrongToCorrect++;
+  }
+  const cleanWer = werOf(pairs.map((p) => p.clean));
+  const degradedWer = werOf(pairs.map((p) => p.degraded));
+  const delta = degradedWer.rate - cleanWer.rate;
+  const stats = pairs.map((p) => {
+    const c = wordErrorRate(p.clean.reference, p.clean.hypothesis);
+    const d = wordErrorRate(p.degraded.reference, p.degraded.hypothesis);
+    return { ce: c.errors, cw: c.words, de: d.errors, dw: d.words };
+  });
+  let interval: Interval = { lo: Number.NaN, hi: Number.NaN };
+  if (pairs.length >= MIN_INTERVAL_N) {
+    let a = (20261128 + pairs.length) >>> 0;
+    const rng = () => {
+      a = (a + 0x6d2b79f5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    const samples: number[] = [];
+    for (let k = 0; k < 1000; k++) {
+      let ce = 0;
+      let cw = 0;
+      let de = 0;
+      let dw = 0;
+      for (let i = 0; i < pairs.length; i++) {
+        const s = stats[Math.floor(rng() * stats.length)];
+        ce += s.ce;
+        cw += s.cw;
+        de += s.de;
+        dw += s.dw;
+      }
+      samples.push((dw ? de / dw : 0) - (cw ? ce / cw : 0));
+    }
+    interval = { lo: quantile(samples, 0.025), hi: quantile(samples, 0.975) };
+  }
+  return {
+    n: pairs.length,
+    correctToWrong,
+    wrongToCorrect,
+    bothCorrect,
+    bothWrong,
+    p: mcnemarExact(correctToWrong, wrongToCorrect),
+    werClean: cleanWer.rate,
+    werDegraded: degradedWer.rate,
+    delta,
+    interval,
+  };
 }
 
 export function buildReport(
@@ -234,7 +334,7 @@ export function buildReport(
   lines.push("");
   lines.push(CHAIN_NOTE);
   lines.push("");
-  lines.push("Every group shows its n. A group under 5 clips shows raw values and 'n trop petit pour un intervalle', with no bootstrap interval. A difference is only named when the two 95% intervals do not overlap; otherwise the report says not distinguishable with n clips. A question is never counted as a placement.");
+  lines.push("Every group shows its n. A group under 5 clips shows raw values and 'n trop petit pour un intervalle', with no bootstrap interval. A question is never counted as a placement. For the same clips, a degraded condition is compared with clean by the exact McNemar test for outcomes and a paired bootstrap for the WER difference; the non-overlap rule is kept only for independent groups such as analog vs digital.");
   lines.push("");
   if (clean.length) {
     lines.push("Degraded groups keep only the clips whose clean run is correct; the n shown is that count. Clips that fail clean are listed below and are not scored in degraded groups.");
@@ -270,13 +370,36 @@ export function buildReport(
   lines.push("");
   lines.push("## Comparison");
   lines.push("");
+  const cleans = gs.filter((g) => g.condition === "clean");
+  const paired: { clean: Group; degraded: Group; result: PairedComparison }[] = [];
+  for (const degraded of gs.filter((g) => g.condition !== "clean")) {
+    const clean = cleans.find((g) => g.profile === degraded.profile);
+    if (!clean) continue;
+    const result = pairedComparison(clean.records, degraded.records);
+    if (result) paired.push({ clean, degraded, result });
+  }
+  if (paired.length) {
+    lines.push("| clean vs condition | pairs | correct→wrong | wrong→correct | both correct | both wrong | exact McNemar p | WER clean | WER condition | Δ WER [95%] |");
+    lines.push("|---|---|---|---|---|---|---|---|---|---|");
+    for (const { clean, degraded, result } of paired) {
+      lines.push(`| ${clean.key} vs ${degraded.key} | ${result.n} | ${result.correctToWrong} | ${result.wrongToCorrect} | ${result.bothCorrect} | ${result.bothWrong} | ${pText(result.p)} | ${pct(result.werClean)} | ${pct(result.werDegraded)} | ${diffPct(result.delta)} pts ${diffCi(result.interval)} |`);
+    }
+    lines.push("");
+  }
+  const independent: [Group, Group][] = [];
   for (let i = 0; i < gs.length; i++) {
     for (let j = i + 1; j < gs.length; j++) {
-      const a = gs[i];
-      const b = gs[j];
-      lines.push(`- ${a.key} vs ${b.key}: WER ${compareText(a.key, a.wer_ci, b.key, b.wer_ci, a.n, b.n)}; placement median ${compareText(a.key, a.placement.median_ci, b.key, b.placement.median_ci, a.placement.n, b.placement.n)}.`);
+      if (gs[i].profile !== gs[j].profile) independent.push([gs[i], gs[j]]);
     }
   }
+  if (independent.length) {
+    lines.push("Independent groups:");
+    for (const [a, b] of independent) {
+      lines.push(`- ${a.key} vs ${b.key}: WER ${compareText(a.key, a.wer_ci, b.key, b.wer_ci, a.n, b.n)}; placement median ${compareText(a.key, a.placement.median_ci, b.key, b.placement.median_ci, a.placement.n, b.placement.n)}.`);
+    }
+    lines.push("");
+  }
+  if (!paired.length && !independent.length) lines.push("No comparison: one group in this report.");
   lines.push("");
   lines.push("## Limits");
   lines.push("");

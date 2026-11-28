@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildReport, compareText, overlap, SYNTHETIC_NOTE } from "../lib/evals/radioReport";
+import { buildReport, compareText, mcnemarExact, overlap, pairedComparison, SYNTHETIC_NOTE } from "../lib/evals/radioReport";
 import type { RadioRecord } from "../lib/evals/radio";
 
 function row(id: string, profile: string, condition: string, correct: boolean): RadioRecord {
@@ -86,6 +86,18 @@ describe("radio report", () => {
     expect(md).toContain("## Clips failing clean");
     expect(md).toContain("| v2 |");
     expect(md).toContain("not scored in degraded groups");
+  });
+
+  it("compares the same clips by exact McNemar and a paired WER bootstrap", () => {
+    expect(mcnemarExact(7, 0)).toBeCloseTo(0.015625, 6);
+    const clean = Array.from({ length: 8 }, (_, i) => row(`analog/clean/p${i}`, "analog", "clean", true));
+    const degraded = Array.from({ length: 8 }, (_, i) => row(`analog/noise_0db/p${i}`, "analog", "noise_0db", i !== 7));
+    const pc = pairedComparison(clean, degraded);
+    expect(pc).toMatchObject({ n: 8, correctToWrong: 1, wrongToCorrect: 0, bothCorrect: 7, bothWrong: 0 });
+    expect(pc?.p).toBeCloseTo(1, 6);
+    expect(pc?.delta).toBeGreaterThan(0);
+    const report = buildReport([...clean, ...degraded], { at: "2026-11-28" });
+    expect(report).toContain("| analog/clean vs analog/noise_0db | 8 | 1 | 0 | 7 | 0 |");
   });
 
   it("uses a separate clean baseline when the run has only degraded clips", () => {
