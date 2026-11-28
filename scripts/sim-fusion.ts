@@ -74,6 +74,10 @@ export interface TruthModel {
   rangeFactor?: number;
   /** One bearing in ten gets five times the stated sigma. */
   heavyTail?: boolean;
+  /** Laplace noise with the same variance as the Gaussian sigma. */
+  noise?: "gaussian" | "laplace";
+  /** One of two constant offsets, chosen for each report. */
+  bimodalBias?: [number, number];
 }
 
 export interface Scenario {
@@ -182,7 +186,13 @@ function sighting(
   let bearing = bearingDeg(from, to);
   let range = distanceM(from, to);
   const tail = model.heavyTail && rng() < 0.1 ? 5 : 1;
-  bearing += normal(rng) * model.bearingSigmaDeg * tail + (model.biasDeg ?? 0);
+  const sigma = model.bearingSigmaDeg * tail;
+  const laplaceU = model.noise === "laplace" ? rng() : 0;
+  const noise = model.noise === "laplace"
+    ? -Math.sign(laplaceU - 0.5) * (sigma / Math.SQRT2) * Math.log(1 - 2 * Math.abs(laplaceU - 0.5))
+    : normal(rng) * sigma;
+  const offset = model.bimodalBias ? model.bimodalBias[rng() < 0.5 ? 0 : 1] : (model.biasDeg ?? 0);
+  bearing += noise + offset;
   range *= model.rangeFactor ?? 1;
   range *= 1 + normal(rng) * 0.25;
   if (gross) {
@@ -407,7 +417,7 @@ interface MethodStats {
 /** Four ways to read the same observations, for the five mismatch cases. */
 export function runRobustCase(scenario: Scenario, truthModel: TruthModel, trialCount: number, seedValue = seed): MethodStats[] {
   let idHash = 2166136261;
-  const key = ["robust", scenario.id, truthModel.bearingSigmaDeg, truthModel.biasDeg ?? 0, truthModel.rangeFactor ?? 1, truthModel.heavyTail ? 1 : 0].join("|");
+  const key = ["robust", scenario.id, truthModel.bearingSigmaDeg, truthModel.biasDeg ?? 0, truthModel.rangeFactor ?? 1, truthModel.heavyTail ? 1 : 0, truthModel.noise ?? "gaussian", truthModel.bimodalBias?.join("/") ?? ""].join("|");
   for (let i = 0; i < key.length; i++) idHash = Math.imul(idHash ^ key.charCodeAt(i), 16777619);
   const rng = rngFrom((seedValue ^ idHash) >>> 0);
   const ciRng = rngFrom((seedValue ^ idHash ^ 0x9e3779b9) >>> 0);
@@ -550,9 +560,12 @@ function main() {
     { label: "perpendicular, bias +3", scenario: SCENARIOS[0], model: { bearingSigmaDeg: 5, biasDeg: 3 } },
     { label: "perpendicular, heavy tails", scenario: SCENARIOS[0], model: { bearingSigmaDeg: 5, heavyTail: true } },
     { label: "ranged, range 0.8", scenario: SCENARIOS[3], model: { bearingSigmaDeg: 5, rangeFactor: 0.8 } },
+    { label: "perpendicular, Laplace 5", scenario: SCENARIOS[0], model: { bearingSigmaDeg: 5, noise: "laplace" } },
+    { label: "perpendicular, bimodal +3/+12", scenario: SCENARIOS[0], model: { bearingSigmaDeg: 5, bimodalBias: [3, 12] } },
+    { label: "perpendicular, bias +3, sigma 8", scenario: SCENARIOS[0], model: { bearingSigmaDeg: 8, biasDeg: 3 } },
   ];
   for (const c of robustCases) {
-    for (const method of runRobustCase(c.scenario, c.model, Math.min(trials, 1000))) {
+    for (const method of runRobustCase(c.scenario, c.model, Math.min(trials, 500))) {
       const total = method.stats.n + method.stats.unresolved + method.stats.failed;
       const u = total ? p(method.stats.unresolved / total) : "-";
       console.log(`| ${c.label} | ${method.name} | ${ci(method.stats.cep50, method.stats.cep50_ci)} m | ${ci(method.stats.nees, method.stats.nees_ci, 2)} | ${ciP(method.stats.hit50, method.stats.hit50_ci)} | ${ciP(method.stats.hit90, method.stats.hit90_ci)} | ${u} |`);
