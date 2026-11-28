@@ -37,6 +37,8 @@ const conditionFilter = new Set((opt("condition") ?? "").split(",").filter(Boole
 const onlyClips = new Set((opt("only") ?? "").split(",").filter(Boolean));
 const baselineArg = opt("baseline");
 const limit = Number(opt("limit") ?? 0);
+/** The report endpoint allows 30 a minute per address; 2.1 s between posts stays under it. */
+const paceMs = Number(opt("pace") ?? 2100);
 const degraded = resolve(root, opt("degraded") ?? ".data/radio/degraded");
 
 interface Plan {
@@ -230,7 +232,10 @@ async function placeUnit(code: string, area: AreaId, step: Step, c: Case | undef
   if (placed.status >= 300) throw new Error(`placing ${step.callsign} at ${c?.from?.feature} failed (${placed.status})`);
 }
 
+const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
 async function sendClip(code: string, area: AreaId, step: Step, seq: number, file: string): Promise<Reply> {
+  await sleep(paceMs);
   try {
     return await sendReport(base, {
       session: code,

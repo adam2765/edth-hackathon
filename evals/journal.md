@@ -102,3 +102,10 @@ the highest line present at that moment. This table is the reminder, not a decis
 - Reason: `outcomeCorrect` and `fieldResults` required both `feature_id` and `heading_to` to match. A movement report ("Moving towards the town hall", `vincennes-demo/v3`, and `izium-demo/i2`, `izium-demo/i5`, `kyiv-demo/k2`) came back with both the current feature and the heading, so the extra `got.feature_id` was scored as a miss. The same test also rejected a resolved outcome with no named place (`izium-demo/i4`, "500 metres east", dead reckoning). Now only a field the case expects is compared, and an expected resolved with no feature or heading is correct when the coordinator resolves.
 - Cases recovered: the four `heading_to` cases (`i2`, `i5`, `k2`, `v3`) and the resolved-without-place case (`i4`). No expected outcome changed.
 - Rule from now on: a change to the scoring made after seeing results is entered here with the before and after counts, the reason, and whether any new call was made.
+
+## 2026-11-28, correction: stateful replay [mistral:voxtral-mini-transcribe-3]
+
+- Clean analog baseline, 29 clips: before replay 23/29 outcomes (79%), after 28/29 (97%). The 29 target clips are the same; preparation steps are not scored.
+- Reason: `vincennes-tracks` referred to Track 1 and Track 2 made by earlier steps, and `t4`, `t5` and `t9` used the unit's position from earlier steps, but every clip opened a fresh mission. The harness now replays a stateful scenario in one mission, sends the earlier steps from their clean audio, keeps each case's `from`, and taps a preparation question with the scenario's `choose`. `t7`, `t8`, `t4`, `t5` and `t9` now pass.
+- Remaining clean failure: `izium-demo/i1`, whose transcript is "I'm at the station." without "Izium"; the case has no `start` or `from`, and the report is about an absolute station. It needs the name in the transcript, not an invented position.
+- The report endpoint's 30 posts a minute needed a 2.1 s pace between posts (`--pace`); this changed no score.

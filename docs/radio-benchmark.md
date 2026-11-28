@@ -143,6 +143,8 @@ rerun in the same context does not call the provider again.
 
 The harness refuses to start when the degraded clips, the coordinator or speech-to-text are
 missing, and it prints the planned number of speech-to-text calls; above 300 it needs `--yes`.
+The report endpoint allows 30 posts a minute per address, so the harness waits 2.1 s between
+posts; `--pace <ms>` changes that wait.
 
 ```bash
 npm run eval:radio -- --dry-run
