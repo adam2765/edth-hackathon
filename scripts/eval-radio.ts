@@ -35,6 +35,7 @@ if (!["analog", "digital", "both"].includes(profileArg)) throw new Error("profil
 const profiles = profileArg === "both" ? ["analog", "digital"] : [profileArg];
 const conditionFilter = new Set((opt("condition") ?? "").split(",").filter(Boolean));
 const onlyClips = new Set((opt("only") ?? "").split(",").filter(Boolean));
+const baselineArg = opt("baseline");
 const limit = Number(opt("limit") ?? 0);
 const degraded = resolve(root, opt("degraded") ?? ".data/radio/degraded");
 
@@ -105,6 +106,8 @@ interface Case {
   text: string;
   expect: Record<string, unknown>;
   outcome?: { feature_id?: string | string[]; heading_to?: string | string[] };
+  /** The observer's position the expected outcome was derived from, as in lib/evals/resolve.ts. */
+  from?: { feature?: string; street?: string; heading_deg?: number };
 }
 
 function scenarios(): Map<string, Scenario> {
@@ -128,6 +131,17 @@ function pointOf(area: AreaId, id: string | null | undefined): LatLon | null {
   if (!id) return null;
   const f = loadGazetteer(area).find((x) => x.id === id);
   return f ? { lat: f.lat, lon: f.lon } : null;
+}
+
+/** The case's start as a point, as lastPositionFor() in lib/evals/resolve.ts does it. */
+export function lastPositionOf(area: AreaId, c: Case): { lat: number; lon: number } | null {
+  const id = c.from?.feature;
+  if (!id) return null;
+  const crossing = /^crossing\/(-?[\d.]+),(-?[\d.]+)$/.exec(id);
+  if (crossing) return { lat: Number(crossing[1]), lon: Number(crossing[2]) };
+  const f = loadGazetteer(area).find((x) => x.id === id);
+  if (!f) throw new Error(`${c.id}: from.feature ${id} is not in the ${area} gazetteer`);
+  return { lat: f.lat, lon: f.lon };
 }
 
 function one(value: string | string[] | undefined): string | null {
@@ -212,6 +226,12 @@ async function guard(): Promise<void> {
   }
 }
 
+/** The speech-to-text the coordinator is configured with, from the same .env.local this script loads. */
+function sttModel(): string {
+  if (process.env.PROVIDER_MODE === "local") return `whisper-server (whisper.cpp${process.env.WHISPER_MODEL ? `, ${process.env.WHISPER_MODEL}` : ""})`;
+  return `mistral:${process.env.MISTRAL_STT_MODEL || "voxtral-mini-transcribe-3"}`;
+}
+
 async function main(): Promise<void> {
   const list = plans();
   if (!list.length) {
@@ -252,6 +272,23 @@ async function main(): Promise<void> {
       console.error(`skip ${plan.scenario}/${plan.step}: could not open a mission`);
       continue;
     }
+    // The case's `from` is the observer's position the expected outcome was derived from. A session
+    // report uses the unit's position in the mission log, so place it there first, as the command
+    // post does [243]. A 40 m circle is what lastPositionFor() uses.
+    const c = cs.get(`${sc.area}:${normText(step.text)}`);
+    const from = c ? lastPositionOf(sc.area, c) : null;
+    if (from) {
+      const placed = await post(`/api/sessions/${code}/units/position`, {
+        callsign: step.callsign,
+        lat: from.lat,
+        lon: from.lon,
+        radius_m: 40,
+      });
+      if (placed.status >= 300) {
+        await fetch(`${base}/api/sessions/${code}`, { method: "DELETE" }).catch(() => {});
+        throw new Error(`${plan.scenario}/${plan.step}: placing the unit at ${c?.from?.feature} failed (${placed.status})`);
+      }
+    }
     let reply: Reply = {};
     try {
       reply = await sendReport(base, {
@@ -268,7 +305,6 @@ async function main(): Promise<void> {
     await fetch(`${base}/api/sessions/${code}`, { method: "DELETE" }).catch(() => undefined);
     const res = reply.resolution ?? {};
     const gotPoint = res.track?.placement?.pin ?? res.pin ?? (res.heading_to ? { lat: res.heading_to.lat, lon: res.heading_to.lon } : null);
-    const c = cs.get(`${sc.area}:${normText(step.text)}`);
     records.push({
       id: `${plan.profile}/${plan.condition}/${plan.scenario}/${plan.step}`,
       profile: plan.profile,
@@ -294,6 +330,13 @@ async function main(): Promise<void> {
     done++;
     if (reply.error) console.error(`${plan.profile}/${plan.condition}/${plan.scenario}/${plan.step}: ${reply.error}`);
   }
+  const baseline = baselineArg
+    ? readFileSync(resolve(root, baselineArg), "utf8")
+        .trim()
+        .split(/\r?\n/)
+        .filter(Boolean)
+        .map((line) => JSON.parse(line) as RadioRecord)
+    : undefined;
   const outDir = join(root, "evals/results");
   mkdirSync(outDir, { recursive: true });
   const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-");
@@ -305,7 +348,7 @@ async function main(): Promise<void> {
   console.log("Risk/coverage:");
   for (const p of riskCoverage(records)) console.log(`  confidence >= ${p.threshold}: coverage ${(100 * p.coverage).toFixed(0)}%, risk ${(100 * p.risk).toFixed(0)}%, questions ${(100 * p.questions).toFixed(0)}%`);
   const report = file.replace(/\.jsonl$/, ".md");
-  writeFileSync(report, buildReport(records, { at: new Date().toISOString(), base }));
+  writeFileSync(report, buildReport(records, { at: new Date().toISOString(), base, stt: sttModel(), baseline }));
   console.log(`Saved ${relative(root, file)} and ${relative(root, report)}`);
 }
 

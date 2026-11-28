@@ -104,10 +104,12 @@ audio: the repo is public. The noise file used for each clip is in
 
 ## Harness and metrics, step 2
 
-`scripts/eval-radio.ts` sends each degraded clip to a running coordinator and scores the reply.
-It opens a fresh mission with the scenario's roster, then sends the step's call sign and a `seq`,
-as the transmitter does; with a session it does not send `lastPosition`, and it sends no state from
-a previous step. It scores the reply:
+`scripts/eval-radio.ts` sends each clip to a running coordinator and scores the reply. It opens a
+fresh mission with the scenario's roster, then sends the step's call sign and a `seq`, as the
+transmitter does; with a session it does not send `lastPosition`, and it sends no state from a
+previous step. When the extraction case has a `from`, the harness first places the unit there as
+the command post does, with a 40 m circle; that is the observer position the case's expected
+outcome was derived from. It scores the reply:
 
 - word error rate against the scenario's words, with both sides normalised (case, punctuation and
   common number words, so ???????? equals 300);
@@ -118,17 +120,24 @@ a previous step. It scores the reply:
   the share of questions; a question is never counted as a placement;
 - bootstrap intervals for the placement error and Wilson intervals for proportions.
 
-The generated report starts with the synthetic-voice note, shows n for every group, and only
-names a difference between two profiles or conditions when their 95% intervals do not overlap;
-otherwise it writes "not distinguishable with n clips". A group under 5 clips has no bootstrap
-interval: it shows the raw values and "n trop petit pour un intervalle". The two profiles are scored separately. The harness refuses to start when the degraded clips, the
-coordinator or speech-to-text are missing, and it prints the planned number of speech-to-text calls;
-above 300 it needs `--yes`. It has not been run here: there is no ffmpeg, no degraded clip and no
-speech-to-text on this computer. No number is written before those exist.
+The generated report starts with the speech-to-text model and the synthetic-voice note, shows n
+for every group, and only names a difference between two profiles or conditions when their 95%
+intervals do not overlap; otherwise it writes "not distinguishable with n clips". A group under 5
+clips has no bootstrap interval: it shows the raw values and "n trop petit pour un intervalle".
+The two profiles are scored separately.
+
+The clean run is the baseline. A degraded group keeps only the clips whose clean run is correct,
+and its n is that count. Clips that fail clean are listed apart, with their transcript, expected
+answer and the coordinator's answer. A degraded run that has no clean rows of its own takes the
+baseline with `--baseline <clean.jsonl>`.
+
+The harness refuses to start when the degraded clips, the coordinator or speech-to-text are
+missing, and it prints the planned number of speech-to-text calls; above 300 it needs `--yes`.
 
 ```bash
 npm run eval:radio -- --dry-run
-npm run eval:radio -- --profile analog --base http://localhost:3117
+npm run eval:radio -- --profile analog --condition clean --base http://localhost:3117
+npm run eval:radio -- --profile analog --condition noise_10db --baseline evals/results/radio-analog-<clean>.jsonl
 ```
 
 ## Limits

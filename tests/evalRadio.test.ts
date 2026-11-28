@@ -1,6 +1,6 @@
 import { createServer } from "node:http";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { sendReport } from "../scripts/eval-radio";
+import { lastPositionOf, sendReport } from "../scripts/eval-radio";
 
 let base = "";
 let server: ReturnType<typeof createServer>;
@@ -37,6 +37,12 @@ afterAll(async () => {
 });
 
 describe("radio harness client", () => {
+  it("turns a case's from into the observer's point", () => {
+    const base = { area: "vincennes" as const, text: "Je suis devant la mairie.", expect: {} };
+    expect(lastPositionOf("vincennes", { ...base, id: "s-v4", from: { feature: "way/83816816" } })).toEqual({ lat: 48.84765, lon: 2.43977 });
+    expect(lastPositionOf("izium", { ...base, area: "izium", id: "s-i9", from: { feature: "crossing/49.19046,37.27422" } })).toEqual({ lat: 49.19046, lon: 37.27422 });
+  });
+
   it("sends the call sign and seq, then reads resolved and ambiguous", async () => {
     bodies = [];
     replies = 0;

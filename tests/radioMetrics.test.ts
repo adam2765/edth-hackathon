@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bootstrapQuantile, fieldAccuracy, normalizeWer, outcomeCorrect, unexpectedQuestion, wrongExpectedQuestion, placement, riskCoverage, summarise, wordErrorRate, type RadioRecord } from "../lib/evals/radio";
+import { bootstrapQuantile, fieldAccuracy, fieldResults, normalizeWer, outcomeCorrect, unexpectedQuestion, wrongExpectedQuestion, placement, riskCoverage, summarise, wordErrorRate, type RadioRecord } from "../lib/evals/radio";
 
 function record(id: string, extra: Partial<RadioRecord> = {}): RadioRecord {
   return {
@@ -38,6 +38,20 @@ describe("fields and placement", () => {
     ];
     const f = fieldAccuracy(rows);
     expect(f.place).toEqual({ correct: 1, total: 3 });
+  });
+
+  it("ignores a got field the case does not score, and accepts a resolved outcome with no named place", () => {
+    const heading = record("heading", {
+      expected: { status: "resolved", heading_to: "way/1" },
+      got: { status: "resolved", feature_id: "way/1", heading_to: "way/1" },
+    });
+    expect(outcomeCorrect(heading)).toBe(true);
+    expect(fieldResults(heading).place).toBe(true);
+    const moved = record("moved", {
+      expected: { status: "resolved" },
+      got: { status: "resolved", point: { lat: 48.8, lon: 2.4 } },
+    });
+    expect(outcomeCorrect(moved)).toBe(true);
   });
 
   it("gives the median and p90 placement error in metres", () => {

@@ -27,6 +27,41 @@ export const CHAIN_NOTE = "The degradation chain has not been validated by liste
 export const SYNTHETIC_NOTE =
   "The source clips are synthetic macOS voices: 15 English, 3 French and 11 Ukrainian. This benchmark measures the pipeline's robustness to degradation, not its performance on real radio speech.";
 
+/** The clip's name without its profile and condition: the same key in clean and degraded runs. */
+export function clipKey(r: RadioRecord): string {
+  const prefix = `${r.profile}/${r.condition}/`;
+  return r.id.startsWith(prefix) ? r.id.slice(prefix.length) : r.id;
+}
+
+const cell = (text: string) => text.replace(/\|/g, "\\|");
+
+function expectedText(r: RadioRecord): string {
+  const e = r.expected;
+  const parts: string[] = [e.status ?? "resolved"];
+  if (e.feature_id) parts.push(e.feature_id);
+  if (e.heading_to) parts.push(`towards ${e.heading_to}`);
+  if (e.choices?.length) parts.push(`choices ${e.choices.join(", ")}`);
+  return cell(parts.join(" ; "));
+}
+
+function gotText(r: RadioRecord): string {
+  const g = r.got;
+  const parts = [g.status ?? "no status"];
+  if (g.feature_id) parts.push(g.feature_id);
+  if (g.heading_to) parts.push(`towards ${g.heading_to}`);
+  if (g.candidates?.length) parts.push(`candidates ${g.candidates.join(", ")}`);
+  if (g.question) parts.push(`question "${g.question}"`);
+  if (g.held) parts.push(`held (${g.held.reason}${g.held.question ? `: ${g.held.question}` : ""})`);
+  return cell(parts.join(" ; "));
+}
+
+function failureReason(r: RadioRecord): string {
+  if (r.got.held) return "held";
+  if (unexpectedQuestion(r)) return "unexpected question";
+  if (wrongExpectedQuestion(r)) return "wrong expected question";
+  return "wrong answer";
+}
+
 export interface Group {
   key: string;
   profile: string;
@@ -88,7 +123,8 @@ export function groups(records: RadioRecord[]): Group[] {
   return [...by.entries()]
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([key, rows]) => {
-      const [profile, condition] = key.split("/");
+      const profile = rows[0].profile;
+      const condition = rows[0].condition;
       const wer = werOf(rows);
       const p = placement(rows);
       const errors = rows.map((r) => (r.expected.point && r.got.point ? distanceM(r.expected.point, r.got.point) : null)).filter((x): x is number => x != null);
@@ -169,18 +205,44 @@ export function compareText(labelA: string, a: Interval, labelB: string, b: Inte
   return `${direction}: ${labelA} ${ciPct(a)} vs ${labelB} ${ciPct(b)} (n = ${nA} and ${nB})`;
 }
 
-export function buildReport(records: RadioRecord[], meta: { at: string; base?: string; note?: string }): string {
-  const gs = groups(records);
+export function buildReport(
+  records: RadioRecord[],
+  meta: { at: string; base?: string; note?: string; stt?: string; baseline?: RadioRecord[] },
+): string {
+  const ownClean = records.filter((r) => r.condition === "clean");
+  const baselineClean = (meta.baseline ?? []).filter((r) => r.condition === "clean");
+  const clean = ownClean.length ? ownClean : baselineClean;
+  const degraded = records.filter((r) => r.condition !== "clean");
+  const cleanCorrect = new Set(clean.filter(outcomeCorrect).map(clipKey));
+  const scoped = clean.length ? [...clean, ...degraded.filter((r) => cleanCorrect.has(clipKey(r)))] : records;
+  const gs = groups(scoped);
+  const failed: RadioRecord[] = [];
+  const seen = new Set<string>();
+  for (const r of clean) {
+    const key = clipKey(r);
+    if (outcomeCorrect(r) || seen.has(key)) continue;
+    seen.add(key);
+    failed.push(r);
+  }
   const lines: string[] = [];
   lines.push("# Radio benchmark");
   lines.push("");
   lines.push(`Generated ${meta.at}${meta.base ? ` against ${meta.base}` : ""}.`);
+  if (meta.stt) lines.push(`Speech-to-text model: \`${meta.stt}\`.`);
   lines.push("");
   lines.push(SYNTHETIC_NOTE);
   lines.push("");
   lines.push(CHAIN_NOTE);
   lines.push("");
   lines.push("Every group shows its n. A group under 5 clips shows raw values and 'n trop petit pour un intervalle', with no bootstrap interval. A difference is only named when the two 95% intervals do not overlap; otherwise the report says not distinguishable with n clips. A question is never counted as a placement.");
+  lines.push("");
+  if (clean.length) {
+    lines.push("Degraded groups keep only the clips whose clean run is correct; the n shown is that count. Clips that fail clean are listed below and are not scored in degraded groups.");
+  } else {
+    lines.push("No clean baseline is present: degraded groups are shown on all clips, without filtering.");
+  }
+  if (!degraded.length) lines.push("");
+  if (!degraded.length) lines.push("This report contains the clean baseline only.");
   lines.push("");
   lines.push("## Groups");
   lines.push("");
@@ -190,6 +252,20 @@ export function buildReport(records: RadioRecord[], meta: { at: string; base?: s
     lines.push(
       `| ${g.profile} / ${g.condition} | ${g.n} | ${pct(g.wer)} ${g.n < MIN_INTERVAL_N ? small : ciPct(g.wer_ci)} | ${pct(g.outcome.correct / Math.max(1, g.outcome.total))} (${g.outcome.correct}/${g.outcome.total}) | ${g.outcome.held} | ${g.outcome.unexpected} | ${g.outcome.wrong_question} | ${pct(g.fields.place.rate)} (${g.fields.place.total}) ${g.fields.place.total < MIN_INTERVAL_N ? small : ciPct(g.fields.place.ci)} | ${pct(g.fields.relation.rate)} (${g.fields.relation.total}) ${g.fields.relation.total < MIN_INTERVAL_N ? small : ciPct(g.fields.relation.ci)} | ${pct(g.fields.distance.rate)} (${g.fields.distance.total}) ${g.fields.distance.total < MIN_INTERVAL_N ? small : ciPct(g.fields.distance.ci)} | ${pct(g.fields.bearing.rate)} (${g.fields.bearing.total}) ${g.fields.bearing.total < MIN_INTERVAL_N ? small : ciPct(g.fields.bearing.ci)} | ${num(g.placement.median_m)} m (${g.placement.n}) ${g.placement.n < MIN_INTERVAL_N ? small : ci(g.placement.median_ci)} | ${num(g.placement.p90_m)} m ${g.placement.n < MIN_INTERVAL_N ? small : ci(g.placement.p90_ci)} | ${pct(g.risk.coverage)} | ${pct(g.risk.risk)} | ${pct(g.risk.questions)} |`,
     );
+  }
+  lines.push("");
+  lines.push("## Clips failing clean");
+  lines.push("");
+  if (!clean.length) {
+    lines.push("No clean run in this report.");
+  } else if (!failed.length) {
+    lines.push("None: every clean clip matched its expected answer.");
+  } else {
+    lines.push("| clip | transcript | expected | coordinator | reason |");
+    lines.push("|---|---|---|---|---|");
+    for (const r of failed) {
+      lines.push(`| ${clipKey(r)} | ${cell(r.hypothesis)} | ${expectedText(r)} | ${gotText(r)} | ${failureReason(r)} |`);
+    }
   }
   lines.push("");
   lines.push("## Comparison");

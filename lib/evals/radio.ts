@@ -114,7 +114,11 @@ export function fieldResults(r: RadioRecord): Record<Field, boolean | null> {
   const g = r.got;
   const resolved = !e.status || e.status === "resolved";
   return {
-    place: !resolved || (e.feature_id == null && e.heading_to == null) ? null : same(e.feature_id, g.feature_id) && same(e.heading_to, g.heading_to),
+    place:
+      !resolved || (e.feature_id == null && e.heading_to == null)
+        ? null
+        : (e.feature_id == null || same(e.feature_id, g.feature_id)) &&
+          (e.heading_to == null || same(e.heading_to, g.heading_to)),
     relation: !resolved || e.relation == null ? null : same(e.relation, g.relation),
     distance: !resolved || e.distance_m == null ? null : e.distance_m === g.distance_m,
     bearing: !resolved || e.direction == null ? null : same(e.direction, g.direction),
@@ -183,8 +187,12 @@ export function outcomeCorrect(r: RadioRecord): boolean {
     return g.status === "ambiguous" && (!e.choices?.length || e.choices.some((id) => (g.candidates ?? []).includes(id)));
   }
   if (e.status === "unresolved") return g.status === "unresolved";
-  if (e.feature_id == null && e.heading_to == null) return false;
-  return g.status === "resolved" && same(e.feature_id, g.feature_id) && same(e.heading_to, g.heading_to);
+  if (g.status !== "resolved") return false;
+  if (e.feature_id == null && e.heading_to == null) return true;
+  return (
+    (e.feature_id == null || same(e.feature_id, g.feature_id)) &&
+    (e.heading_to == null || same(e.heading_to, g.heading_to))
+  );
 }
 
 /** An expected placement answered by a question, or any question when a placement was expected. */

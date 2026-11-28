@@ -70,4 +70,31 @@ describe("radio report", () => {
     );
     expect(md).toContain("not distinguishable with n = 5 and 5 clips");
   });
+
+  it("names the speech-to-text model in the header", () => {
+    const md = buildReport([row("a", "analog", "clean", true)], { at: "2026-11-28", stt: "mistral:test-stt" });
+    expect(md).toContain("Speech-to-text model: `mistral:test-stt`.");
+  });
+
+  it("scores degraded groups only on clips correct in clean, and lists clean failures", () => {
+    const cleanOk = row("analog/clean/v1", "analog", "clean", true);
+    const cleanBad = row("analog/clean/v2", "analog", "clean", false);
+    const degradedOk = row("analog/noise_10db/v1", "analog", "noise_10db", true);
+    const degradedBad = row("analog/noise_10db/v2", "analog", "noise_10db", true);
+    const md = buildReport([cleanOk, cleanBad, degradedOk, degradedBad], { at: "2026-11-28" });
+    expect(md).toContain("| analog / noise_10db | 1 |");
+    expect(md).toContain("## Clips failing clean");
+    expect(md).toContain("| v2 |");
+    expect(md).toContain("not scored in degraded groups");
+  });
+
+  it("uses a separate clean baseline when the run has only degraded clips", () => {
+    const baseline = [row("analog/clean/v1", "analog", "clean", true), row("analog/clean/v2", "analog", "clean", false)];
+    const md = buildReport(
+      [row("digital/with_opus6k/noise_10db/v1", "digital", "with_opus6k/noise_10db", false)],
+      { at: "2026-11-28", baseline },
+    );
+    expect(md).toContain("| analog / clean | 2 |");
+    expect(md).toContain("| digital / with_opus6k/noise_10db | 1 |");
+  });
 });
