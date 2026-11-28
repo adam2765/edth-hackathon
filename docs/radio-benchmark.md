@@ -4,6 +4,11 @@ The radio benchmark measures how the pipeline behaves on speech degraded like a 
 page covers the first step: producing the degraded clips. It is measurement only; nothing in the
 app changes.
 
+**The source clips are synthetic macOS voices: 15 English, 3 French and 11 Ukrainian.** The
+benchmark measures the pipeline's robustness to degradation, not its performance on real radio
+speech. No conclusion about real voices or a real radio channel follows from it, and the three
+French clips cannot support a French conclusion.
+
 ## Status, 28 November
 
 Built, not run. `scripts/degrade-audio.ts`, its tests and the noise downloader are in the branch.
