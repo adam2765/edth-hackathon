@@ -22,7 +22,7 @@ import {
 export const MIN_INTERVAL_N = 5;
 export const SMALL_N_NOTE = "n trop petit pour un intervalle";
 
-export const CHAIN_NOTE = "The degradation chain has not been validated by listening (cha?ne non valid?e ? l'?coute).";
+export const CHAIN_NOTE = "The degradation chain has not been validated by listening (chaîne non validée à l'écoute).";
 
 export const SYNTHETIC_NOTE =
   "The source clips are synthetic macOS voices: 15 English, 3 French and 11 Ukrainian. This benchmark measures the pipeline's robustness to degradation, not its performance on real radio speech.";
