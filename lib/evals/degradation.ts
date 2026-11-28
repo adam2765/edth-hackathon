@@ -22,6 +22,23 @@ export const DEGRADATIONS = [
   "dropout",
 ] as const;
 export type Degradation = (typeof DEGRADATIONS)[number];
+export type DegradationProfile = "analog" | "digital";
+
+/** Analog has no codec; digital is the same chain plus Opus at 6 kbps. */
+export const PROFILE_CONDITIONS: Record<DegradationProfile, Degradation[]> = {
+  analog: ["bandpass_300_3400", "noise_20db", "noise_10db", "noise_5db", "noise_0db", "clip", "dropout"],
+  digital: ["bandpass_300_3400", "noise_20db", "noise_10db", "noise_5db", "noise_0db", "clip", "dropout", "opus_6k"],
+};
+
+export function profileConditions(profile: DegradationProfile, requested: string[] = []): Degradation[] {
+  const base = PROFILE_CONDITIONS[profile];
+  if (!requested.length) return [...base];
+  const wanted = new Set(requested);
+  const out = base.filter((c) => wanted.has(c));
+  // The 8 kHz resample is a diagnostic available to either profile when asked by name.
+  if (wanted.has("resample_8k")) out.unshift("resample_8k");
+  return out;
+}
 
 export function isDegradation(value: string): value is Degradation {
   return (DEGRADATIONS as readonly string[]).includes(value);

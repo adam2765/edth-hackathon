@@ -18,7 +18,6 @@ import {
   addNoiseAtSnr,
   applyClip,
   applyDropouts,
-  DEGRADATIONS,
   ffmpegBandpass,
   ffmpegNoiseBed,
   ffmpegOpusDecode,
@@ -27,10 +26,11 @@ import {
   isDegradation,
   isNoiseFile,
   pickNoiseFile,
+  profileConditions,
   rngFrom,
   seedFrom,
   writeWav16,
-  type Degradation,
+  type DegradationProfile,
 } from "../lib/evals/degradation";
 
 const root = join(__dirname, "..");
@@ -52,10 +52,10 @@ const only = (opt("conditions") ?? "")
   .split(",")
   .map((s) => s.trim())
   .filter(Boolean);
-const chosen: Degradation[] = only.length ? only.map((s) => {
-  if (!isDegradation(s)) throw new Error(`unknown condition ${s}`);
-  return s;
-}) : [...DEGRADATIONS];
+for (const condition of only) if (!isDegradation(condition)) throw new Error(`unknown condition ${condition}`);
+const profileArg = opt("profile") ?? "both";
+if (!["analog", "digital", "both"].includes(profileArg)) throw new Error("profile must be analog, digital or both");
+const profiles: DegradationProfile[] = profileArg === "both" ? ["analog", "digital"] : [profileArg as DegradationProfile];
 
 interface Clip {
   scenario: string;
@@ -94,8 +94,8 @@ function ffmpeg(args: string[]): void {
   if (p.status !== 0) throw new Error(`ffmpeg failed (${p.status}): ${p.stderr.split("\n").slice(-3).join(" ")}`);
 }
 
-function outPath(condition: string, clip: Clip): string {
-  return join(outDir, condition, clip.scenario, `${clip.step}.wav`);
+function outPath(profile: DegradationProfile, condition: string, clip: Clip): string {
+  return join(outDir, profile, condition, clip.scenario, `${clip.step}.wav`);
 }
 
 function writePcm(path: string, pcm: Pcm): void {
@@ -113,7 +113,7 @@ function main(): void {
     }
   }
   const noiseFiles = walk(noiseDir).filter(isNoiseFile).sort();
-  const needsNoise = chosen.some((c) => c.startsWith("noise_"));
+  const needsNoise = profiles.some((p) => profileConditions(p, only).some((c) => c.startsWith("noise_")));
   if (needsNoise && !noiseFiles.length && !dry) {
     throw new Error(`no noise files under ${noiseDir}; run npm run noise:download or pass --noise <folder>`);
   }
@@ -134,44 +134,49 @@ function main(): void {
   };
 
   let written = 0;
-  for (const clip of list) {
-    const clean = outPath("clean", clip);
-    if (dry) {
-      console.log(`clean  ${relative(root, clean)}`);
-    } else if (!existsSync(clean) || force) {
-      mkdirSync(join(clean, ".."), { recursive: true });
-      copyFileSync(clip.file, clean);
-      written++;
-    }
-    const speech = dry ? null : parseWav(readFileSync(clip.file));
-    for (const condition of chosen) {
-      const target = outPath(condition, clip);
-      if (!dry && existsSync(target) && !force) continue;
+  let totalConditions = 0;
+  for (const profile of profiles) {
+    const chosen = profileConditions(profile, only);
+    totalConditions += chosen.length;
+    for (const clip of list) {
+      const clean = outPath(profile, "clean", clip);
       if (dry) {
-        console.log(`${condition.padEnd(20)} ${relative(root, target)}`);
-        continue;
+        console.log(`clean  ${relative(root, clean)}`);
+      } else if (!existsSync(clean) || force) {
+        mkdirSync(join(clean, ".."), { recursive: true });
+        copyFileSync(clip.file, clean);
+        written++;
       }
-      if (condition === "resample_8k") ffmpeg(ffmpegResample8k(clip.file, target));
-      else if (condition === "bandpass_300_3400") ffmpeg(ffmpegBandpass(clip.file, target));
-      else if (condition === "opus_6k") {
-        const opus = join(workDir, "opus", clip.scenario, `${clip.step}.opus`);
-        mkdirSync(join(opus, ".."), { recursive: true });
-        ffmpeg(ffmpegOpusEncode(clip.file, opus));
-        ffmpeg(ffmpegOpusDecode(opus, target));
-      } else if (condition === "clip") {
-        writePcm(target, applyClip(speech!));
-      } else if (condition === "dropout") {
-        writePcm(target, applyDropouts(speech!, rngFrom(seedFrom(seed, clip.scenario, clip.step, "dropout"))));
-      } else {
-        const snr = Number(condition.replace("noise_", "").replace("db", ""));
-        const noise = pickNoiseFile(noiseFiles, seed, `${clip.scenario}/${clip.step}`);
-        const rng = rngFrom(seedFrom(seed, clip.scenario, clip.step, "noise"));
-        writePcm(target, addNoiseAtSnr(speech!, bed(noise), snr, rng));
+      const speech = dry ? null : parseWav(readFileSync(clip.file));
+      for (const condition of chosen) {
+        const target = outPath(profile, condition, clip);
+        if (!dry && existsSync(target) && !force) continue;
+        if (dry) {
+          console.log(`${profile}/${condition}  ${relative(root, target)}`);
+          continue;
+        }
+        if (condition === "resample_8k") ffmpeg(ffmpegResample8k(clip.file, target));
+        else if (condition === "bandpass_300_3400") ffmpeg(ffmpegBandpass(clip.file, target));
+        else if (condition === "opus_6k") {
+          const opus = join(workDir, "opus", profile, clip.scenario, `${clip.step}.opus`);
+          mkdirSync(join(opus, ".."), { recursive: true });
+          ffmpeg(ffmpegOpusEncode(clip.file, opus));
+          ffmpeg(ffmpegOpusDecode(opus, target));
+        } else if (condition === "clip") {
+          writePcm(target, applyClip(speech!));
+        } else if (condition === "dropout") {
+          writePcm(target, applyDropouts(speech!, rngFrom(seedFrom(seed, profile, clip.scenario, clip.step, "dropout"))));
+        } else {
+          const snr = Number(condition.replace("noise_", "").replace("db", ""));
+          const noise = pickNoiseFile(noiseFiles, seed, `${clip.scenario}/${clip.step}`);
+          const rng = rngFrom(seedFrom(seed, profile, clip.scenario, clip.step, "noise"));
+          writePcm(target, addNoiseAtSnr(speech!, bed(noise), snr, rng));
+        }
+        written++;
       }
-      written++;
     }
   }
-  console.log(`${dry ? "dry run: " : ""}${list.length} clips, ${chosen.length} conditions, ${written} files written to ${relative(root, outDir)}`);
+  console.log(`${dry ? "dry run: " : ""}${list.length} clips × ${profiles.join("+")}, ${totalConditions} conditions, ${written} files written to ${relative(root, outDir)}`);
 }
 
 try {

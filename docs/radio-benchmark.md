@@ -16,6 +16,18 @@ The source is `transmitter/scenarios/audio/`: 29 clips, synthetic macOS voices, 
 and 11 Ukrainian. They are not radio recordings; the report must say so and must not draw a French
 conclusion from three clips.
 
+## Profiles
+
+Two profiles are produced and reported separately:
+
+| profile | Chain | Codec |
+|---|---|---|
+| `analog` | 300–3400 Hz passband, noise 20/10/5/0 dB, +12 dB clipping, 50–200 ms dropouts | none |
+| `digital` | the same chain, plus Opus 6 kbps | Opus 6 kbps |
+
+`resample_8k` is a diagnostic condition available with `--conditions resample_8k`; it is not part
+of either default profile. Opus in the digital profile resamples to 8 kHz itself.
+
 ## Conditions
 
 | id | What it does |
@@ -54,13 +66,15 @@ ESC-50 and four DEMAND scenes (STRAFFIC, NPARK, OOFFICE, TMETRO) are the default
 npm run noise:download                       # ESC-50 and four DEMAND scenes
 npx tsx scripts/download-noise.ts --list      # names and licences
 npx tsx scripts/degrade-audio.ts --dry-run    # plan, no ffmpeg
-npm run degrade:audio                         # all conditions
+npm run degrade:audio                         # analog and digital
+npm run degrade:audio -- --profile analog     # analog only
 npm run degrade:audio -- --conditions noise_10db,opus_6k
 npm test -- tests/degradation.test.ts
 ```
 
-Output goes to `.data/radio/degraded/<condition>/<scenario>/<step>.wav`; the clean copy is under
-`clean/`. `.data/` is ignored. Do not commit noise or degraded audio: the repo is public.
+Output goes to `.data/radio/degraded/<profile>/<condition>/<scenario>/<step>.wav`; the clean copy
+is under `<profile>/clean/`. `.data/` is ignored. Do not commit noise or degraded audio: the repo is
+public.
 
 ## Limits
 

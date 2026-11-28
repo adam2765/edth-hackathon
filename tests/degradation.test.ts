@@ -15,6 +15,8 @@ import {
   isDegradation,
   NOISE_SETS,
   pickNoiseFile,
+  profileConditions,
+  PROFILE_CONDITIONS,
   rms,
   rngFrom,
   seedFrom,
@@ -115,6 +117,22 @@ describe("noise catalogue and choice", () => {
     expect(isNoiseFile("musan/music/a.wav")).toBe(false);
     expect(isNoiseFile("esc50/audio/a.wav")).toBe(true);
     expect(isNoiseFile("notes.txt")).toBe(false);
+  });
+});
+
+describe("profiles", () => {
+  it("keeps the codec out of analog and in digital", () => {
+    expect(PROFILE_CONDITIONS.analog).not.toContain("opus_6k");
+    expect(PROFILE_CONDITIONS.digital).toContain("opus_6k");
+    expect(PROFILE_CONDITIONS.analog).toContain("bandpass_300_3400");
+    expect(PROFILE_CONDITIONS.analog).toContain("noise_0db");
+    expect(PROFILE_CONDITIONS.digital).toEqual(expect.arrayContaining(PROFILE_CONDITIONS.analog));
+  });
+
+  it("filters a requested condition within a profile", () => {
+    expect(profileConditions("analog", ["opus_6k"])).toEqual([]);
+    expect(profileConditions("digital", ["opus_6k"])).toEqual(["opus_6k"]);
+    expect(profileConditions("analog", ["noise_10db", "clip"])).toEqual(["noise_10db", "clip"]);
   });
 });
 
