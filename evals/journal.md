@@ -166,3 +166,9 @@ the highest line present at that moment. This table is the reminder, not a decis
 - Fix: the isolated condition now takes the clean 16 kHz PCM through the 6 kbps `voip` Opus encoder and the 8 kHz decoder, with no bandpass. Only `digital/opus_6k` was regenerated; 27 unique clips.
 - New result `radio-digital-2026-11-29-18-06-09`: WER 10.2%, 26/27 correct, 1 correct-to-wrong vs clean, p = 1.000, Δ WER +3.5 pts [−0.6; 9.3].
 - `tests/opusCondition.test.ts` runs the real degradation on one temporary clip and fails if the `opus_6k` file is byte-identical to the clean copy.
+
+## 2026-11-29, correction: noise 5/0 dB p and Δ on the three-draw mean
+
+- The main table used draw 1 for p and Δ WER in the two multi-draw rows. It now uses the three-draw mean for every column: cumulative WER 18.6% / 29.7%, failures 3.67 / 7.00, paired bootstrap p < 0.001 for both, Δ WER +11.8 pts [6.6; 18.5] and +22.9 pts [14.3; 32.3].
+- The draw-to-draw p = 1.000 remains in the seed table; it answers a different question.
+- No new speech-to-text call.
