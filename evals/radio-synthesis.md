@@ -1,38 +1,41 @@
 # Radio benchmark synthesis
 
-All numbers are on the same 29-clip synthetic corpus, after the clean baseline. `n` is the number of
-unique audio clips: 28 after the clean duplicate (`vincennes-demo/v1` = `vincennes-tracks/t1`), and
-27 in deterministic conditions where the duplicate survives into the degraded audio.
+## Comment lire ce document
+
+- Corpus: 29 synthetic macOS clips (15 English, 3 French, 11 Ukrainian), 28 unique after the byte-identical `v1`/`t1` duplicate.
+- WER: cumulative word errors over cumulative words; a multi-draw row uses the mean of the three draw-level cumulative WERs.
+- n: unique audio clips, 28 generally and 27 where the deterministic duplicate is dropped.
+- “Correct” means the coordinator's outcome matches the case: resolved at the expected feature or heading, or ambiguous with the expected choice; a question is not a placement.
+- Nothing here is a measurement of real radio speech, a real microphone or a real radio channel.
 
 **WER definition:** cumulative word errors over cumulative words, for every row and every figure.
 For analog `noise_5db` and `noise_0db`, the value is the mean of the three draw-level cumulative
-WERs. The bars resample clips with replacement. The p in those two rows is the paired bootstrap p
-on the three-draw mean; the other rows use exact McNemar. The two definitions are named here rather
-than mixed silently.
+WERs; their p and Δ WER also use that same mean. The bars resample clips with replacement.
 
 ## Main table
 
-For analog `noise_5db` and `noise_0db`, WER and failures are the mean over three noise draws
-(range in parentheses); the p and Δ WER columns are from draw 1, the draw used in the comparisons.
-`correct→wrong` is the number of clips correct in clean and wrong in the condition.
+For analog `noise_5db` and `noise_0db`, WER, failures, p and Δ WER are all the mean over three noise
+draws (range in parentheses). `correct→wrong` is the number of clips correct in clean and wrong in
+the condition. The `test` column names the test behind `p`: exact McNemar on correct/false, or the
+paired bootstrap on the WER mean.
 
-| profile | condition | n | WER | correct→wrong | p vs clean | Δ WER [95%] |
-|---|---|---:|---:|---:|---:|---|
-| analog | `bandpass_300_3400` | 27 | 8% | 0 | 1.000 | +0.7 pts [0.0; 2.3] |
-| analog | `noise_20db` | 28 | 6% | 0 | 1.000 | −0.7 pts [−5.8; 2.8] |
-| analog | `noise_10db` | 28 | 9% | 1 | 1.000 | +2.0 pts [0.0; 5.3] |
-| analog | `noise_5db` | 28 | 18.6% (17.7–19.7) | 3.67 (3–4) | <0.001 | +11.8 pts [6.6; 18.5] |
-| analog | `noise_0db` | 28 | 29.7% (23.1–36.7) | 7.00 (6–8) | <0.001 | +22.9 pts [14.3; 32.3] |
-| analog | `clip` | 27 | 5% | 1 | 1.000 | −2.1 pts [−11.4; 5.0] |
-| analog | `dropout` | 28 | 16% | 4 | 0.125 | +9.5 pts [3.4; 17.6] |
-| digital | `with_opus6k/bandpass_300_3400` | 27 | 22% | 4 | 0.125 | +14.7 pts [2.5; 28.5] |
-| digital | `with_opus6k/noise_20db` | 28 | 22% | 7 | 0.016 | +15.6 pts [2.1; 31.2] |
-| digital | `with_opus6k/noise_10db` | 28 | 52% | 15 | <0.001 | +45.6 pts [27.0; 64.2] |
-| digital | `with_opus6k/noise_5db` | 28 | 71% | 20 | <0.001 | +64.6 pts [45.8; 84.6] |
-| digital | `with_opus6k/noise_0db` | 28 | 76% | 21 | <0.001 | +69.4 pts [54.2; 85.2] |
-| digital | `with_opus6k/clip` | 27 | 27% | 9 | 0.004 | +20.3 pts [5.3; 36.6] |
-| digital | `with_opus6k/dropout` | 28 | 40% | 13 | <0.001 | +33.3 pts [18.2; 49.6] |
-| digital | `opus_6k` | 27 | 10% | 1 | 1.000 | +3.5 pts [−0.6; 9.3] |
+| profile | condition | n | WER | correct→wrong | p vs clean | test | Δ WER [95%] |
+|---|---|---:|---:|---:|---:|---|---|
+| analog | `bandpass_300_3400` | 27 | 8% | 0 | 1.000 | McNemar exact | +0.7 pts [0.0; 2.3] |
+| analog | `noise_20db` | 28 | 6% | 0 | 1.000 | McNemar exact | −0.7 pts [−5.8; 2.8] |
+| analog | `noise_10db` | 28 | 9% | 1 | 1.000 | McNemar exact | +2.0 pts [0.0; 5.3] |
+| analog | `noise_5db` | 28 | 18.6% (17.7–19.7) | 3.67 (3–4) | <0.001 | bootstrap apparié (WER, 3 tirages) | +11.8 pts [6.6; 18.5] |
+| analog | `noise_0db` | 28 | 29.7% (23.1–36.7) | 7.00 (6–8) | <0.001 | bootstrap apparié (WER, 3 tirages) | +22.9 pts [14.3; 32.3] |
+| analog | `clip` | 27 | 5% | 1 | 1.000 | McNemar exact | −2.1 pts [−11.4; 5.0] |
+| analog | `dropout` | 28 | 16% | 4 | 0.125 | McNemar exact | +9.5 pts [3.4; 17.6] |
+| digital | `with_opus6k/bandpass_300_3400` | 27 | 22% | 4 | 0.125 | McNemar exact | +14.7 pts [2.5; 28.5] |
+| digital | `with_opus6k/noise_20db` | 28 | 22% | 7 | 0.016 | McNemar exact | +15.6 pts [2.1; 31.2] |
+| digital | `with_opus6k/noise_10db` | 28 | 52% | 15 | <0.001 | McNemar exact | +45.6 pts [27.0; 64.2] |
+| digital | `with_opus6k/noise_5db` | 28 | 71% | 20 | <0.001 | McNemar exact | +64.6 pts [45.8; 84.6] |
+| digital | `with_opus6k/noise_0db` | 28 | 76% | 21 | <0.001 | McNemar exact | +69.4 pts [54.2; 85.2] |
+| digital | `with_opus6k/clip` | 27 | 27% | 9 | 0.004 | McNemar exact | +20.3 pts [5.3; 36.6] |
+| digital | `with_opus6k/dropout` | 28 | 40% | 13 | <0.001 | McNemar exact | +33.3 pts [18.2; 49.6] |
+| digital | `opus_6k` | 27 | 10% | 1 | 1.000 | McNemar exact | +3.5 pts [−0.6; 9.3] |
 
 The p-values are not corrected for the 15 comparisons.
 
@@ -53,7 +56,9 @@ This curve is the bandpass → Opus chain without noise, on 28 clips. WER is cum
 
 Normalizing the post-filter active RMS to the clean level before the same 6 kbps encode does **not**
 help: WER 21.8% and 21/28 correct (7 correct→wrong), against 22% and 23/28 (5) without normalization.
-The level loss is not the cause; the 6 kbps codec is.
+Level loss is therefore excluded as the cause. Truncation is also excluded: the measured duration is
+unchanged and the delay is about 4.4 ms. The cause of the filter + codec coupling is not identified.
+An untested hypothesis is phase distortion from the idealised 14th-order filter.
 
 ## Limits
 
@@ -66,11 +71,12 @@ The level loss is not the cause; the 6 kbps codec is.
 - One noise distribution (MUSAN) with a few draws; not a survey of radio noise.
 - Short clips, mostly 1.6 s (1.6–3.2 s depending on the clip).
 - The digital output loses 2 to 11 dB after filter and codec; there is no gain control.
+- The cause of the bandpass + Opus 6 kbps coupling is not identified. Phase distortion from the idealised 14th-order filter is an untested hypothesis, not a measured result.
 
 ## Findings
 
 1. Analog is close to clean through 20 and 10 dB (28/28 and 27/28); 5 dB averages 24/28 and 0 dB 21/28.
 2. Digital at 6 kbps is much worse at every noisy level: 21/28 at 20 dB down to 7/28 at 0 dB.
-3. The 6 kbps bitrate is the main digital penalty: 12 kbps gives 10% WER and 24 kbps 7%, against 22% at 6 kbps; normalizing the level before 6 kbps does not help (21.8%, 21/28).
-4. Isolated `opus_6k` is 26/27 at 6 kbps; the codec alone costs little, while the bandpass + 6 kbps chain is the failure.
+3. For bandpass → Opus, 6 kbps gives 22% WER, 12 kbps 10% and 24 kbps 7%; normalizing the level before 6 kbps does not help (21.8%, 21/28).
+4. Opus 6 kbps alone is 10%, bandpass alone 8%, bandpass + Opus 6 kbps 22%; level and truncation are excluded, the filter + codec coupling cause is not identified, and phase distortion of the 14th-order filter is an untested hypothesis.
 5. The three noise draws at 5 and 0 dB do not differ significantly (p = 1.000); the SNR level dominates.
