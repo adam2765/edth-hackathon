@@ -122,3 +122,9 @@ the highest line present at that moment. This table is the reminder, not a decis
 - `vincennes-demo/v1` and `vincennes-tracks/t1` are byte-identical. In deterministic conditions the report now counts them once by SHA-256 of the audio, in groups and in the paired bootstrap.
 - Before: clean 29 records, bandpass 28, clip 28. After: clean 28, bandpass 27, clip 27. `noise_20db`, `noise_10db`, `noise_5db`, `noise_0db` and `dropout` keep 28 because each clip has its own noise or dropout draw.
 - Clean outcomes went from 28/29 to 27/28; bandpass from 28/28 to 27/27; clip from 26/28 to 26/27. No new speech-to-text call: the JSONL records and the reports were rebuilt.
+
+## 2026-11-29, provenance: dropout rerun at 15:17
+
+- The first combined six-condition run hit the coordinator`s 30-posts-a-minute limit and a 10-minute process timeout; a second combined run lost the coordinator after one hour. The five other conditions were then run separately.
+- The dropout run started later and failed when its coordinator died (`fetch failed`). Dropout was rerun on a fresh coordinator at 15:17.
+- The scoring code and the baseline did not change: both used commit `4bc205d` and `evals/results/radio-analog-2026-11-28-22-06-37.jsonl`, SHA-256 `D14C65B268507DCA44A7FCBAFDA34922065A7E0AEB737C646D8EE532004AA5E2`. Only the process lifetime differed.
