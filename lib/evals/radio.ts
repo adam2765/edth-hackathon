@@ -36,6 +36,8 @@ export interface RadioRecord {
   id: string;
   profile: string;
   condition: string;
+  /** SHA-256 of the clip, so deterministic conditions can drop byte-identical clips. */
+  audio_sha256?: string;
   lang: string;
   reference: string;
   hypothesis: string;

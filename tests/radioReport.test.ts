@@ -97,6 +97,25 @@ describe("radio report", () => {
     expect(md).toContain("not scored in degraded groups");
   });
 
+  it("counts byte-identical clips once in a deterministic condition", () => {
+    const a = row("analog/clean/a", "analog", "clean", true);
+    const b = row("analog/clean/b", "analog", "clean", true);
+    a.audio_sha256 = "same";
+    b.audio_sha256 = "same";
+    const md = buildReport([a, b], { at: "2026-11-28" });
+    expect(md).toContain("| analog / clean | 1 |");
+    expect(pairedComparison([a, b], [a, b])?.n).toBe(1);
+  });
+
+  it("lists the clips that change from clean and says the p-values are uncorrected", () => {
+    const clean = Array.from({ length: 3 }, (_, i) => row(`analog/clean/p${i}`, "analog", "clean", true));
+    const changed = row("analog/noise_0db/p0", "analog", "noise_0db", false);
+    const md = buildReport([...clean, changed], { at: "2026-11-28" });
+    expect(md).toContain("p-values are not corrected");
+    expect(md).toContain("## Clips changing from clean");
+    expect(md).toContain("| noise_0db | p0 | correct → wrong |");
+  });
+
   it("compares the same clips by exact McNemar and a paired WER bootstrap", () => {
     expect(mcnemarExact(7, 0)).toBeCloseTo(0.015625, 6);
     const clean = Array.from({ length: 8 }, (_, i) => row(`analog/clean/p${i}`, "analog", "clean", true));

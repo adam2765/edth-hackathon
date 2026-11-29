@@ -34,6 +34,30 @@ export function clipKey(r: RadioRecord): string {
   return r.id.startsWith(prefix) ? r.id.slice(prefix.length) : r.id;
 }
 
+/** The clip's bytes when known, so two scenario steps with the same audio count once. */
+export function audioKey(r: RadioRecord): string {
+  return r.audio_sha256 ?? clipKey(r);
+}
+
+/** Conditions whose output depends only on the clean clip, not on a fresh noise draw. */
+export function deterministic(condition: string): boolean {
+  const tail = condition.split("/").pop() ?? condition;
+  return tail === "clean" || tail === "bandpass_300_3400" || tail === "clip" || tail === "dropout" || tail === "opus_6k";
+}
+
+function uniqueRows(rows: RadioRecord[]): RadioRecord[] {
+  if (!rows.length || !deterministic(rows[0].condition)) return rows;
+  const seen = new Set<string>();
+  const out: RadioRecord[] = [];
+  for (const r of rows) {
+    const key = audioKey(r);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(r);
+  }
+  return out;
+}
+
 const cell = (text: string) => text.replace(/\|/g, "\\|");
 
 function expectedText(r: RadioRecord): string {
@@ -124,7 +148,8 @@ export function groups(records: RadioRecord[]): Group[] {
   }
   return [...by.entries()]
     .sort(([a], [b]) => a.localeCompare(b))
-    .map(([key, rows]) => {
+    .map(([key, allRows]) => {
+      const rows = uniqueRows(allRows);
       const profile = rows[0].profile;
       const condition = rows[0].condition;
       const wer = werOf(rows);
@@ -249,12 +274,21 @@ export interface PairedComparison {
 /** The same clips in clean and degraded: outcome changes and a paired bootstrap of the WER difference. */
 export function pairedComparison(cleanRows: RadioRecord[], degradedRows: RadioRecord[]): PairedComparison | null {
   const clean = new Map(cleanRows.map((r) => [clipKey(r), r]));
-  const pairs: { clean: RadioRecord; degraded: RadioRecord }[] = [];
+  let pairs: { clean: RadioRecord; degraded: RadioRecord }[] = [];
   for (const degraded of degradedRows) {
     const c = clean.get(clipKey(degraded));
     if (c) pairs.push({ clean: c, degraded });
   }
   if (!pairs.length) return null;
+  if (deterministic(cleanRows[0]?.condition ?? "")) {
+    const seen = new Set<string>();
+    pairs = pairs.filter(({ clean: c }) => {
+      const key = audioKey(c);
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }
   let correctToWrong = 0;
   let wrongToCorrect = 0;
   let bothCorrect = 0;
@@ -330,7 +364,7 @@ export function buildReport(
   const failed: RadioRecord[] = [];
   const seen = new Set<string>();
   for (const r of clean) {
-    const key = clipKey(r);
+    const key = deterministic(r.condition) ? audioKey(r) : clipKey(r);
     if (outcomeCorrect(r) || seen.has(key)) continue;
     seen.add(key);
     failed.push(r);
@@ -346,6 +380,8 @@ export function buildReport(
   lines.push(CHAIN_NOTE);
   lines.push("");
   lines.push("Every group shows its n. A group under 5 clips shows raw values and 'n trop petit pour un intervalle', with no bootstrap interval. A question is never counted as a placement. For the same clips, a degraded condition is compared with clean by the exact McNemar test for outcomes and a paired bootstrap for the WER difference; the non-overlap rule is kept only for independent groups such as analog vs digital.");
+  lines.push("");
+  lines.push("The p-values are not corrected for the number of comparisons. At this n, only the progression along the SNR levels is reliable.");
   lines.push("");
   if (clean.length) {
     lines.push("Degraded groups keep only the clips whose clean run is correct; the n shown is that count. Clips that fail clean are listed below and are not scored in degraded groups.");
@@ -415,6 +451,44 @@ export function buildReport(
   }
   if (!paired.length && !independent.length) lines.push("No comparison: one group in this report.");
   lines.push("");
+  if (degraded.length) {
+    lines.push("## Clips changing from clean");
+    lines.push("");
+    const changed: { condition: string; clip: string; change: string; transcript: string; coordinator: string }[] = [];
+    const seenChange = new Set<string>();
+    for (const g of gs.filter((x) => x.condition !== "clean")) {
+      const cleanGroup = cleans.find((x) => x.profile === g.profile) ?? (meta.baseline ? cleans[0] : undefined);
+      if (!cleanGroup) continue;
+      const cleanByKey = new Map(cleanGroup.records.map((r) => [clipKey(r), r]));
+      for (const r of g.records) {
+        const c = cleanByKey.get(clipKey(r));
+        if (!c) continue;
+        const before = outcomeCorrect(c);
+        const after = outcomeCorrect(r);
+        if (before === after) continue;
+        const key = `${g.condition}/${deterministic(g.condition) ? audioKey(c) : clipKey(c)}`;
+        if (seenChange.has(key)) continue;
+        seenChange.add(key);
+        changed.push({
+          condition: g.condition,
+          clip: clipKey(r),
+          change: before ? "correct → wrong" : "wrong → correct",
+          transcript: r.hypothesis,
+          coordinator: gotText(r),
+        });
+      }
+    }
+    if (!changed.length) {
+      lines.push("None.");
+    } else {
+      lines.push("| condition | clip | change | transcript | coordinator |");
+      lines.push("|---|---|---|---|---|");
+      for (const c of changed) {
+        lines.push(`| ${c.condition} | ${c.clip} | ${c.change} | ${cell(c.transcript)} | ${c.coordinator} |`);
+      }
+    }
+    lines.push("");
+  }
   lines.push("## Limits");
   lines.push("");
   lines.push("Synthetic macOS voices only; no real radio recording, microphone or channel. The noise and degradation are generated from the open sets and the fixed seed in `docs/radio-benchmark.md`. No conclusion for real voices follows.");

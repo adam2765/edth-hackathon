@@ -12,6 +12,7 @@
  * is checked before a call; the script stops with a message instead of inventing a result.
  */
 import { spawn, spawnSync, type ChildProcess } from "node:child_process";
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -472,6 +473,7 @@ async function main(): Promise<void> {
       id: `${plan.profile}/${plan.condition}/${plan.scenario}/${plan.step}`,
       profile: plan.profile,
       condition: plan.condition,
+      audio_sha256: createHash("sha256").update(readFileSync(plan.file)).digest("hex"),
       lang: step.lang,
       reference: step.text,
       hypothesis: reply.error ? "" : (reply.transcript ?? ""),

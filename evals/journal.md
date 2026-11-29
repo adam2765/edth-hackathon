@@ -116,3 +116,9 @@ the highest line present at that moment. This table is the reminder, not a decis
 - Before: the report compared clean and degraded as independent groups, with non-overlapping 95% intervals. That ignores that the same clips are used and loses the pairing.
 - Now each degraded condition against clean uses the same clips: exact McNemar for correct/false, with both directions counted, and a paired bootstrap for the WER difference. The non-overlap rule remains only for independent groups, such as analog against digital.
 - No new speech-to-text call: the pilot records and the clean baseline are recomputed.
+
+## 2026-11-29, correction: duplicate audio [mistral:voxtral-mini-transcribe-3]
+
+- `vincennes-demo/v1` and `vincennes-tracks/t1` are byte-identical. In deterministic conditions the report now counts them once by SHA-256 of the audio, in groups and in the paired bootstrap.
+- Before: clean 29 records, bandpass 28, clip 28. After: clean 28, bandpass 27, clip 27. `noise_20db`, `noise_10db`, `noise_5db`, `noise_0db` and `dropout` keep 28 because each clip has its own noise or dropout draw.
+- Clean outcomes went from 28/29 to 27/28; bandpass from 28/28 to 27/27; clip from 26/28 to 26/27. No new speech-to-text call: the JSONL records and the reports were rebuilt.
