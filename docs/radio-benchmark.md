@@ -42,6 +42,13 @@ benchmark's -20 dB test; the channel uses 7 cascaded second-order sections (14th
 an idealised digital filter, not a measured radio channel. The analog output stays at 16 kHz; the
 Opus path decodes to 8 kHz.
 
+Opus at 6 kbps is a **substitute for a digital radio vocoder**, not DMR, P25 or TETRA. It is a
+generic low-bitrate speech codec, not a standard radio waveform. After the channel filter and the
+codec, the output level falls by 2 to 11 dB; there is no gain control or level regulation in the
+chain. At 6 kbps the bandpass → Opus chain has WER 22%, at 12 kbps 10%, and at 24 kbps 7% on the
+28 clean-correct clips with no noise. The bitrate curve is measured on the bandpass → Opus chain,
+not on the isolated `opus_6k` condition.
+
 ## Conditions
 
 | id | What it does |
@@ -162,10 +169,10 @@ npm run eval:radio -- --profile analog --condition noise_10db --baseline evals/r
 
 ## Limits
 
-- The isolated `opus_6k` condition is currently a clean 16 kHz copy, not an Opus file: the chain
-  writes clean PCM for `isolatedOpus` and skips the encoder. The bandpass to Opus path at 6 kbps is
-  the one that loses quality; at 12 and 24 kbps the WER returns close to clean. Measurements are in
-  `evals/results/opus-paths-2026-11-29.md` and `radio-analog-2026-11-29-17-38-36.md`.
+- The isolated `opus_6k` condition is clean → Opus 6 kbps → decode, with no channel filter. The old
+  clean-copy report was invalid because the encoder was skipped. The bandpass → Opus path at 6 kbps
+  is the one that loses quality; at 12 and 24 kbps the WER returns close to clean. Measurements are
+  in `evals/results/opus-paths-2026-11-29.md` and `radio-analog-2026-11-29-17-38-36.md`.
 - Codec2 is not used: stock ffmpeg rarely includes it, and Opus at 6 kbps is the default. A local
   ffmpeg built with libcodec2 can add it later without changing the condition names.
 - The clips are synthetic and clean. The benchmark is about degradation, not about a real radio
