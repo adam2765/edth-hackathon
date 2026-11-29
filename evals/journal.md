@@ -134,3 +134,10 @@ the highest line present at that moment. This table is the reminder, not a decis
 - Seeds 20261129 and 20261130 for the analog noise_5db and noise_0db conditions, 2 x 2 x 28 = 112 target clips. The clean baseline and the code were unchanged.
 - noise_5db: seed 1 24/28, seed 2 25/28, seed 3 24/28. noise_0db: seed 1 21/28, seed 2 22/28, seed 3 20/28.
 - Paired seed 2 vs seed 1 and seed 3 vs seed 1: exact p = 1.000 at both levels, with 2 to 4 clips changing each way. The noise draw moves a few clips; the level effect remains much larger.
+
+## 2026-11-29, finding: opus_6k is a clean copy, not Opus
+
+- `scripts/degrade-audio.ts:184-192` treats `isolatedOpus` as the condition that skips encoding: it writes the clean 16 kHz PCM to `digital/opus_6k`. The path has no ffmpeg command. The intended Opus command would be the same 6 kbps `voip` encode and 8 kHz decode used by the other digital conditions.
+- The measured outputs confirm it: `opus_6k` is 16 kHz and keeps the clean RMS; `bandpass→Opus` is 8 kHz, loses 2.1 to 11.2 dB of active RMS, and is delayed by about 4.4 ms. Neither path truncates the clip.
+- Exact commands and the three measured clips are in `evals/results/opus-paths-2026-11-29.md`.
+- No chain code or benchmark audio was changed.
