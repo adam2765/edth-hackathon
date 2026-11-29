@@ -423,7 +423,7 @@ export function buildReport(
   const cleans = gs.filter((g) => g.condition === "clean");
   const paired: { clean: Group; degraded: Group; result: PairedComparison }[] = [];
   for (const degraded of gs.filter((g) => g.condition !== "clean")) {
-    const clean = cleans.find((g) => g.profile === degraded.profile);
+    const clean = cleans.find((g) => g.profile === degraded.profile) ?? (meta.baseline ? cleans[0] : undefined);
     if (!clean) continue;
     const result = pairedComparison(clean.records, degraded.records);
     if (result) paired.push({ clean, degraded, result });
@@ -437,9 +437,12 @@ export function buildReport(
     lines.push("");
   }
   const independent: [Group, Group][] = [];
+  const alreadyPaired = new Set(paired.map(({ clean, degraded }) => `${clean.key}|${degraded.key}`));
   for (let i = 0; i < gs.length; i++) {
     for (let j = i + 1; j < gs.length; j++) {
-      if (gs[i].profile !== gs[j].profile) independent.push([gs[i], gs[j]]);
+      if (gs[i].profile === gs[j].profile) continue;
+      if (alreadyPaired.has(`${gs[i].key}|${gs[j].key}`) || alreadyPaired.has(`${gs[j].key}|${gs[i].key}`)) continue;
+      independent.push([gs[i], gs[j]]);
     }
   }
   if (independent.length) {

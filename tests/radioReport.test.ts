@@ -128,6 +128,13 @@ describe("radio report", () => {
     expect(report).toContain("| analog/clean vs analog/noise_0db | 8 | 1 | 0 | 7 | 0 |");
   });
 
+  it("pairs a digital condition with the analog clean baseline", () => {
+    const baseline = Array.from({ length: 3 }, (_, i) => row(`analog/clean/p${i}`, "analog", "clean", true));
+    const digital = Array.from({ length: 3 }, (_, i) => row(`digital/noise_0db/p${i}`, "digital", "noise_0db", i !== 0));
+    const md = buildReport(digital, { at: "2026-11-28", baseline });
+    expect(md).toContain("| analog/clean vs digital/noise_0db | 3 | 1 | 0 |");
+  });
+
   it("uses a separate clean baseline when the run has only degraded clips", () => {
     const baseline = [row("analog/clean/v1", "analog", "clean", true), row("analog/clean/v2", "analog", "clean", false)];
     const md = buildReport(
