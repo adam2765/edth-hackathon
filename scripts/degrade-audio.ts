@@ -181,7 +181,7 @@ function main(): void {
         }
         // Noise is already a filtered-speech + filtered-noise mix; the other effects take the filter here.
         if (!isolatedOpus && !condition.startsWith("noise_")) processed = bandpassPcm(processed);
-        if (profile === "digital" && !isolatedOpus) {
+        if (profile === "digital") {
           const temp = join(workDir, "opus", profile, condition, clip.scenario, `${clip.step}.wav`);
           const opus = join(workDir, "opus", profile, condition, clip.scenario, `${clip.step}.opus`);
           mkdirSync(join(temp, ".."), { recursive: true });

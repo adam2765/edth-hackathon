@@ -159,3 +159,10 @@ the highest line present at that moment. This table is the reminder, not a decis
 - noise_5db: mean WER 18.6% (range 17.7–19.7%), mean failures 3.67/28 (3–4); bootstrap over clips 11.6–34.1% WER and 1.3–6.3 failures.
 - noise_0db: mean WER 29.7% (23.1–36.7%), mean failures 7.00/28 (6–8); bootstrap 23.2–46.8% WER and 4.0–10.0 failures.
 - Draw-to-draw paired p = 1.000 at n = 28 for both levels. The table is `evals/results/seed-aggregate-2026-11-29.md`.
+
+## 2026-11-29, correction: isolated opus_6k is encoded
+
+- Old `radio-digital-2026-11-29-16-06-56`: **invalid, clean duplicate (encoder skipped)**. It reported 7% WER and 0 failures because `scripts/degrade-audio.ts` wrote the clean PCM for `isolatedOpus`.
+- Fix: the isolated condition now takes the clean 16 kHz PCM through the 6 kbps `voip` Opus encoder and the 8 kHz decoder, with no bandpass. Only `digital/opus_6k` was regenerated; 27 unique clips.
+- New result `radio-digital-2026-11-29-18-06-09`: WER 10.2%, 26/27 correct, 1 correct-to-wrong vs clean, p = 1.000, Δ WER +3.5 pts [−0.6; 9.3].
+- `tests/opusCondition.test.ts` runs the real degradation on one temporary clip and fails if the `opus_6k` file is byte-identical to the clean copy.
