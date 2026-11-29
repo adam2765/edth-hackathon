@@ -162,6 +162,10 @@ npm run eval:radio -- --profile analog --condition noise_10db --baseline evals/r
 
 ## Limits
 
+- The isolated `opus_6k` condition is currently a clean 16 kHz copy, not an Opus file: the chain
+  writes clean PCM for `isolatedOpus` and skips the encoder. The bandpass to Opus path at 6 kbps is
+  the one that loses quality; at 12 and 24 kbps the WER returns close to clean. Measurements are in
+  `evals/results/opus-paths-2026-11-29.md` and `radio-analog-2026-11-29-17-38-36.md`.
 - Codec2 is not used: stock ffmpeg rarely includes it, and Opus at 6 kbps is the default. A local
   ffmpeg built with libcodec2 can add it later without changing the condition names.
 - The clips are synthetic and clean. The benchmark is about degradation, not about a real radio
