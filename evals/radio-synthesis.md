@@ -1,0 +1,66 @@
+# Radio benchmark synthesis
+
+All numbers are on the same 29-clip synthetic corpus, after the clean baseline. `n` is the number of
+unique audio clips: 28 after the clean duplicate (`vincennes-demo/v1` = `vincennes-tracks/t1`), and
+27 in deterministic conditions where the duplicate survives into the degraded audio.
+
+## Main table
+
+For analog `noise_5db` and `noise_0db`, WER and failures are the mean over three noise draws
+(range in parentheses); the p and Δ WER columns are from draw 1, the draw used in the comparisons.
+`correct→wrong` is the number of clips correct in clean and wrong in the condition.
+
+| profile | condition | n | WER | correct→wrong | p vs clean | Δ WER [95%] |
+|---|---|---:|---:|---:|---:|---|
+| analog | `bandpass_300_3400` | 27 | 8% | 0 | 1.000 | +0.7 pts [0.0; 2.3] |
+| analog | `noise_20db` | 28 | 6% | 0 | 1.000 | −0.7 pts [−5.8; 2.8] |
+| analog | `noise_10db` | 28 | 9% | 1 | 1.000 | +2.0 pts [0.0; 5.3] |
+| analog | `noise_5db` | 28 | 18.6% (17.7–19.7) | 3.67 (3–4) | 0.125 | +10.9 pts [3.9; 20.4] |
+| analog | `noise_0db` | 28 | 29.7% (23.1–36.7) | 7.00 (6–8) | 0.016 | +16.3 pts [7.2; 26.3] |
+| analog | `clip` | 27 | 5% | 1 | 1.000 | −2.1 pts [−11.4; 5.0] |
+| analog | `dropout` | 28 | 16% | 4 | 0.125 | +9.5 pts [3.4; 17.6] |
+| digital | `with_opus6k/bandpass_300_3400` | 27 | 22% | 4 | 0.125 | +14.7 pts [2.5; 28.5] |
+| digital | `with_opus6k/noise_20db` | 28 | 22% | 7 | 0.016 | +15.6 pts [2.1; 31.2] |
+| digital | `with_opus6k/noise_10db` | 28 | 52% | 15 | <0.001 | +45.6 pts [27.0; 64.2] |
+| digital | `with_opus6k/noise_5db` | 28 | 71% | 20 | <0.001 | +64.6 pts [45.8; 84.6] |
+| digital | `with_opus6k/noise_0db` | 28 | 76% | 21 | <0.001 | +69.4 pts [54.2; 85.2] |
+| digital | `with_opus6k/clip` | 27 | 27% | 9 | 0.004 | +20.3 pts [5.3; 36.6] |
+| digital | `with_opus6k/dropout` | 28 | 40% | 13 | <0.001 | +33.3 pts [18.2; 49.6] |
+| digital | `opus_6k` | 27 | 10% | 1 | 1.000 | +3.5 pts [−0.6; 9.3] |
+
+The p-values are not corrected for the 15 comparisons.
+
+## WER by SNR
+
+![WER by SNR](figures/radio-wer-snr.svg)
+
+Analog WER rises from 6% at 20 dB to 29.7% at 0 dB. Digital WER rises from 22% to 76%. The lines use
+the same 28 clips; the bars are the 95% bootstrap interval over clips. For 5 and 0 dB the analog
+point is the mean of the three noise draws.
+
+## WER by Opus bitrate
+
+![WER by Opus bitrate](figures/radio-wer-bitrate.svg)
+
+This curve is the bandpass → Opus chain without noise, on 28 clips. WER is 22% at 6 kbps, 10% at
+12 kbps, and 7% at 24 kbps.
+
+## Limits
+
+- Synthetic macOS voices only; no real radio recording, microphone or channel.
+- n = 28 unique clips, or 27 where the deterministic duplicate is dropped. The intervals are wide.
+- The degradation chain has not been validated by listening.
+- The p-values are not corrected for the number of comparisons; only the progression along the SNR
+  levels is reliable.
+- Opus 6 kbps is a substitute for a digital radio vocoder, not DMR, P25 or TETRA.
+- One noise distribution (MUSAN) with a few draws; not a survey of radio noise.
+- Short clips, mostly 1.6 s (1.6–3.2 s depending on the clip).
+- The digital output loses 2 to 11 dB after filter and codec; there is no gain control.
+
+## Findings
+
+1. Analog is close to clean through 20 and 10 dB (28/28 and 27/28); 5 dB averages 24/28 and 0 dB 21/28.
+2. Digital at 6 kbps is much worse at every noisy level: 21/28 at 20 dB down to 7/28 at 0 dB.
+3. The 6 kbps bitrate is the main digital penalty: 12 kbps gives 10% WER and 24 kbps 7%, against 22% at 6 kbps.
+4. Isolated `opus_6k` is 26/27 at 6 kbps; the codec alone costs little, while the bandpass + 6 kbps chain is the failure.
+5. The three noise draws at 5 and 0 dB do not differ significantly (p = 1.000); the SNR level dominates.
