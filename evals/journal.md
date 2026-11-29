@@ -153,3 +153,9 @@ the highest line present at that moment. This table is the reminder, not a decis
 
 - The first seed-2 `noise_0db` run had a provider error on the preparation `t1` and on `t8`. The target and its preparation were rerun with the same seed-2 audio; `t1` transcribed, and `t8` returned "That's in the pop star." with an unresolved question. It is now a real degradation failure, not a provider error.
 - The seed-2 report was rebuilt; `noise_0db` stays 22/28.
+
+## 2026-11-29, aggregate: three noise draws
+
+- noise_5db: mean WER 18.6% (range 17.7–19.7%), mean failures 3.67/28 (3–4); bootstrap over clips 11.6–34.1% WER and 1.3–6.3 failures.
+- noise_0db: mean WER 29.7% (23.1–36.7%), mean failures 7.00/28 (6–8); bootstrap 23.2–46.8% WER and 4.0–10.0 failures.
+- Draw-to-draw paired p = 1.000 at n = 28 for both levels. The table is `evals/results/seed-aggregate-2026-11-29.md`.
