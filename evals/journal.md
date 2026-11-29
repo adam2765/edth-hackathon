@@ -148,3 +148,8 @@ the highest line present at that moment. This table is the reminder, not a decis
 - 6 kbps: WER 22%, 23/28 correct, 5 correct-to-wrong. 12 kbps: WER 10%, 26/28, 2. 24 kbps: WER 7%, 26/28, 2.
 - The 6 kbps gap is mostly the bitrate. At 24 kbps the WER matches the clean 7%; at 12 kbps two clips still fail.
 - The chain was not changed; the test files are separate under `.data/radio/bitrate-test`.
+
+## 2026-11-29, provider retry: seed 2, vincennes-tracks/t8
+
+- The first seed-2 `noise_0db` run had a provider error on the preparation `t1` and on `t8`. The target and its preparation were rerun with the same seed-2 audio; `t1` transcribed, and `t8` returned "That's in the pop star." with an unresolved question. It is now a real degradation failure, not a provider error.
+- The seed-2 report was rebuilt; `noise_0db` stays 22/28.
