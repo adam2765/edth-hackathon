@@ -172,3 +172,9 @@ the highest line present at that moment. This table is the reminder, not a decis
 - The main table used draw 1 for p and Δ WER in the two multi-draw rows. It now uses the three-draw mean for every column: cumulative WER 18.6% / 29.7%, failures 3.67 / 7.00, paired bootstrap p < 0.001 for both, Δ WER +11.8 pts [6.6; 18.5] and +22.9 pts [14.3; 32.3].
 - The draw-to-draw p = 1.000 remains in the seed table; it answers a different question.
 - No new speech-to-text call.
+
+## 2026-11-29, experiment: normalize after the bandpass
+
+- No noise. The bandpassed signal was scaled so its active RMS equals the clean clip, then encoded at 6 kbps exactly as the other conditions.
+- Result: 28 records, 27 unique; WER 21.8%, 21/28 correct, 7 correct-to-wrong, against 22%, 23/28, 5 without normalization (p = 0.016 vs 0.063).
+- Level normalization does not recover the 6 kbps loss; the codec remains the cause. The rest of the chain is unchanged.

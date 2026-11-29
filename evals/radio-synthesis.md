@@ -51,6 +51,10 @@ point is the mean of the three draw-level cumulative WERs. All points are cumula
 This curve is the bandpass → Opus chain without noise, on 28 clips. WER is cumulative errors/words:
 22% at 6 kbps, 10% at 12 kbps, and 7% at 24 kbps.
 
+Normalizing the post-filter active RMS to the clean level before the same 6 kbps encode does **not**
+help: WER 21.8% and 21/28 correct (7 correct→wrong), against 22% and 23/28 (5) without normalization.
+The level loss is not the cause; the 6 kbps codec is.
+
 ## Limits
 
 - Synthetic macOS voices only; no real radio recording, microphone or channel.
@@ -67,6 +71,6 @@ This curve is the bandpass → Opus chain without noise, on 28 clips. WER is cum
 
 1. Analog is close to clean through 20 and 10 dB (28/28 and 27/28); 5 dB averages 24/28 and 0 dB 21/28.
 2. Digital at 6 kbps is much worse at every noisy level: 21/28 at 20 dB down to 7/28 at 0 dB.
-3. The 6 kbps bitrate is the main digital penalty: 12 kbps gives 10% WER and 24 kbps 7%, against 22% at 6 kbps.
+3. The 6 kbps bitrate is the main digital penalty: 12 kbps gives 10% WER and 24 kbps 7%, against 22% at 6 kbps; normalizing the level before 6 kbps does not help (21.8%, 21/28).
 4. Isolated `opus_6k` is 26/27 at 6 kbps; the codec alone costs little, while the bandpass + 6 kbps chain is the failure.
 5. The three noise draws at 5 and 0 dB do not differ significantly (p = 1.000); the SNR level dominates.
