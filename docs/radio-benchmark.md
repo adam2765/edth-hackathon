@@ -135,7 +135,12 @@ expects.
 The clean run is the baseline. A degraded group keeps only the clips whose clean run is correct,
 and its n is that count. Clips that fail clean are listed apart, with their transcript, expected
 answer and the coordinator's answer. A degraded run that has no clean rows of its own takes the
-baseline with `--baseline <clean.jsonl>`.
+baseline with `--baseline <clean.jsonl>`. The report also lists the clips that change from clean,
+by condition.
+
+The paired McNemar p-values are not corrected for the number of comparisons. At this n, only the
+progression along the SNR levels is reliable; a single p-value near 0.05 is not a claim about one
+condition.
 
 Speech-to-text results are cached under `.data/stt-cache/`, out of git. The cache is **off by
 default**: only a coordinator started with `STT_CACHE=1` reads or writes it. `--start` starts the
