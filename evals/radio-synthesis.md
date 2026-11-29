@@ -4,6 +4,12 @@ All numbers are on the same 29-clip synthetic corpus, after the clean baseline. 
 unique audio clips: 28 after the clean duplicate (`vincennes-demo/v1` = `vincennes-tracks/t1`), and
 27 in deterministic conditions where the duplicate survives into the degraded audio.
 
+**WER definition:** cumulative word errors over cumulative words, for every row and every figure.
+For analog `noise_5db` and `noise_0db`, the value is the mean of the three draw-level cumulative
+WERs. The bars resample clips with replacement. The p in those two rows is the paired bootstrap p
+on the three-draw mean; the other rows use exact McNemar. The two definitions are named here rather
+than mixed silently.
+
 ## Main table
 
 For analog `noise_5db` and `noise_0db`, WER and failures are the mean over three noise draws
@@ -15,8 +21,8 @@ For analog `noise_5db` and `noise_0db`, WER and failures are the mean over three
 | analog | `bandpass_300_3400` | 27 | 8% | 0 | 1.000 | +0.7 pts [0.0; 2.3] |
 | analog | `noise_20db` | 28 | 6% | 0 | 1.000 | −0.7 pts [−5.8; 2.8] |
 | analog | `noise_10db` | 28 | 9% | 1 | 1.000 | +2.0 pts [0.0; 5.3] |
-| analog | `noise_5db` | 28 | 18.6% (17.7–19.7) | 3.67 (3–4) | 0.125 | +10.9 pts [3.9; 20.4] |
-| analog | `noise_0db` | 28 | 29.7% (23.1–36.7) | 7.00 (6–8) | 0.016 | +16.3 pts [7.2; 26.3] |
+| analog | `noise_5db` | 28 | 18.6% (17.7–19.7) | 3.67 (3–4) | <0.001 | +11.8 pts [6.6; 18.5] |
+| analog | `noise_0db` | 28 | 29.7% (23.1–36.7) | 7.00 (6–8) | <0.001 | +22.9 pts [14.3; 32.3] |
 | analog | `clip` | 27 | 5% | 1 | 1.000 | −2.1 pts [−11.4; 5.0] |
 | analog | `dropout` | 28 | 16% | 4 | 0.125 | +9.5 pts [3.4; 17.6] |
 | digital | `with_opus6k/bandpass_300_3400` | 27 | 22% | 4 | 0.125 | +14.7 pts [2.5; 28.5] |
@@ -36,14 +42,14 @@ The p-values are not corrected for the 15 comparisons.
 
 Analog WER rises from 6% at 20 dB to 29.7% at 0 dB. Digital WER rises from 22% to 76%. The lines use
 the same 28 clips; the bars are the 95% bootstrap interval over clips. For 5 and 0 dB the analog
-point is the mean of the three noise draws.
+point is the mean of the three draw-level cumulative WERs. All points are cumulative errors/words.
 
 ## WER by Opus bitrate
 
 ![WER by Opus bitrate](figures/radio-wer-bitrate.svg)
 
-This curve is the bandpass → Opus chain without noise, on 28 clips. WER is 22% at 6 kbps, 10% at
-12 kbps, and 7% at 24 kbps.
+This curve is the bandpass → Opus chain without noise, on 28 clips. WER is cumulative errors/words:
+22% at 6 kbps, 10% at 12 kbps, and 7% at 24 kbps.
 
 ## Limits
 
