@@ -141,3 +141,10 @@ the highest line present at that moment. This table is the reminder, not a decis
 - The measured outputs confirm it: `opus_6k` is 16 kHz and keeps the clean RMS; `bandpass→Opus` is 8 kHz, loses 2.1 to 11.2 dB of active RMS, and is delayed by about 4.4 ms. Neither path truncates the clip.
 - Exact commands and the three measured clips are in `evals/results/opus-paths-2026-11-29.md`.
 - No chain code or benchmark audio was changed.
+
+## 2026-11-29, bitrate test: bandpass to Opus, no noise
+
+- Same 28 clean-correct clips, no noise, 3 x 28 = 84 target clips; unique audio 81 because v1/t1 is identical in each condition.
+- 6 kbps: WER 22%, 23/28 correct, 5 correct-to-wrong. 12 kbps: WER 10%, 26/28, 2. 24 kbps: WER 7%, 26/28, 2.
+- The 6 kbps gap is mostly the bitrate. At 24 kbps the WER matches the clean 7%; at 12 kbps two clips still fail.
+- The chain was not changed; the test files are separate under `.data/radio/bitrate-test`.
