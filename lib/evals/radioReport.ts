@@ -374,6 +374,7 @@ export function buildReport(
   lines.push("");
   lines.push(`Generated ${meta.at}${meta.base ? ` against ${meta.base}` : ""}.`);
   if (meta.stt) lines.push(`Speech-to-text model: \`${meta.stt}\`.`);
+  if (meta.note) lines.push(meta.note);
   lines.push("");
   lines.push(SYNTHETIC_NOTE);
   lines.push("");

@@ -41,6 +41,7 @@ const profiles = profileArg === "both" ? ["analog", "digital"] : [profileArg];
 const conditionFilter = new Set((opt("condition") ?? "").split(",").filter(Boolean));
 const onlyClips = new Set((opt("only") ?? "").split(",").filter(Boolean));
 const baselineArg = opt("baseline");
+const label = opt("label");
 const limit = Number(opt("limit") ?? 0);
 /** The report endpoint allows 30 a minute per address; 2.1 s between posts stays under it. */
 const paceMs = Number(opt("pace") ?? 2100);
@@ -506,7 +507,7 @@ async function main(): Promise<void> {
   console.log("Risk/coverage:");
   for (const p of riskCoverage(records)) console.log(`  confidence >= ${p.threshold}: coverage ${(100 * p.coverage).toFixed(0)}%, risk ${(100 * p.risk).toFixed(0)}%, questions ${(100 * p.questions).toFixed(0)}%`);
   const report = file.replace(/\.jsonl$/, ".md");
-  writeFileSync(report, buildReport(records, { at: new Date().toISOString(), base, stt: sttModel(), baseline }));
+  writeFileSync(report, buildReport(records, { at: new Date().toISOString(), base, stt: sttModel(), baseline, note: label }));
   console.log(`Saved ${relative(root, file)} and ${relative(root, report)}`);
   if (coordinator) {
     stopChild(coordinator);

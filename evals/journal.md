@@ -128,3 +128,9 @@ the highest line present at that moment. This table is the reminder, not a decis
 - The first combined six-condition run hit the coordinator`s 30-posts-a-minute limit and a 10-minute process timeout; a second combined run lost the coordinator after one hour. The five other conditions were then run separately.
 - The dropout run started later and failed when its coordinator died (`fetch failed`). Dropout was rerun on a fresh coordinator at 15:17.
 - The scoring code and the baseline did not change: both used commit `4bc205d` and `evals/results/radio-analog-2026-11-28-22-06-37.jsonl`, SHA-256 `D14C65B268507DCA44A7FCBAFDA34922065A7E0AEB737C646D8EE532004AA5E2`. Only the process lifetime differed.
+
+## 2026-11-29, additional noise draws: noise_5db and noise_0db
+
+- Seeds 20261129 and 20261130 for the analog noise_5db and noise_0db conditions, 2 x 2 x 28 = 112 target clips. The clean baseline and the code were unchanged.
+- noise_5db: seed 1 24/28, seed 2 25/28, seed 3 24/28. noise_0db: seed 1 21/28, seed 2 22/28, seed 3 20/28.
+- Paired seed 2 vs seed 1 and seed 3 vs seed 1: exact p = 1.000 at both levels, with 2 to 4 clips changing each way. The noise draw moves a few clips; the level effect remains much larger.

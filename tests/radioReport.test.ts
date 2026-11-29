@@ -80,6 +80,11 @@ describe("radio report", () => {
     expect(md).toContain("100% (1)");
   });
 
+  it("puts a run label in the header", () => {
+    const md = buildReport([row("a", "analog", "clean", true)], { at: "2026-11-28", note: "Noise draw 2" });
+    expect(md).toContain("Noise draw 2");
+  });
+
   it("names the speech-to-text model in the header", () => {
     const md = buildReport([row("a", "analog", "clean", true)], { at: "2026-11-28", stt: "mistral:test-stt" });
     expect(md).toContain("Speech-to-text model: `mistral:test-stt`.");
