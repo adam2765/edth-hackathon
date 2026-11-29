@@ -280,10 +280,10 @@ export function pairedComparison(cleanRows: RadioRecord[], degradedRows: RadioRe
     if (c) pairs.push({ clean: c, degraded });
   }
   if (!pairs.length) return null;
-  if (deterministic(cleanRows[0]?.condition ?? "")) {
+  if (deterministic(degradedRows[0]?.condition ?? "")) {
     const seen = new Set<string>();
-    pairs = pairs.filter(({ clean: c }) => {
-      const key = audioKey(c);
+    pairs = pairs.filter(({ degraded }) => {
+      const key = audioKey(degraded);
       if (seen.has(key)) return false;
       seen.add(key);
       return true;
@@ -424,10 +424,11 @@ export function buildReport(
   const cleans = gs.filter((g) => g.condition === "clean");
   const paired: { clean: Group; degraded: Group; result: PairedComparison }[] = [];
   for (const degraded of gs.filter((g) => g.condition !== "clean")) {
-    const clean = cleans.find((g) => g.profile === degraded.profile) ?? (meta.baseline ? cleans[0] : undefined);
-    if (!clean) continue;
-    const result = pairedComparison(clean.records, degraded.records);
-    if (result) paired.push({ clean, degraded, result });
+    const cleanGroup = cleans.find((g) => g.profile === degraded.profile) ?? (meta.baseline ? cleans[0] : undefined);
+    if (!cleanGroup) continue;
+    // Pair from the raw clean rows so a clean duplicate still covers its own later clip.
+    const result = pairedComparison(clean, degraded.records);
+    if (result) paired.push({ clean: cleanGroup, degraded, result });
   }
   if (paired.length) {
     lines.push("| clean vs condition | pairs | correct→wrong | wrong→correct | both correct | both wrong | exact McNemar p | WER clean | WER condition | Δ WER [95%] |");
@@ -463,14 +464,14 @@ export function buildReport(
     for (const g of gs.filter((x) => x.condition !== "clean")) {
       const cleanGroup = cleans.find((x) => x.profile === g.profile) ?? (meta.baseline ? cleans[0] : undefined);
       if (!cleanGroup) continue;
-      const cleanByKey = new Map(cleanGroup.records.map((r) => [clipKey(r), r]));
+      const cleanByKey = new Map(clean.map((r) => [clipKey(r), r]));
       for (const r of g.records) {
         const c = cleanByKey.get(clipKey(r));
         if (!c) continue;
         const before = outcomeCorrect(c);
         const after = outcomeCorrect(r);
         if (before === after) continue;
-        const key = `${g.condition}/${deterministic(g.condition) ? audioKey(c) : clipKey(c)}`;
+        const key = `${g.condition}/${deterministic(g.condition) ? audioKey(r) : clipKey(r)}`;
         if (seenChange.has(key)) continue;
         seenChange.add(key);
         changed.push({
