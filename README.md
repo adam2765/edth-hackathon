@@ -5,6 +5,16 @@ When a report could mean more than one place, the app asks back instead of guess
 
 Live: https://edth-hackathon.vercel.app (single user, no auth; it keeps no reports, so its command post stays empty). Three areas, switched at the top of the page or with `?area=kyiv`: Vincennes (English, French), central Kyiv (Ukrainian, English) and Izium (Ukrainian, English), a town near the front in Kharkiv Oblast (`?area=izium`). Deployed from `main` on 21 November.
 
+## Screenshots
+
+| Phone: the coordinator asks back | Command post: a question waits for the operator |
+|---|---|
+| <img src="docs/images/tracks/phone-question.png" width="300" alt="Phone showing a question with two cemetery choices"> | <img src="docs/images/pitch/02-bravo-question.png" width="620" alt="Command post showing a question between the castle and the metro station"> |
+
+| Command post: a track, a radio request and a drone team |
+|---|
+| <img src="docs/images/pitch/05-track-and-request.png" width="920" alt="Command post showing Track 1, ALPHA 1's drone request and CHARLIE 3"> |
+
 ## How it works
 
 ```
