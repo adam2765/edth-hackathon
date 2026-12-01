@@ -68,3 +68,6 @@ next-env.d.ts
 
 # Local launcher state, logs and prepared releases
 /.run/
+
+# Sealed TEST per-clip results: only the SHA-256 and the aggregates are committed
+/evals/improve-test-sealed-*.json

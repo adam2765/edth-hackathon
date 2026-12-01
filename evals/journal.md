@@ -223,3 +223,13 @@ the highest line present at that moment. This table is the reminder, not a decis
 - Power, DEV selection: 47 clips over 40 places. Discordance 33% at 5 dB and 45.7% at 0 dB. Smallest detectable gain at 80% power, alpha 0.05 two-sided: 25.4 points at 40 places (5 dB), 30.0 (0 dB); at the full 60 places, 20.8 and 24.5. The protocol table at 15/25/35% discordance gives 14.0/18.1/21.4 points at 60 places (close to the 13/17/21 written before the split). The matcher comparison is underpowered for small gains.
 - Added the false-placement warning to evals/radio-synthesis.md: 0/28 is not a zero risk; the exact 95% upper bound is about 3/28 = 11%, and the expanded DEV corpus has 7 in 288 noisy runs.
 - The corrected file is improve-dev-2026-12-01-20-07-34.jsonl; the earlier improve-dev-2026-12-01-16-21-15.jsonl (44/72) is superseded and kept as the first run.
+
+## 2026-12-01, Step 1b(b1): TEST clean only
+
+- TEST generated named clips, clean condition only: 72 sends, 72 provider STT calls, 0 cache hits, 0 errors. No noise condition, no draw, no variant.
+- Aggregates: 46/72 = 63.9% correct, 0 confident false placements, 17 questions, 9 unresolved, 0 empty transcripts. By language: en 6/16 (37.5%), fr 12/16 (75.0%), uk 28/40 (70.0%). By voice: David 3/8, Zira 3/8, Hortense 12/16, mykyta 9/14, tetiana 11/13, lada 8/13.
+- The English clean rate is 6/16 on TEST against 18/23 on DEV. This is an aggregate difference between different generated cases and voices; no per-clip TEST result was read. The primary criterion remains the global rate.
+- Sealed file: evals/improve-test-sealed-clean-2026-12-01-20-24-50.json, SHA-256 93257DAA28A80C838BD2140F9C6D2B69FE42E4A1E61E925CAA68E26FD3D03CF1, 74,451 bytes. It is git-ignored and was not opened. The aggregates file records the same hash. Commit 823eeb7.
+- Budget: 239 DEV + 72 TEST = 311 provider STT calls used; 1,189 left of 1,500.
+- Power recalculation with the real numbers. TEST clean leaves 46 clips correct on clean; the design has 72 clips over 60 places, and the number of places in the clean-correct selection is sealed. Using the DEV selection discordance (33% at 5 dB, 45.7% at 0 dB) and 80% power, alpha 0.05 two-sided: MDE 20.8 points at 60 places (5 dB) and 24.5 (0 dB); 23.7 and 27.9 at 46 clips; 25.4 and 30.0 at the DEV selection's 40 places. The protocol table at 15/25/35% discordance gives 14.0/18.1/21.4 points at 60 places. The matcher comparison can only detect large gains; the observed DEV discordance is higher than the table's middle rows.
+- No TEST noise, no variant, no per-clip or per-variant TEST read. Step (b2) waits for approval.

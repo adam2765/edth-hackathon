@@ -1,0 +1,128 @@
+{
+ "at": "2026-12-01T20:24:50.959Z",
+ "split": "test",
+ "condition": "clean",
+ "commit": "823eeb7f0c58e225bf086beb24df9bb22949d362",
+ "sealed": {
+  "file": "evals\\improve-test-sealed-clean-2026-12-01-20-24-50.json",
+  "sha256": "93257daa28a80c838bd2140f9c6d2b69fe42e4a1e61e925caa68e26fd3d03cf1"
+ },
+ "counts": {
+  "n": 72,
+  "correct": 46,
+  "rate": 0.6388888888888888,
+  "false_placement": 0,
+  "questions": 17,
+  "unresolved": 9,
+  "empty_transcript": 0,
+  "errors": 0
+ },
+ "by_language": [
+  {
+   "key": "en",
+   "n": 16,
+   "correct": 6,
+   "rate": 0.375,
+   "false_placement": 0,
+   "questions": 7,
+   "unresolved": 3,
+   "empty_transcript": 0,
+   "errors": 0
+  },
+  {
+   "key": "fr",
+   "n": 16,
+   "correct": 12,
+   "rate": 0.75,
+   "false_placement": 0,
+   "questions": 4,
+   "unresolved": 0,
+   "empty_transcript": 0,
+   "errors": 0
+  },
+  {
+   "key": "uk",
+   "n": 40,
+   "correct": 28,
+   "rate": 0.7,
+   "false_placement": 0,
+   "questions": 6,
+   "unresolved": 6,
+   "empty_transcript": 0,
+   "errors": 0
+  }
+ ],
+ "by_voice": [
+  {
+   "key": "Microsoft David Desktop",
+   "n": 8,
+   "correct": 3,
+   "rate": 0.375,
+   "false_placement": 0,
+   "questions": 5,
+   "unresolved": 0,
+   "empty_transcript": 0,
+   "errors": 0
+  },
+  {
+   "key": "Microsoft Zira Desktop",
+   "n": 8,
+   "correct": 3,
+   "rate": 0.375,
+   "false_placement": 0,
+   "questions": 2,
+   "unresolved": 3,
+   "empty_transcript": 0,
+   "errors": 0
+  },
+  {
+   "key": "Microsoft Hortense Desktop",
+   "n": 16,
+   "correct": 12,
+   "rate": 0.75,
+   "false_placement": 0,
+   "questions": 4,
+   "unresolved": 0,
+   "empty_transcript": 0,
+   "errors": 0
+  },
+  {
+   "key": "piper:uk_UA-ukrainian_tts-medium:mykyta",
+   "n": 14,
+   "correct": 9,
+   "rate": 0.6428571428571429,
+   "false_placement": 0,
+   "questions": 3,
+   "unresolved": 2,
+   "empty_transcript": 0,
+   "errors": 0
+  },
+  {
+   "key": "piper:uk_UA-ukrainian_tts-medium:tetiana",
+   "n": 13,
+   "correct": 11,
+   "rate": 0.8461538461538461,
+   "false_placement": 0,
+   "questions": 2,
+   "unresolved": 0,
+   "empty_transcript": 0,
+   "errors": 0
+  },
+  {
+   "key": "piper:uk_UA-ukrainian_tts-medium:lada",
+   "n": 13,
+   "correct": 8,
+   "rate": 0.6153846153846154,
+   "false_placement": 0,
+   "questions": 1,
+   "unresolved": 4,
+   "empty_transcript": 0,
+   "errors": 0
+  }
+ ],
+ "stt": {
+  "provider_calls": 72,
+  "cache_hits": 0,
+  "opens": 72
+ }
+}

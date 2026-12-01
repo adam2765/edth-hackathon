@@ -69,10 +69,16 @@ const out = {
   protocol_table: [0.15, 0.25, 0.35].map((pi) => ({ discordant: pi, mde_60_places: Number((100 * mde(pi, 60)).toFixed(1)), mde_72_clips: Number((100 * mde(pi, 72)).toFixed(1)) })),
   test_design: testCleanCorrect == null ? null : {
     clean_correct_clips_read: testCleanCorrect,
-    places_used: testPlaces,
-    mde_5db_at_observed_discordance: Number((100 * mde(pi5, testPlaces)).toFixed(1)),
-    mde_0db_at_observed_discordance: Number((100 * mde(pi0, testPlaces)).toFixed(1)),
-    note: "places are not read while TEST is sealed; the 60-place bound is conservative",
+    design_clips: 72,
+    design_places: 60,
+    places_read: false,
+    mde_5db_60_places: Number((100 * mde(pi5, testPlaces)).toFixed(1)),
+    mde_0db_60_places: Number((100 * mde(pi0, testPlaces)).toFixed(1)),
+    mde_5db_46_clips: Number((100 * mde(pi5, 46)).toFixed(1)),
+    mde_0db_46_clips: Number((100 * mde(pi0, 46)).toFixed(1)),
+    mde_5db_40_places: Number((100 * mde(pi5, 40)).toFixed(1)),
+    mde_0db_40_places: Number((100 * mde(pi0, 40)).toFixed(1)),
+    note: "the number of places in the clean-correct TEST selection is sealed; 60 is the design bound and 40 is the DEV selection",
   },
 };
 console.log(JSON.stringify(out, null, 1));
