@@ -35,12 +35,16 @@ Exact matches keep their current behaviour and are not replaced by a fuzzy match
 
 Only cases with a **named target** place (`feature_id`, `heading_to`, or the expected `choose`) can be
 improved by the matcher. The primary criterion is the correct-outcome rate on this named-target
-population only, on **TEST**, analog profile, conditions `noise_5db` and `noise_0db`, with three
+population only, on **TEST**, analog profile, conditions `noise_5db` and `noise_0db`, with three new
 noise draws:
 
-- seed 20261128
-- seed 20261129
-- seed 20261130
+- seed 20261201
+- seed 20261202
+- seed 20261203
+
+DEV uses two draws, 20261128 and 20261129. The 29 existing audio clips all go to DEV: their results
+have already been seen and motivated H1. TEST contains only generated cases whose results have not
+been consulted.
 
 The TEST population is 60 named places and 72 named cases, after audio-hash deduplication. The rate
 is the mean of the three draw-level rates. A result is correct when the coordinator matches
@@ -67,9 +71,11 @@ A **confident false placement** is a resolved outcome whose place is not the exp
 for an expected ambiguous case, a resolved outcome that is not one of the accepted choices. For an
 expected unresolved case or a negative case, any resolved outcome is a confident false placement.
 
-The number of confident false placements must not increase on TEST, and must not increase on the
-negative set. **One increase rejects the variant.** The guardrail is evaluated before the primary
-gain is accepted.
+On **DEV**, the variant may have no more confident false placements than the current pipeline on the
+same cases: DEV named and DEV negatives. The DEV bound is the baseline count, not zero.
+On **TEST**, the number of confident false placements must not increase over the current pipeline,
+including the sealed TEST negatives. **One increase on TEST rejects the variant.** The guardrail is
+evaluated before the primary gain is accepted.
 
 ## Decision rule, written in advance
 
@@ -79,14 +85,15 @@ Adopt a variant only if:
 2. the blocking guardrail holds.
 
 The paired bootstrap resamples **places (clusters)** with replacement, 10,000 times, seed
-`20261201`; the interval is the 2.5–97.5 percentile interval. The gain is the variant's
+`20261204`; the interval is the 2.5–97.5 percentile interval. The gain is the variant's
 correct-outcome rate minus the current pipeline's rate on the same places, cases and draws.
 
 Otherwise the result is reported as negative. The rule is not changed after seeing TEST.
 
 **DEV choice, written now.** Among V1, V2 and V3, retain the one with the best correct-outcome rate
-on the DEV named-target population, provided it has **0 confident false placements** on DEV named
-cases and on DEV negatives. On a tie, keep the simplest: V1 first, then V2, then V3.
+on the DEV named-target population, provided it has **no more confident false placements than the
+current pipeline** on the same DEV named cases and DEV negatives. On a tie, keep the simplest: V1
+first, then V2, then V3.
 
 Only the retained variant goes to TEST. Its code and thresholds are frozen in a commit carrying an
 annotated tag (for example `radio-improve-matcher-v1`). The tag's commit hash is written into the
@@ -122,8 +129,13 @@ Target sizes:
 | TEST | 60 | 72 | 35 | 60 |
 
 The named cases are the primary population. The no-target cases are reported separately and must
-stay unchanged. The negative sets are disjoint: DEV tunes thresholds, TEST is sealed and tests the
-final guardrail.
+stay unchanged; they are taken as **text from `evals/extraction.cases.json`**, not generated audio,
+and their check is resolver-only. The negative sets are disjoint: DEV tunes thresholds, TEST is
+sealed and tests the final guardrail.
+
+All 29 existing audio clips are in DEV. TEST has only generated named cases. DEV is topped up with
+generated cases to 60 places and 72 named cases; TEST is generated from zero to 60 places and 72
+cases, without reading any result.
 
 The smallest detectable gain uses the **place cluster** count, 60 in TEST, with 72 cases and a paired
 two-sided test at alpha = 0.05 and 80% power:
@@ -214,6 +226,14 @@ allowed DEV reduction (2 draws instead of 3; TEST stays at 3):
 | contingency | 136 |
 | **total** | **1,500** |
 
+The offline text cases need **LLM extraction, not STT**:
+
+- 60 DEV negatives + 60 TEST negatives = 120;
+- 36 DEV no-target + 35 TEST no-target = 71;
+- **191 extra extraction calls**, once each, reused by every variant. They are outside the 1,500
+  STT ceiling. The audio baseline also performs one extraction per STT call (864), which is part of
+  the pipeline but not of the STT count.
+
 If the negatives must also be audio, add `60 × (1+4) = 300` for DEV and `60 × (1+6) = 420` for TEST:
 1,584 calls before codec2 and contingency, 2,084 with the codec2 reserve. That would break the ceiling.
 The proposed reduction is therefore to keep **negatives as text/intent cases evaluated offline**
@@ -231,6 +251,8 @@ provider calls. If a step would exceed its allocation, stop and ask before runni
   are recorded, and the split is balanced by voice;
 - many named cases are gazetteer templates ("I am at X", "in front of X"), not naturally spoken
   reports; this is a synthetic-template limit;
+- negatives are text, not audio: they do not cover real STT errors on unknown names, and their
+  unchanged check is resolver-only;
 - 60 named places and 72 named cases per side; small clusters, wide intervals, and TEST is frozen
   once;
 - the degradation chain has not been validated by listening;
