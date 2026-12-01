@@ -6,7 +6,7 @@
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
-import { join, relative } from "node:path";
+import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import * as ort from "onnxruntime-web";
 import { writeWav16 } from "../lib/evals/degradation";
@@ -15,7 +15,6 @@ import { prepareUkrainian, toIds } from "../lib/tts/ukrainianText";
 async function main() {
 const root = process.cwd();
 const outRoot = join(root, ".data/radio/improve");
-const cleanRoot = join(outRoot, "clean");
 const baseline = "evals/results/radio-analog-2026-11-28-22-06-37.jsonl";
 const baselineHash = createHash("sha256").update(readFileSync(join(root, baseline))).digest("hex").toUpperCase();
 const sha = (s: string) => createHash("sha256").update(s).digest("hex");
@@ -66,10 +65,22 @@ const CATEGORIES = new Set([
   "school", "park", "castle", "cemetery", "police", "fuel", "stop", "bridge", "water",
 ]);
 
+interface ScenarioStep {
+  id: string;
+  lang: string;
+  text: string;
+  expect?: { feature_id?: string; heading_to?: string; status?: string; relation?: string };
+  choose?: string;
+}
+interface Scenario {
+  id: string;
+  area: "vincennes" | "kyiv" | "izium";
+  steps: ScenarioStep[];
+}
 const scenarios = readdirSync(join(root, "scenarios"))
   .filter((f) => f.endsWith(".json"))
   .flatMap((file) => {
-    const sc = loadJson<{ id: string; area: "vincennes" | "kyiv" | "izium"; steps: any[] }>(`scenarios/${file}`);
+    const sc = loadJson<Scenario>(`scenarios/${file}`);
     return sc.steps.map((step) => ({ sc, step }));
   });
 
@@ -162,7 +173,15 @@ for (const split of ["dev", "test"] as const) {
 }
 
 // No-target text cases, from extraction.cases.json, split by id hash.
-const extraction = loadJson<{ cases: any[] }>("evals/extraction.cases.json").cases;
+interface ExtractionCase {
+  id: string;
+  area: "vincennes" | "kyiv" | "izium";
+  text: string;
+  expect?: { language?: string };
+  outcome?: { feature_id?: string | string[]; heading_to?: string | string[] };
+  choose?: string;
+}
+const extraction = loadJson<{ cases: ExtractionCase[] }>("evals/extraction.cases.json").cases;
 const noTargetCases = extraction
   .filter((c) => {
     const o = c.outcome ?? {};
@@ -251,7 +270,11 @@ if (run.status !== 0) throw new Error(run.stderr || run.stdout);
 ort.env.wasm.wasmPaths = pathToFileURL(join(root, "node_modules/onnxruntime-web/dist/")).href;
 ort.env.wasm.numThreads = 1;
 const session = await ort.InferenceSession.create(join(root, "public/tts/uk_UA-ukrainian_tts-medium.onnx"));
-const voiceManifest = loadJson<any>("lib/tts/voiceManifest.json");
+const voiceManifest = loadJson<{
+  sampleRate: number;
+  speakers: Record<string, number>;
+  scales: { noise: number; length: number; noiseW: number };
+}>("lib/tts/voiceManifest.json");
 for (const c of generated.filter((x) => x.engine === "piper")) {
   const { sentences, unsupported } = prepareUkrainian(c.text);
   if (unsupported.length) throw new Error(`${c.id}: unsupported ${unsupported.join("")}`);

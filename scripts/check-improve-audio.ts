@@ -9,12 +9,23 @@ import { join } from "node:path";
 import { parseWav } from "../lib/audio/levels";
 import { activeRms } from "../lib/evals/degradation";
 
+interface SplitCase {
+  id: string;
+  split: string;
+  kind: string;
+  engine: string | null;
+  voice: string | null;
+  lang: string;
+  area: string;
+  text: string;
+  audio: string | null;
+}
 const root = process.cwd();
-const split = JSON.parse(readFileSync(join(root, "evals/improve-split.json"), "utf8"));
+const split = JSON.parse(readFileSync(join(root, "evals/improve-split.json"), "utf8")) as { cases: SplitCase[] };
 const rows = split.cases
-  .filter((c: any) => c.audio)
-  .map((c: any) => {
-    const pcm = parseWav(readFileSync(join(root, c.audio)));
+  .filter((c) => c.audio)
+  .map((c) => {
+    const pcm = parseWav(readFileSync(join(root, c.audio!)));
     const duration = pcm.samples.length / pcm.sampleRate;
     const active = activeRms(pcm.samples, pcm.sampleRate);
     const frame = Math.max(1, Math.round(pcm.sampleRate * 0.02));
@@ -46,7 +57,7 @@ const rows = split.cases
     };
   });
 
-const expectedRate = (r: any) => r.engine === "piper" ? 22050 : 16000;
+const expectedRate = (r: { engine: string | null }) => r.engine === "piper" ? 22050 : 16000;
 const flags: string[] = [];
 for (const r of rows) {
   if (!Number.isFinite(r.duration_s) || r.duration_s < 0.2) flags.push(`${r.id}: empty or under 0.2 s`);
@@ -59,9 +70,9 @@ for (const r of rows) {
 }
 
 const group = (key: string) => {
-  const map = new Map<string, any[]>();
+  const map = new Map<string, typeof rows>();
   for (const r of rows) {
-    const k = r[key] ?? "none";
+    const k = String((r as unknown as Record<string, unknown>)[key] ?? "none");
     map.set(k, [...(map.get(k) ?? []), r]);
   }
   return [...map.entries()].map(([k, list]) => ({
