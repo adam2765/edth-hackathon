@@ -198,3 +198,9 @@ the highest line present at that moment. This table is the reminder, not a decis
 - 4 empty transcripts, all at 0 dB and all Ukrainian (i7, kyiv-17 on both seeds, izium-29), with no provider error; counted as STT failures, not provider errors.
 - The 4 no-target existing clips: clean 2/4; t4 and t8 need the track state, reported apart from the named rate.
 - No protocol change, no variant run, no TEST read. Files: improve-dev-2026-12-01-16-21-15.jsonl, -summary.json and improve-intents-dev-2026-12-01-16-21-15.jsonl.
+
+## 2026-12-01, correction: the 28 DEV clean failures
+
+- The earlier line grouped 25 failures as proper-name losses. The correct split is: 20 name losses (19 generated + the existing i1), 5 questions with the name intact (7-0, 7-1, 15-0, 30-0, 32-0), and 3 stateful track steps without preparation (t5, t7, t9).
+- The 5 intact-name questions are matcher-addressable: for 15-0, 30-0 and 32-0 the expected feature is already among the candidates; for 7-0 and 7-1 the name is intact but the expected pharmacy is not among the candidates.
+- No transcript, score or file changed; only the wording of the journal.
