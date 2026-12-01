@@ -186,3 +186,15 @@ the highest line present at that moment. This table is the reminder, not a decis
 - Duration by engine: existing 1.37 to 3.44 s (median 2.14), SAPI 1.69 to 3.81 s (median 2.97), Piper 1.42 to 5.59 s (median 2.17). Active RMS median: existing -18.3 dBFS, SAPI -18.4, Piper -14.8. Maximum silence fraction 0.533.
 - Protocol fixed before Step 1b, in the same change as this entry: the DEV voice set (macOS + SAPI + Piper) differs from TEST (SAPI + Piper); French has one voice; Ukrainian is 40 of 72 TEST named cases; per-language results are exploratory and the primary criterion is the global correct rate; the TEST sealing rule allows aggregated counts per language and voice only, never per clip or per variant.
 - Counts unchanged: DEV 60 places / 72 named cases / 40 no-target / 60 negatives; TEST 60 / 72 / 35 / 60; feature overlap 0. No speech-to-text call, no extraction call.
+
+## 2026-12-01, Step 1b(a): DEV baseline
+
+- Frozen split, DEV only, 76 audio cases: 72 named + the 4 existing no-target clips. Sends: 76 clean + 2 conditions x 2 seeds x 76 = 380. No TEST case, no text negative, no offline no-target case was read or sent.
+- STT: 145 of the 380 sends came from the cache, all 29 existing clips on all 5 sends (29 x 5). The 47 generated clips were new: 235 provider calls. A 5-send smoke test before the run used 4 provider calls on i1 noise; the full run then hit those 4. Total DEV provider calls: 239. Remaining against 1,500: 1,261.
+- Named clean: 44/72 = 61.1%, 0 confident false placements, 20 questions, 0 errors. Named 5 dB: 59/144 = 41.0%, 3 false; 0 dB: 47/144 = 32.6%, 4 false. All named sends (360): 150/360 = 41.7%, 7 false, 113 questions.
+- Per draw: clean 44/72; 5 dB seed 20261128 30/72, seed 20261129 29/72; 0 dB seed 20261128 24/72, seed 20261129 23/72.
+- Clean by language: en 16/23, uk 22/36, fr 6/13. Clean by voice: existing 21/25, Zira 4/6, David 3/5, Hortense 4/10, tetiana 6/9, lada 4/9, mykyta 2/8.
+- 28 clean failures: 25 proper-name losses (24 generated + the existing i1) and 3 stateful track steps (t5, t7, t9) sent without their preparation, so the resolver lacked the track and the last position. Their transcripts are not name failures and the matcher cannot change them. Excluding the 4 track named cases: 43/68 = 63.2%.
+- 4 empty transcripts, all at 0 dB and all Ukrainian (i7, kyiv-17 on both seeds, izium-29), with no provider error; counted as STT failures, not provider errors.
+- The 4 no-target existing clips: clean 2/4; t4 and t8 need the track state, reported apart from the named rate.
+- No protocol change, no variant run, no TEST read. Files: improve-dev-2026-12-01-16-21-15.jsonl, -summary.json and improve-intents-dev-2026-12-01-16-21-15.jsonl.
