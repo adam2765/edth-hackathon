@@ -178,3 +178,11 @@ the highest line present at that moment. This table is the reminder, not a decis
 - No noise. The bandpassed signal was scaled so its active RMS equals the clean clip, then encoded at 6 kbps exactly as the other conditions.
 - Result: 28 records, 27 unique; WER 21.8%, 21/28 correct, 7 correct-to-wrong, against 22%, 23/28, 5 without normalization (p = 0.016 vs 0.063).
 - Level normalization does not recover the 6 kbps loss; the codec remains the cause. The rest of the chain is unchanged.
+
+## 2026-12-01, Step 1a check: corpus audio quality and protocol fixes
+
+- The 148 clips with audio were measured without listening: duration, active RMS, silence fraction, clipped fraction, sample rate, by engine and by voice. The report is `evals/improve-audio-qc.json`.
+- No clip is empty, truncated, clipped or off its expected rate. Flags: 0. Piper writes 22.05 kHz, SAPI 16 kHz, the 29 existing clips 16 kHz.
+- Duration by engine: existing 1.37 to 3.44 s (median 2.14), SAPI 1.69 to 3.81 s (median 2.97), Piper 1.42 to 5.59 s (median 2.17). Active RMS median: existing -18.3 dBFS, SAPI -18.4, Piper -14.8. Maximum silence fraction 0.533.
+- Protocol fixed before Step 1b, in the same change as this entry: the DEV voice set (macOS + SAPI + Piper) differs from TEST (SAPI + Piper); French has one voice; Ukrainian is 40 of 72 TEST named cases; per-language results are exploratory and the primary criterion is the global correct rate; the TEST sealing rule allows aggregated counts per language and voice only, never per clip or per variant.
+- Counts unchanged: DEV 60 places / 72 named cases / 40 no-target / 60 negatives; TEST 60 / 72 / 35 / 60; feature overlap 0. No speech-to-text call, no extraction call.
