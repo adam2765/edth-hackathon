@@ -419,9 +419,10 @@ interface Got {
   feature_id: string | null;
   heading_to: string | null;
 }
-function grade(c: Case, got: Got): "correct" | "false_placement" | "question" | "unresolved" | "error" {
+function grade(c: Case, got: Got, transcript: string): "correct" | "false_placement" | "question" | "unresolved" | "empty_transcript" | "error" {
   const expected = expectedOf(c);
   if (got.status == null) return "error";
+  if (got.status !== "resolved" && !transcript.trim()) return "empty_transcript";
   if (expected.status === "ambiguous") {
     if (got.status === "ambiguous" && (!expected.choices.length || expected.choices.some((id: string) => (got.candidates ?? []).includes(id)))) return "correct";
     return got.status === "resolved" ? "false_placement" : "question";
@@ -588,7 +589,7 @@ async function main(): Promise<void> {
       got_heading: got.heading_to,
       got_candidates: got.candidates,
       got_point: got.point,
-      grade: grade(c, got),
+      grade: grade(c, got, reply.transcript ?? ""),
       error: reply.error ?? null,
     };
     newIntentLines.push(JSON.stringify({
@@ -665,8 +666,9 @@ async function main(): Promise<void> {
     const correct = list.filter((r) => r.grade === "correct").length;
     const falsePlacement = list.filter((r) => r.grade === "false_placement").length;
     const questions = list.filter((r) => r.grade === "question").length;
+    const emptyTranscript = list.filter((r) => r.grade === "empty_transcript").length;
     const errors = list.filter((r) => r.grade === "error").length;
-    return { key, n: list.length, correct, rate: list.length ? correct / list.length : 0, false_placement: falsePlacement, questions, errors };
+    return { key, n: list.length, correct, rate: list.length ? correct / list.length : 0, false_placement: falsePlacement, questions, empty_transcript: emptyTranscript, errors };
   };
   const namedRows = rows.filter((r) => r.target_feature != null);
   const byCondition = group("condition", (r) => r.target_feature != null);

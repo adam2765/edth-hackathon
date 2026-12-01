@@ -233,3 +233,9 @@ the highest line present at that moment. This table is the reminder, not a decis
 - Budget: 239 DEV + 72 TEST = 311 provider STT calls used; 1,189 left of 1,500.
 - Power recalculation with the real numbers. TEST clean leaves 46 clips correct on clean; the design has 72 clips over 60 places, and the number of places in the clean-correct selection is sealed. Using the DEV selection discordance (33% at 5 dB, 45.7% at 0 dB) and 80% power, alpha 0.05 two-sided: MDE 20.8 points at 60 places (5 dB) and 24.5 (0 dB); 23.7 and 27.9 at 46 clips; 25.4 and 30.0 at the DEV selection's 40 places. The protocol table at 15/25/35% discordance gives 14.0/18.1/21.4 points at 60 places. The matcher comparison can only detect large gains; the observed DEV discordance is higher than the table's middle rows.
 - No TEST noise, no variant, no per-clip or per-variant TEST read. Step (b2) waits for approval.
+
+## 2026-12-01, correction: empty transcripts labelled apart
+
+- The four empty Ukrainian transcripts at 0 dB are now graded `empty_transcript` instead of question or unresolved: i7, kyiv-17 on both seeds and izium-29. Counts: 4 at 0 dB, 0 on clean and at 5 dB. They are counted apart from questions and unresolved, as requested.
+- The clean baseline stays 47/72; the 7 false placements, the close/partial/lost margin and the power numbers are unchanged. The final DEV file is improve-dev-2026-12-01-20-27-06.jsonl; improve-dev-2026-12-01-20-07-34.jsonl is the same rows before the label.
+- The first replay attempt hit a Mistral HTTP/2 ECONNRESET after 42 min on t8. It made 0 new STT calls and wrote no result. The rerun used a 90 s client timeout, one retry and incremental checkpoints; it made 0 provider calls.
