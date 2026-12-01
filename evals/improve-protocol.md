@@ -90,20 +90,24 @@ correct-outcome rate minus the current pipeline's rate on the same places, cases
 
 Otherwise the result is reported as negative. The rule is not changed after seeing TEST.
 
-**DEV choice, written now.** Among V1, V2 and V3, retain the one with the best correct-outcome rate
-on the DEV named-target population, provided it has **no more confident false placements than the
-current pipeline** on the same DEV named cases and DEV negatives. On a tie, keep the simplest: V1
-first, then V2, then V3.
+**DEV choice, written now.** Among V0, V1, V2 and V3, retain the one with the best correct-outcome
+rate on the DEV named-target population, provided it has **no more confident false placements than
+the current pipeline** on the same DEV named cases and DEV negatives. On a tie, keep the simplest:
+V0 first, then V1, then V2, then V3.
 
 Only the retained variant goes to TEST. Its code and thresholds are frozen in a commit carrying an
 annotated tag (for example `radio-improve-matcher-v1`). The tag's commit hash is written into the
 sealed TEST result file, next to the baseline hash, the three noise seeds and the unique n. No second
 variant is tried on TEST.
 
-## Three declared variants, no more
+## Four declared variants, no more
 
 All are behind an environment flag disabled by default; exact matching is untouched.
 
+0. **V0 — normalisation only, control.** Normalise case, accents, typographic apostrophes,
+   punctuation and hyphens, then require an exact match on the normalised name. No edit distance, no
+   phonetic key, no length-aware threshold. It isolates the effect of normalisation alone and is the
+   first variant in the tie order.
 1. **V1 — folded edit distance.** Normalise case, accents, apostrophes and punctuation; compare the
    transcribed name with gazetteer names by Levenshtein distance. The threshold is length-aware and
    tuned on DEV only (search range 0.10–0.35 of the name length, at least one edit).

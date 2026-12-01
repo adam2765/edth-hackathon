@@ -204,3 +204,8 @@ the highest line present at that moment. This table is the reminder, not a decis
 - The earlier line grouped 25 failures as proper-name losses. The correct split is: 20 name losses (19 generated + the existing i1), 5 questions with the name intact (7-0, 7-1, 15-0, 30-0, 32-0), and 3 stateful track steps without preparation (t5, t7, t9).
 - The 5 intact-name questions are matcher-addressable: for 15-0, 30-0 and 32-0 the expected feature is already among the candidates; for 7-0 and 7-1 the name is intact but the expected pharmacy is not among the candidates.
 - No transcript, score or file changed; only the wording of the journal.
+
+## 2026-12-01, protocol: V0 control variant
+
+- Added V0 before V1: normalise case, accents, typographic apostrophes, punctuation and hyphens, then require an exact match on the normalised name. No edit distance and no phonetic key.
+- V0 is first in the tie order: V0, then V1, V2, V3. The decision rule and the variant list now name all four. No STT or extraction call; no budget change.
