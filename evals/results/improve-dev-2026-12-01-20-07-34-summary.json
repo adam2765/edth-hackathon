@@ -1,0 +1,898 @@
+{
+ "at": "2026-12-01T20:15:56.503Z",
+ "split": "dev",
+ "commit": "1e2c81487fcef128c7feb63e9fe6b1f8e818e73e",
+ "conditions": [
+  "clean",
+  "noise_5db@20261128",
+  "noise_0db@20261128",
+  "noise_5db@20261129",
+  "noise_0db@20261129"
+ ],
+ "seeds": [
+  20261128,
+  20261129
+ ],
+ "counts": {
+  "cases": 76,
+  "named_cases": 72,
+  "no_target_existing": 4,
+  "total_rows": 380,
+  "run_sends": 20,
+  "run_sent": 20,
+  "run_cache_hits": 20,
+  "run_provider_calls": 0,
+  "cache_hits_predicted": 0,
+  "provider_calls_planned": 20,
+  "resumed": true
+ },
+ "named": {
+  "global": {
+   "key": "all",
+   "n": 360,
+   "correct": 165,
+   "rate": 0.4583333333333333,
+   "false_placement": 7,
+   "questions": 103,
+   "errors": 0
+  },
+  "clean": {
+   "key": "clean",
+   "n": 72,
+   "correct": 47,
+   "rate": 0.6527777777777778,
+   "false_placement": 0,
+   "questions": 18,
+   "errors": 0
+  },
+  "by_condition": [
+   {
+    "key": "clean",
+    "n": 72,
+    "correct": 47,
+    "rate": 0.6527777777777778,
+    "false_placement": 0,
+    "questions": 18,
+    "errors": 0
+   },
+   {
+    "key": "noise_5db",
+    "n": 144,
+    "correct": 65,
+    "rate": 0.4513888888888889,
+    "false_placement": 3,
+    "questions": 49,
+    "errors": 0
+   },
+   {
+    "key": "noise_0db",
+    "n": 144,
+    "correct": 53,
+    "rate": 0.3680555555555556,
+    "false_placement": 4,
+    "questions": 36,
+    "errors": 0
+   }
+  ],
+  "by_draw": [
+   {
+    "key": "clean",
+    "n": 72,
+    "correct": 47,
+    "rate": 0.6527777777777778,
+    "false_placement": 0,
+    "questions": 18,
+    "errors": 0
+   },
+   {
+    "key": "noise_5db@20261128",
+    "n": 72,
+    "correct": 33,
+    "rate": 0.4583333333333333,
+    "false_placement": 2,
+    "questions": 24,
+    "errors": 0
+   },
+   {
+    "key": "noise_0db@20261128",
+    "n": 72,
+    "correct": 27,
+    "rate": 0.375,
+    "false_placement": 1,
+    "questions": 18,
+    "errors": 0
+   },
+   {
+    "key": "noise_5db@20261129",
+    "n": 72,
+    "correct": 32,
+    "rate": 0.4444444444444444,
+    "false_placement": 1,
+    "questions": 25,
+    "errors": 0
+   },
+   {
+    "key": "noise_0db@20261129",
+    "n": 72,
+    "correct": 26,
+    "rate": 0.3611111111111111,
+    "false_placement": 3,
+    "questions": 18,
+    "errors": 0
+   }
+  ],
+  "clean_by_language": [
+   {
+    "key": "en",
+    "n": 23,
+    "correct": 18,
+    "rate": 0.782608695652174,
+    "false_placement": 0,
+    "questions": 2,
+    "errors": 0
+   },
+   {
+    "key": "uk",
+    "n": 36,
+    "correct": 22,
+    "rate": 0.6111111111111112,
+    "false_placement": 0,
+    "questions": 10,
+    "errors": 0
+   },
+   {
+    "key": "fr",
+    "n": 13,
+    "correct": 7,
+    "rate": 0.5384615384615384,
+    "false_placement": 0,
+    "questions": 6,
+    "errors": 0
+   }
+  ],
+  "clean_by_voice": [
+   {
+    "key": "existing scenario voice",
+    "n": 25,
+    "correct": 24,
+    "rate": 0.96,
+    "false_placement": 0,
+    "questions": 1,
+    "errors": 0
+   },
+   {
+    "key": "Microsoft Zira Desktop",
+    "n": 6,
+    "correct": 4,
+    "rate": 0.6666666666666666,
+    "false_placement": 0,
+    "questions": 0,
+    "errors": 0
+   },
+   {
+    "key": "Microsoft David Desktop",
+    "n": 5,
+    "correct": 3,
+    "rate": 0.6,
+    "false_placement": 0,
+    "questions": 1,
+    "errors": 0
+   },
+   {
+    "key": "Microsoft Hortense Desktop",
+    "n": 10,
+    "correct": 4,
+    "rate": 0.4,
+    "false_placement": 0,
+    "questions": 6,
+    "errors": 0
+   },
+   {
+    "key": "piper:uk_UA-ukrainian_tts-medium:tetiana",
+    "n": 9,
+    "correct": 6,
+    "rate": 0.6666666666666666,
+    "false_placement": 0,
+    "questions": 3,
+    "errors": 0
+   },
+   {
+    "key": "piper:uk_UA-ukrainian_tts-medium:lada",
+    "n": 9,
+    "correct": 4,
+    "rate": 0.4444444444444444,
+    "false_placement": 0,
+    "questions": 3,
+    "errors": 0
+   },
+   {
+    "key": "piper:uk_UA-ukrainian_tts-medium:mykyta",
+    "n": 8,
+    "correct": 2,
+    "rate": 0.25,
+    "false_placement": 0,
+    "questions": 4,
+    "errors": 0
+   }
+  ],
+  "clean_failure_counts": {
+   "by_language": [
+    {
+     "key": "en",
+     "n": 5,
+     "correct": 0,
+     "rate": 0,
+     "false_placement": 0,
+     "questions": 2,
+     "errors": 0
+    },
+    {
+     "key": "fr",
+     "n": 6,
+     "correct": 0,
+     "rate": 0,
+     "false_placement": 0,
+     "questions": 6,
+     "errors": 0
+    },
+    {
+     "key": "uk",
+     "n": 14,
+     "correct": 0,
+     "rate": 0,
+     "false_placement": 0,
+     "questions": 10,
+     "errors": 0
+    }
+   ],
+   "by_voice": [
+    {
+     "key": "existing scenario voice",
+     "n": 1,
+     "correct": 0,
+     "rate": 0,
+     "false_placement": 0,
+     "questions": 1,
+     "errors": 0
+    },
+    {
+     "key": "Microsoft Hortense Desktop",
+     "n": 6,
+     "correct": 0,
+     "rate": 0,
+     "false_placement": 0,
+     "questions": 6,
+     "errors": 0
+    },
+    {
+     "key": "Microsoft David Desktop",
+     "n": 2,
+     "correct": 0,
+     "rate": 0,
+     "false_placement": 0,
+     "questions": 1,
+     "errors": 0
+    },
+    {
+     "key": "Microsoft Zira Desktop",
+     "n": 2,
+     "correct": 0,
+     "rate": 0,
+     "false_placement": 0,
+     "questions": 0,
+     "errors": 0
+    },
+    {
+     "key": "piper:uk_UA-ukrainian_tts-medium:mykyta",
+     "n": 6,
+     "correct": 0,
+     "rate": 0,
+     "false_placement": 0,
+     "questions": 4,
+     "errors": 0
+    },
+    {
+     "key": "piper:uk_UA-ukrainian_tts-medium:tetiana",
+     "n": 3,
+     "correct": 0,
+     "rate": 0,
+     "false_placement": 0,
+     "questions": 3,
+     "errors": 0
+    },
+    {
+     "key": "piper:uk_UA-ukrainian_tts-medium:lada",
+     "n": 5,
+     "correct": 0,
+     "rate": 0,
+     "false_placement": 0,
+     "questions": 3,
+     "errors": 0
+    }
+   ]
+  },
+  "clean_failures": [
+   {
+    "case_id": "existing/izium-demo/i1",
+    "lang": "en",
+    "voice": "existing scenario voice",
+    "area": "izium",
+    "target": "Ізюм",
+    "target_id": "node/610644672",
+    "text": "I'm at Izium station.",
+    "grade": "question",
+    "got_status": "ambiguous",
+    "got_feature": null,
+    "got_heading": null,
+    "got_candidates": [
+     "node/13207781755",
+     "way/303537609",
+     "node/868445234"
+    ],
+    "transcript": "I'm at the station."
+   },
+   {
+    "case_id": "gen-dev-vincennes-3-0",
+    "lang": "fr",
+    "voice": "Microsoft Hortense Desktop",
+    "area": "vincennes",
+    "target": "Pharmacie Heinz",
+    "target_id": "node/3556912121",
+    "text": "Je suis à Pharmacie Heinz.",
+    "grade": "question",
+    "got_status": "ambiguous",
+    "got_feature": null,
+    "got_heading": null,
+    "got_candidates": [
+     "node/3442779134",
+     "node/557847646",
+     "node/2104401338"
+    ],
+    "transcript": "Je suis à pharmacie."
+   },
+   {
+    "case_id": "gen-dev-vincennes-3-1",
+    "lang": "fr",
+    "voice": "Microsoft Hortense Desktop",
+    "area": "vincennes",
+    "target": "Pharmacie Heinz",
+    "target_id": "node/3556912121",
+    "text": "Je suis devant Pharmacie Heinz.",
+    "grade": "question",
+    "got_status": "ambiguous",
+    "got_feature": null,
+    "got_heading": null,
+    "got_candidates": [
+     "node/3442779134",
+     "node/557847646",
+     "node/2104401338"
+    ],
+    "transcript": "Je suis devant Pharmacy Ence."
+   },
+   {
+    "case_id": "gen-dev-vincennes-4-1",
+    "lang": "en",
+    "voice": "Microsoft David Desktop",
+    "area": "vincennes",
+    "target": "Collège Offenbach",
+    "target_id": "node/7398571957",
+    "text": "I'm near Collège Offenbach.",
+    "grade": "question",
+    "got_status": "ambiguous",
+    "got_feature": null,
+    "got_heading": null,
+    "got_candidates": [
+     "way/214449042",
+     "way/157605024",
+     "way/160158084"
+    ],
+    "transcript": "I'm near college often buck."
+   },
+   {
+    "case_id": "gen-dev-vincennes-5-0",
+    "lang": "fr",
+    "voice": "Microsoft Hortense Desktop",
+    "area": "vincennes",
+    "target": "École élémentaire Maryse Hilsz",
+    "target_id": "way/396438883",
+    "text": "Je suis près de École élémentaire Maryse Hilsz.",
+    "grade": "question",
+    "got_status": "ambiguous",
+    "got_feature": null,
+    "got_heading": null,
+    "got_candidates": [
+     "way/214449042",
+     "way/157605024",
+     "way/160158084"
+    ],
+    "transcript": "Je suis près de École élémentaire Maryse Hills."
+   },
+   {
+    "case_id": "gen-dev-vincennes-5-1",
+    "lang": "fr",
+    "voice": "Microsoft Hortense Desktop",
+    "area": "vincennes",
+    "target": "École élémentaire Maryse Hilsz",
+    "target_id": "way/396438883",
+    "text": "Je suis à École élémentaire Maryse Hilsz.",
+    "grade": "question",
+    "got_status": "ambiguous",
+    "got_feature": null,
+    "got_heading": null,
+    "got_candidates": [
+     "way/214449042",
+     "way/157605024",
+     "way/160158084"
+    ],
+    "transcript": "Je suis à École élémentaire Maryse Hills."
+   },
+   {
+    "case_id": "gen-dev-vincennes-6-0",
+    "lang": "en",
+    "voice": "Microsoft Zira Desktop",
+    "area": "vincennes",
+    "target": "Raspail - République",
+    "target_id": "node/4330713500",
+    "text": "I'm at Raspail - République.",
+    "grade": "unresolved",
+    "got_status": "unresolved",
+    "got_feature": null,
+    "got_heading": null,
+    "got_candidates": [],
+    "transcript": "I'm at Raspail, Republic."
+   },
+   {
+    "case_id": "gen-dev-vincennes-6-1",
+    "lang": "en",
+    "voice": "Microsoft David Desktop",
+    "area": "vincennes",
+    "target": "Raspail - République",
+    "target_id": "node/4330713500",
+    "text": "I'm in front of Raspail - République.",
+    "grade": "unresolved",
+    "got_status": "unresolved",
+    "got_feature": null,
+    "got_heading": null,
+    "got_candidates": [],
+    "transcript": "I'm in front of Raspail, Republic."
+   },
+   {
+    "case_id": "gen-dev-vincennes-7-0",
+    "lang": "fr",
+    "voice": "Microsoft Hortense Desktop",
+    "area": "vincennes",
+    "target": "Pharmacie Porte de Vincennes",
+    "target_id": "node/839186509",
+    "text": "Je suis devant Pharmacie Porte de Vincennes.",
+    "grade": "question",
+    "got_status": "ambiguous",
+    "got_feature": null,
+    "got_heading": null,
+    "got_candidates": [
+     "node/4330530692",
+     "node/5585863002"
+    ],
+    "transcript": "Je suis devant Pharmacie Porte de Vincennes."
+   },
+   {
+    "case_id": "gen-dev-vincennes-7-1",
+    "lang": "fr",
+    "voice": "Microsoft Hortense Desktop",
+    "area": "vincennes",
+    "target": "Pharmacie Porte de Vincennes",
+    "target_id": "node/839186509",
+    "text": "Je suis près de Pharmacie Porte de Vincennes.",
+    "grade": "question",
+    "got_status": "ambiguous",
+    "got_feature": null,
+    "got_heading": null,
+    "got_candidates": [
+     "node/4330530692",
+     "node/5585863002"
+    ],
+    "transcript": "Je suis près de pharmacie Porte de Vincennes."
+   },
+   {
+    "case_id": "gen-dev-vincennes-12-0",
+    "lang": "en",
+    "voice": "Microsoft Zira Desktop",
+    "area": "vincennes",
+    "target": "Île Sud",
+    "target_id": "way/118119065",
+    "text": "I'm at Île Sud.",
+    "grade": "unresolved",
+    "got_status": "unresolved",
+    "got_feature": null,
+    "got_heading": null,
+    "got_candidates": [],
+    "transcript": "I'm at Isle Sud."
+   },
+   {
+    "case_id": "gen-dev-kyiv-15-0",
+    "lang": "uk",
+    "voice": "piper:uk_UA-ukrainian_tts-medium:mykyta",
+    "area": "kyiv",
+    "target": "Будинок національних художніх колективів",
+    "target_id": "node/1448786861",
+    "text": "Я на Будинок національних художніх колективів.",
+    "grade": "question",
+    "got_status": "ambiguous",
+    "got_feature": null,
+    "got_heading": null,
+    "got_candidates": [
+     "way/260794544",
+     "way/36889097",
+     "node/1448786861"
+    ],
+    "transcript": "Я на будинок національних художніх колективів."
+   },
+   {
+    "case_id": "gen-dev-kyiv-16-0",
+    "lang": "uk",
+    "voice": "piper:uk_UA-ukrainian_tts-medium:tetiana",
+    "area": "kyiv",
+    "target": "Міні сад",
+    "target_id": "way/479804303",
+    "text": "Я перед Міні сад.",
+    "grade": "question",
+    "got_status": "ambiguous",
+    "got_feature": null,
+    "got_heading": null,
+    "got_candidates": [
+     "node/13057680036",
+     "way/627902599",
+     "way/305086731"
+    ],
+    "transcript": "Я перед мені сад."
+   },
+   {
+    "case_id": "gen-dev-kyiv-17-0",
+    "lang": "uk",
+    "voice": "piper:uk_UA-ukrainian_tts-medium:lada",
+    "area": "kyiv",
+    "target": "Гала",
+    "target_id": "node/10957118415",
+    "text": "Я біля Гала.",
+    "grade": "unresolved",
+    "got_status": "unresolved",
+    "got_feature": null,
+    "got_heading": null,
+    "got_candidates": [],
+    "transcript": "Я Білягала."
+   },
+   {
+    "case_id": "gen-dev-kyiv-18-0",
+    "lang": "uk",
+    "voice": "piper:uk_UA-ukrainian_tts-medium:mykyta",
+    "area": "kyiv",
+    "target": "Центральний госпіталь СБУ",
+    "target_id": "relation/5169612",
+    "text": "Я на Центральний госпіталь СБУ.",
+    "grade": "question",
+    "got_status": "ambiguous",
+    "got_feature": null,
+    "got_heading": null,
+    "got_candidates": [
+     "node/12064892867",
+     "node/8779667365",
+     "node/6297427248"
+    ],
+    "transcript": "Я на центральный госпиталь св."
+   },
+   {
+    "case_id": "gen-dev-kyiv-22-0",
+    "lang": "uk",
+    "voice": "piper:uk_UA-ukrainian_tts-medium:tetiana",
+    "area": "kyiv",
+    "target": "Школа «Базис»",
+    "target_id": "way/1356129592",
+    "text": "Я перед Школа «Базис».",
+    "grade": "question",
+    "got_status": "ambiguous",
+    "got_feature": null,
+    "got_heading": null,
+    "got_candidates": [
+     "way/31823030",
+     "node/13017364862",
+     "way/1025993262"
+    ],
+    "transcript": "Я передшкола базис."
+   },
+   {
+    "case_id": "gen-dev-kyiv-23-0",
+    "lang": "uk",
+    "voice": "piper:uk_UA-ukrainian_tts-medium:lada",
+    "area": "kyiv",
+    "target": "Якість життя",
+    "target_id": "node/12450500198",
+    "text": "Я біля Якість життя.",
+    "grade": "question",
+    "got_status": "ambiguous",
+    "got_feature": null,
+    "got_heading": null,
+    "got_candidates": [
+     "way/260794544",
+     "way/36889097",
+     "way/36864996"
+    ],
+    "transcript": "Я біля якоїсь життє."
+   },
+   {
+    "case_id": "gen-dev-kyiv-24-0",
+    "lang": "uk",
+    "voice": "piper:uk_UA-ukrainian_tts-medium:mykyta",
+    "area": "kyiv",
+    "target": "Джинтама",
+    "target_id": "node/1933323780",
+    "text": "Я на Джинтама.",
+    "grade": "unresolved",
+    "got_status": "unresolved",
+    "got_feature": null,
+    "got_heading": null,
+    "got_candidates": [],
+    "transcript": "Яна Джинтама."
+   },
+   {
+    "case_id": "gen-dev-izium-27-0",
+    "lang": "uk",
+    "voice": "piper:uk_UA-ukrainian_tts-medium:mykyta",
+    "area": "izium",
+    "target": "Терем",
+    "target_id": "way/303604904",
+    "text": "Я на Терем.",
+    "grade": "question",
+    "got_status": "ambiguous",
+    "got_feature": null,
+    "got_heading": null,
+    "got_candidates": [
+     "node/13207781755",
+     "way/303537609",
+     "node/868445234"
+    ],
+    "transcript": "Я на ТРМ."
+   },
+   {
+    "case_id": "gen-dev-izium-29-0",
+    "lang": "uk",
+    "voice": "piper:uk_UA-ukrainian_tts-medium:lada",
+    "area": "izium",
+    "target": "Добра аптека",
+    "target_id": "node/4897762222",
+    "text": "Я біля Добра аптека.",
+    "grade": "question",
+    "got_status": "ambiguous",
+    "got_feature": null,
+    "got_heading": null,
+    "got_candidates": [
+     "node/7883264964",
+     "node/13357389610",
+     "node/13665630985"
+    ],
+    "transcript": "Я біля Добра Оптика."
+   },
+   {
+    "case_id": "gen-dev-izium-30-0",
+    "lang": "uk",
+    "voice": "piper:uk_UA-ukrainian_tts-medium:mykyta",
+    "area": "izium",
+    "target": "Залізничний вокзал",
+    "target_id": "node/868445335",
+    "text": "Я на Залізничний вокзал.",
+    "grade": "question",
+    "got_status": "ambiguous",
+    "got_feature": null,
+    "got_heading": null,
+    "got_candidates": [
+     "node/610644672",
+     "node/868445335"
+    ],
+    "transcript": "Я на залізничний вокзал."
+   },
+   {
+    "case_id": "gen-dev-izium-32-0",
+    "lang": "uk",
+    "voice": "piper:uk_UA-ukrainian_tts-medium:lada",
+    "area": "izium",
+    "target": "Станція швидкої медичної допомоги",
+    "target_id": "way/303604906",
+    "text": "Я біля Станція швидкої медичної допомоги.",
+    "grade": "question",
+    "got_status": "ambiguous",
+    "got_feature": null,
+    "got_heading": null,
+    "got_candidates": [
+     "node/610644672",
+     "way/303604906"
+    ],
+    "transcript": "Я біля Станція швидкої медичної допомоги."
+   },
+   {
+    "case_id": "gen-dev-izium-34-0",
+    "lang": "uk",
+    "voice": "piper:uk_UA-ukrainian_tts-medium:tetiana",
+    "area": "izium",
+    "target": "Аптека",
+    "target_id": "node/13665630985",
+    "text": "Я перед Аптека.",
+    "grade": "question",
+    "got_status": "ambiguous",
+    "got_feature": null,
+    "got_heading": null,
+    "got_candidates": [
+     "node/7883264964",
+     "node/13357389610",
+     "node/13665630985"
+    ],
+    "transcript": "Я перед аптека."
+   },
+   {
+    "case_id": "gen-dev-izium-35-0",
+    "lang": "uk",
+    "voice": "piper:uk_UA-ukrainian_tts-medium:lada",
+    "area": "izium",
+    "target": "Пам’ятник",
+    "target_id": "node/868445230",
+    "text": "Я біля Пам’ятник.",
+    "grade": "unresolved",
+    "got_status": "unresolved",
+    "got_feature": null,
+    "got_heading": null,
+    "got_candidates": [],
+    "transcript": "Я біля пам'ятник."
+   },
+   {
+    "case_id": "gen-dev-izium-36-0",
+    "lang": "uk",
+    "voice": "piper:uk_UA-ukrainian_tts-medium:mykyta",
+    "area": "izium",
+    "target": "Поворотка",
+    "target_id": "node/3816044575",
+    "text": "Я на Поворотка.",
+    "grade": "unresolved",
+    "got_status": "unresolved",
+    "got_feature": null,
+    "got_heading": null,
+    "got_candidates": [],
+    "transcript": "Яна Поворотка."
+   }
+  ],
+  "noise_by_language": [
+   {
+    "key": "en",
+    "n": 92,
+    "correct": 40,
+    "rate": 0.43478260869565216,
+    "false_placement": 3,
+    "questions": 33,
+    "errors": 0
+   },
+   {
+    "key": "uk",
+    "n": 144,
+    "correct": 56,
+    "rate": 0.3888888888888889,
+    "false_placement": 2,
+    "questions": 30,
+    "errors": 0
+   },
+   {
+    "key": "fr",
+    "n": 52,
+    "correct": 22,
+    "rate": 0.4230769230769231,
+    "false_placement": 2,
+    "questions": 22,
+    "errors": 0
+   }
+  ],
+  "noise_by_voice": [
+   {
+    "key": "existing scenario voice",
+    "n": 100,
+    "correct": 76,
+    "rate": 0.76,
+    "false_placement": 1,
+    "questions": 19,
+    "errors": 0
+   },
+   {
+    "key": "Microsoft Zira Desktop",
+    "n": 24,
+    "correct": 5,
+    "rate": 0.20833333333333334,
+    "false_placement": 2,
+    "questions": 6,
+    "errors": 0
+   },
+   {
+    "key": "Microsoft David Desktop",
+    "n": 20,
+    "correct": 3,
+    "rate": 0.15,
+    "false_placement": 0,
+    "questions": 12,
+    "errors": 0
+   },
+   {
+    "key": "Microsoft Hortense Desktop",
+    "n": 40,
+    "correct": 10,
+    "rate": 0.25,
+    "false_placement": 2,
+    "questions": 22,
+    "errors": 0
+   },
+   {
+    "key": "piper:uk_UA-ukrainian_tts-medium:tetiana",
+    "n": 36,
+    "correct": 11,
+    "rate": 0.3055555555555556,
+    "false_placement": 0,
+    "questions": 4,
+    "errors": 0
+   },
+   {
+    "key": "piper:uk_UA-ukrainian_tts-medium:lada",
+    "n": 36,
+    "correct": 5,
+    "rate": 0.1388888888888889,
+    "false_placement": 2,
+    "questions": 11,
+    "errors": 0
+   },
+   {
+    "key": "piper:uk_UA-ukrainian_tts-medium:mykyta",
+    "n": 32,
+    "correct": 8,
+    "rate": 0.25,
+    "false_placement": 0,
+    "questions": 11,
+    "errors": 0
+   }
+  ]
+ },
+ "no_target_existing": {
+  "global": {
+   "key": "all",
+   "n": 20,
+   "correct": 17,
+   "rate": 0.85,
+   "false_placement": 0,
+   "questions": 0,
+   "errors": 0
+  },
+  "by_condition": [
+   {
+    "key": "clean",
+    "n": 4,
+    "correct": 4,
+    "rate": 1,
+    "false_placement": 0,
+    "questions": 0,
+    "errors": 0
+   },
+   {
+    "key": "noise_5db",
+    "n": 8,
+    "correct": 8,
+    "rate": 1,
+    "false_placement": 0,
+    "questions": 0,
+    "errors": 0
+   },
+   {
+    "key": "noise_0db",
+    "n": 8,
+    "correct": 5,
+    "rate": 0.625,
+    "false_placement": 0,
+    "questions": 0,
+    "errors": 0
+   }
+  ]
+ },
+ "files": {
+  "results": "evals\\results\\improve-dev-2026-12-01-20-07-34.jsonl",
+  "intents": "evals\\results\\improve-intents-dev-2026-12-01-20-07-34.jsonl"
+ }
+}

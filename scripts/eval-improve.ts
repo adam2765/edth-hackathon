@@ -53,6 +53,10 @@ const dry = flag("dry-run");
 const limit = Number(opt("limit") ?? 0);
 const seeds = (opt("seeds") ?? "20261128,20261129").split(",").filter(Boolean).map(Number);
 const conditions = (opt("conditions") ?? "clean,noise_5db,noise_0db").split(",").filter(Boolean);
+const onlyIds = new Set((opt("only") ?? "").split(",").filter(Boolean));
+const resumeFile = opt("resume");
+const intentsResume = opt("intents");
+const prepMode = flag("prep");
 const outDir = resolve(root, ".data/radio/improve");
 const degradeRoot = join(outDir, "degraded", splitName);
 const workDir = join(outDir, "work");
@@ -133,6 +137,22 @@ function lastPositionFor(c: Case): { lat: number; lon: number } | null {
   if (crossing) return { lat: Number(crossing[1]), lon: Number(crossing[2]) };
   const f = loadGazetteer(c.area).find((x) => x.id === id);
   return f ? { lat: f.lat, lon: f.lon } : null;
+}
+
+/** Steps before a stateful scenario's target, as the old harness replays them. */
+function prepSteps(c: Case): ScenarioStep[] {
+  const found = scenarioFor(c);
+  if (!found) return [];
+  const stateful = found.sc.steps.some((s) => s.expect?.track != null || /\btrack\s+\d+\b/i.test(s.text));
+  if (!stateful) return [];
+  const index = found.sc.steps.findIndex((s) => s.id === found.step.id);
+  return index > 0 ? found.sc.steps.slice(0, index) : [];
+}
+function stepCase(c: Case, step: ScenarioStep): Case {
+  return { ...c, id: `existing/${scenarioFor(c)!.sc.id}/${step.id}`, text: step.text, lang: step.lang };
+}
+function cleanAudio(scenario: string, step: string): string {
+  return join(root, `.data/radio/degraded/analog/clean/${scenario}/${step}.wav`);
 }
 
 // ---------------------------------------------------------------- degradation
@@ -227,6 +247,8 @@ for (const c of cases) {
   }
 }
 if (limit > 0) plans.length = Math.min(plans.length, limit);
+const runCases = cases.filter((c) => !onlyIds.size || onlyIds.has(c.id));
+const runPlans = plans.filter((p) => runCases.includes(p.c));
 
 // ---------------------------------------------------------------- cache prediction
 
@@ -262,8 +284,8 @@ function keyFor(p: Plan): string {
     prompt: promptFor(p.c.area, roster),
   });
 }
-const cacheHits = plans.filter((p) => existsSync(join(cache.dir, `${keyFor(p)}.json`))).length;
-const expectedProviderCalls = plans.length - cacheHits;
+const cacheHits = runPlans.filter((p) => existsSync(join(cache.dir, `${keyFor(p)}.json`))).length;
+const expectedProviderCalls = runPlans.length - cacheHits;
 if (dry) {
   const named = cases.filter((c) => c.target_feature).length;
   console.log(JSON.stringify({
@@ -271,15 +293,16 @@ if (dry) {
     cases: cases.length,
     named_cases: named,
     no_target_existing: cases.length - named,
-    sends: plans.length,
+    only: [...onlyIds],
+    sends: runPlans.length,
     degraded_written: degraded,
     expected_cache_hits: cacheHits,
     expected_provider_calls: expectedProviderCalls,
-    estimated_pacing_s: Math.ceil((plans.length * paceMs) / 1000),
+    estimated_pacing_s: Math.ceil((runPlans.length * paceMs) / 1000),
   }, null, 1));
   process.exit(0);
 }
-if (!flag("yes") && plans.length > 300) throw new Error(`${plans.length} sends planned; re-run with --yes`);
+if (!flag("yes") && runPlans.length > 300) throw new Error(`${runPlans.length} sends planned; re-run with --yes`);
 if (conditions.some((c) => c !== "clean" && !c.startsWith("noise_"))) throw new Error("only clean and noise_* conditions are supported");
 
 // ---------------------------------------------------------------- coordinator
@@ -320,7 +343,12 @@ async function startCoordinator(): Promise<ChildProcess> {
 }
 
 async function post(path: string, body: unknown): Promise<{ status: number; data: Record<string, unknown> }> {
-  const res = await fetch(base + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const res = await fetch(base + path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(30_000),
+  });
   return { status: res.status, data: (await res.json().catch(() => ({}))) as Record<string, unknown> };
 }
 
@@ -348,22 +376,24 @@ interface Reply {
   held?: { reason: string; question?: string | null } | null;
 }
 
-async function sendReport(code: string, c: Case, callsign: string, seq: number, file: string): Promise<Reply> {
+async function sendReport(code: string, area: AreaId, lang: string, callsign: string, seq: number, file: string): Promise<Reply> {
   const form = new FormData();
   form.set("session", code);
-  form.set("area", c.area);
-  form.set("language", c.lang);
+  form.set("area", area);
+  form.set("language", lang);
   form.set("callsign", callsign);
   form.set("seq", String(seq));
   form.set("clientTs", String(Date.now()));
   form.set("audio", new Blob([readFileSync(file)], { type: "audio/wav" }), "clip.wav");
-  const res = await fetch(`${base}/api/report`, { method: "POST", body: form });
+  const res = await fetch(`${base}/api/report`, { method: "POST", body: form, signal: AbortSignal.timeout(90_000) });
   if (res.status === 429) {
     await sleep(60_000);
-    const retry = await fetch(`${base}/api/report`, { method: "POST", body: form });
-    return (await retry.json().catch(() => ({}))) as Reply;
+    const retry = await fetch(`${base}/api/report`, { method: "POST", body: form, signal: AbortSignal.timeout(90_000) });
+    const data = (await retry.json().catch(() => ({}))) as Reply;
+    return retry.ok ? data : { ...data, error: data.error ?? `HTTP ${retry.status}` };
   }
-  return (await res.json().catch(() => ({}))) as Reply;
+  const data = (await res.json().catch(() => ({}))) as Reply;
+  return res.ok ? data : { ...data, error: data.error ?? `HTTP ${res.status}` };
 }
 
 // ---------------------------------------------------------------- scoring
@@ -447,102 +477,181 @@ async function main(): Promise<void> {
   }
 
   const beforeCache = new Set(existsSync(cache.dir) ? readdirSync(cache.dir).filter((f) => f.endsWith(".json")) : []);
-  const rows: Row[] = [];
-  const intentsDir = join(outDir, "intents");
-  mkdirSync(intentsDir, { recursive: true });
+  let rows: Row[] = [];
+  if (resumeFile) {
+    rows = readFileSync(resolve(root, resumeFile), "utf8")
+      .trim()
+      .split(/\r?\n/)
+      .filter(Boolean)
+      .map((line) => JSON.parse(line) as Row);
+  }
+  if (resumeFile) rows = rows.filter((r) => !runCases.some((c) => c.id === r.case_id));
+
   const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-");
   const intentsFile = join(resultsDir, `improve-intents-dev-${stamp}.jsonl`);
+  const resultsFile = join(resultsDir, `improve-dev-${stamp}.jsonl`);
   mkdirSync(resultsDir, { recursive: true });
+  const newIntentLines: string[] = [];
+  const intentsKeep = intentsResume
+    ? readFileSync(resolve(root, intentsResume), "utf8").trim().split(/\r?\n/).filter(Boolean).filter((line) => {
+        const d = JSON.parse(line) as { case_id?: string };
+        return !runCases.some((c) => c.id === d.case_id);
+      })
+    : [];
+  const writeCheckpoint = () => {
+    writeFileSync(resultsFile, rows.map((r) => JSON.stringify(r)).join("\n") + (rows.length ? "\n" : ""));
+    writeFileSync(intentsFile, [...intentsKeep, ...newIntentLines].join("\n") + (intentsKeep.length + newIntentLines.length ? "\n" : ""));
+  };
+  writeCheckpoint();
 
-  let done = 0;
-  for (const c of cases) {
-    const list = plans.filter((p) => p.c === c);
-    if (!list.length) continue;
-    const { callsign, roster } = rosterFor(c);
+  const openMission = async (c: Case): Promise<string | null> => {
+    const { roster } = rosterFor(c);
     const opened = await post("/api/sessions", { area: c.area, name: `Improve ${c.id}`, roster });
     const code = (opened.data.mission as { code?: string } | undefined)?.code;
-    if (!code) {
-      console.error(`skip ${c.id}: could not open a mission`);
-      continue;
-    }
+    if (!code) console.error(`skip ${c.id}: could not open a mission`);
+    return code ?? null;
+  };
+  const placeUnit = async (code: string, c: Case, callsign: string): Promise<void> => {
     const from = lastPositionFor(c);
-    if (from) {
-      const placed = await post(`/api/sessions/${code}/units/position`, { callsign, lat: from.lat, lon: from.lon, radius_m: 40 });
-      if (placed.status >= 300) console.error(`${c.id}: placing the unit failed (${placed.status})`);
-    }
-    let seq = 0;
-    for (const p of list) {
-      await sleep(paceMs);
-      let reply: Reply = {};
+    if (!from) return;
+    const placed = await post(`/api/sessions/${code}/units/position`, { callsign, lat: from.lat, lon: from.lon, radius_m: 40 });
+    if (placed.status >= 300) console.error(`${c.id}: placing the unit failed (${placed.status})`);
+  };
+  const replayPrep = async (code: string, c: Case, step: ScenarioStep, seq: number): Promise<void> => {
+    const found = scenarioFor(c)!;
+    await placeUnit(code, stepCase(c, step), step.callsign);
+    await sleep(paceMs);
+    let reply: Reply = {};
+    for (let attempt = 0; attempt < 2; attempt++) {
       try {
-        reply = await sendReport(code, c, callsign, ++seq, p.file);
+        reply = await sendReport(code, c.area, step.lang, step.callsign, seq, cleanAudio(found.sc.id, step.id));
       } catch (err) {
         reply = { error: err instanceof Error ? err.message : String(err) };
       }
-      const r = reply.resolution ?? {};
-      const gotPoint = r.track?.placement?.pin ?? r.pin ?? (r.heading_to ? { lat: r.heading_to.lat, lon: r.heading_to.lon } : null);
-      const got = {
-        status: r.status ?? null,
-        candidates: (r.candidates ?? []).map((x) => x.id),
-        feature_id: r.evidence?.feature_id ?? null,
-        heading_to: r.heading_to?.id ?? null,
-        point: gotPoint,
-      };
-      const row: Row = {
-        id: `${p.c.id}/${p.condition}/${p.seed ?? "clean"}`,
-        case_id: c.id,
-        kind: c.kind,
-        area: c.area,
-        lang: c.lang,
-        voice: c.voice ?? "none",
-        engine: c.engine ?? "none",
-        target_feature: c.target_feature,
-        expected_name: c.target_feature ? featureName.get(c.target_feature) ?? null : null,
-        text: c.text,
-        condition: p.condition,
-        seed: p.seed,
-        draw: `${p.condition}${p.seed ? `@${p.seed}` : ""}`,
-        audio: relative(root, p.file),
-        audio_sha256: createHash("sha256").update(readFileSync(p.file)).digest("hex"),
-        transcript: reply.transcript ?? "",
-        intent: reply.intent ?? null,
-        got_status: got.status,
-        got_feature: got.feature_id,
-        got_heading: got.heading_to,
-        got_candidates: got.candidates,
-        got_point: got.point,
-        grade: grade(c, got),
-        error: reply.error ?? null,
-      };
-      rows.push(row);
-      writeFileSync(intentsFile, JSON.stringify({
-        at: new Date().toISOString(),
-        split: "dev",
-        case_id: c.id,
-        condition: p.condition,
-        seed: p.seed,
-        audio: row.audio,
-        transcript: row.transcript,
-        language: reply.language ?? null,
-        intent: row.intent,
-        resolution: { status: got.status, feature_id: got.feature_id, heading_to: got.heading_to, candidates: got.candidates },
-        expected: expectedOf(c),
-        stt_model: sttCacheModel(),
-        commit,
-      }) + "\n", { flag: "a" });
-      done++;
-      if (row.error) console.error(`${row.id}: ${row.error}`);
+      if (!reply.error) break;
+      if (attempt === 0) {
+        console.error(`${c.id}/${step.id}: ${reply.error}; retrying in 5 s`);
+        await sleep(5_000);
+      }
     }
-    await fetch(`${base}/api/sessions/${code}`, { method: "DELETE" }).catch(() => undefined);
-    if (done % 40 === 0) console.log(`${done}/${plans.length} sent`);
+    if (reply.error) throw new Error(`${c.id}/${step.id}: ${reply.error}`);
+    if (step.choose && reply.resolution?.status === "ambiguous" && reply.report_id) {
+      const answer = await post("/api/answer", { session: code, report: reply.report_id, choice: step.choose, by: "CP" });
+      if (answer.status >= 300) throw new Error(`${c.id}/${step.id}: answer failed (${answer.status})`);
+    }
+  };
+  const sendTarget = async (code: string, c: Case, p: Plan, seq: number): Promise<Row> => {
+    const { callsign } = rosterFor(c);
+    await sleep(paceMs);
+    let reply: Reply = {};
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        reply = await sendReport(code, c.area, c.lang, callsign, seq, p.file);
+      } catch (err) {
+        reply = { error: err instanceof Error ? err.message : String(err) };
+      }
+      if (!reply.error) break;
+      if (attempt === 0) {
+        console.error(`${c.id}/${p.condition}/${p.seed ?? "clean"}: ${reply.error}; retrying in 5 s`);
+        await sleep(5_000);
+      }
+    }
+    const r = reply.resolution ?? {};
+    const gotPoint = r.track?.placement?.pin ?? r.pin ?? (r.heading_to ? { lat: r.heading_to.lat, lon: r.heading_to.lon } : null);
+    const got = {
+      status: r.status ?? null,
+      candidates: (r.candidates ?? []).map((x) => x.id),
+      feature_id: r.evidence?.feature_id ?? null,
+      heading_to: r.heading_to?.id ?? null,
+      point: gotPoint,
+    };
+    const row: Row = {
+      id: `${p.c.id}/${p.condition}/${p.seed ?? "clean"}`,
+      case_id: c.id,
+      kind: c.kind,
+      area: c.area,
+      lang: c.lang,
+      voice: c.voice ?? "none",
+      engine: c.engine ?? "none",
+      target_feature: c.target_feature,
+      expected_name: c.target_feature ? featureName.get(c.target_feature) ?? null : null,
+      text: c.text,
+      condition: p.condition,
+      seed: p.seed,
+      draw: `${p.condition}${p.seed ? `@${p.seed}` : ""}`,
+      audio: relative(root, p.file),
+      audio_sha256: createHash("sha256").update(readFileSync(p.file)).digest("hex"),
+      transcript: reply.transcript ?? "",
+      intent: reply.intent ?? null,
+      got_status: got.status,
+      got_feature: got.feature_id,
+      got_heading: got.heading_to,
+      got_candidates: got.candidates,
+      got_point: got.point,
+      grade: grade(c, got),
+      error: reply.error ?? null,
+    };
+    newIntentLines.push(JSON.stringify({
+      at: new Date().toISOString(),
+      split: "dev",
+      case_id: c.id,
+      condition: p.condition,
+      seed: p.seed,
+      audio: row.audio,
+      transcript: row.transcript,
+      language: reply.language ?? null,
+      intent: row.intent,
+      resolution: { status: got.status, feature_id: got.feature_id, heading_to: got.heading_to, candidates: got.candidates },
+      expected: expectedOf(c),
+      stt_model: sttCacheModel(),
+      commit,
+    }));
+    if (row.error) console.error(`${row.id}: ${row.error}`);
+    return row;
+  };
+
+  let done = 0;
+  for (const c of runCases) {
+    const list = runPlans.filter((p) => p.c === c);
+    if (!list.length) continue;
+    const prep = prepMode ? prepSteps(c) : [];
+    if (!prep.length) {
+      const code = await openMission(c);
+      if (!code) continue;
+      await placeUnit(code, c, rosterFor(c).callsign);
+      let seq = 0;
+      for (const p of list) {
+        rows.push(await sendTarget(code, c, p, ++seq));
+        done++;
+        writeCheckpoint();
+      }
+      await fetch(`${base}/api/sessions/${code}`, { method: "DELETE" }).catch(() => undefined);
+      if (done % 40 === 0) console.log(`${done}/${runPlans.length} sent`);
+      continue;
+    }
+    for (const p of list) {
+      const code = await openMission(c);
+      if (!code) continue;
+      let seq = 0;
+      try {
+        for (const step of prep) await replayPrep(code, c, step, ++seq);
+        await placeUnit(code, c, rosterFor(c).callsign);
+        rows.push(await sendTarget(code, c, p, ++seq));
+        done++;
+        writeCheckpoint();
+      } catch (err) {
+        console.error(`${c.id}/${p.condition}/${p.seed ?? "clean"}: ${err instanceof Error ? err.message : String(err)}`);
+      }
+      await fetch(`${base}/api/sessions/${code}`, { method: "DELETE" }).catch(() => undefined);
+      if (done % 40 === 0) console.log(`${done}/${runPlans.length} sent`);
+    }
   }
+
+  writeCheckpoint();
 
   const afterCache = existsSync(cache.dir) ? readdirSync(cache.dir).filter((f) => f.endsWith(".json")) : [];
   const newCacheFiles = afterCache.filter((f) => !beforeCache.has(f));
   const actualProviderCalls = newCacheFiles.length;
-
-  const resultsFile = join(resultsDir, `improve-dev-${stamp}.jsonl`);
-  writeFileSync(resultsFile, rows.map((r) => JSON.stringify(r)).join("\n") + "\n");
 
   const group = (key: string, filter: (r: Row) => boolean) => {
     const map = new Map<string, Row[]>();
@@ -583,18 +692,20 @@ async function main(): Promise<void> {
     at: new Date().toISOString(),
     split: "dev",
     commit,
-    conditions: [...new Set(plans.map((p) => `${p.condition}${p.seed ? `@${p.seed}` : ""}`))],
+    conditions: [...new Set(runPlans.map((p) => `${p.condition}${p.seed ? `@${p.seed}` : ""}`))],
     seeds,
     counts: {
       cases: cases.length,
       named_cases: cases.filter((c) => c.target_feature).length,
       no_target_existing: cases.filter((c) => !c.target_feature).length,
-      sends: plans.length,
-      sent: done,
+      total_rows: rows.length,
+      run_sends: runPlans.length,
+      run_sent: done,
+      run_cache_hits: runPlans.length - actualProviderCalls,
+      run_provider_calls: actualProviderCalls,
       cache_hits_predicted: cacheHits,
-      cache_hits_actual: plans.length - actualProviderCalls,
-      provider_calls_actual: actualProviderCalls,
       provider_calls_planned: expectedProviderCalls,
+      resumed: Boolean(resumeFile),
     },
     named: {
       global: namedRows.length ? tally("all", namedRows) : null,

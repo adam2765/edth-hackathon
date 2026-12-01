@@ -39,6 +39,14 @@ paired bootstrap on the WER mean.
 
 The p-values are not corrected for the 15 comparisons.
 
+## Confident false placements
+
+The table does not show confident false placements: none of the 28 clips produces one on clean
+audio. That is **not** a zero risk. With 0 false placement out of 28, the exact 95% upper bound is
+about `3/28 ≈ 11%` (rule of three). On the expanded DEV corpus, 7 confident false placements appear
+in 288 noisy runs (72 named cases × 2 conditions × 2 seeds), against 0 on clean. A "0% risk" must not
+be read into the earlier benchmark.
+
 ## WER by SNR
 
 ![WER by SNR](figures/radio-wer-snr.svg)
@@ -64,6 +72,8 @@ An untested hypothesis is phase distortion from the idealised 14th-order filter.
 
 - Synthetic macOS voices only; no real radio recording, microphone or channel.
 - n = 28 unique clips, or 27 where the deterministic duplicate is dropped. The intervals are wide.
+- No confident false placement on 28 clips does not mean a zero risk: the 95% upper bound with 0/28
+  is about `3/28 ≈ 11%`; the expanded DEV corpus has 7 confident false placements in 288 noisy runs.
 - The degradation chain has not been validated by listening.
 - The p-values are not corrected for the number of comparisons; only the progression along the SNR
   levels is reliable.
