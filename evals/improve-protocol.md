@@ -31,27 +31,35 @@ reduced with both phonetic rule sets.
 
 Exact matches keep their current behaviour and are not replaced by a fuzzy match.
 
-## Primary criterion
+## Primary population and criterion
 
-The primary criterion is the **correct-outcome rate on TEST**, analog profile, conditions
-`noise_5db` and `noise_0db`, with three noise draws:
+Only cases with a **named target** place (`feature_id`, `heading_to`, or the expected `choose`) can be
+improved by the matcher. The primary criterion is the correct-outcome rate on this named-target
+population only, on **TEST**, analog profile, conditions `noise_5db` and `noise_0db`, with three
+noise draws:
 
 - seed 20261128
 - seed 20261129
 - seed 20261130
 
-`n` is the number of unique audio clips in TEST after audio-hash deduplication. The rate is the mean
-of the three draw-level rates. A result is correct when the coordinator matches the case: resolved
-at the expected feature or heading, or ambiguous with the expected choice. A question is not a
-placement. Provider errors are counted apart and are not degradation failures.
+The TEST population is 60 named places and 72 named cases, after audio-hash deduplication. The rate
+is the mean of the three draw-level rates. A result is correct when the coordinator matches
+the case: resolved at the expected feature or heading, or ambiguous with the expected choice. A
+question is not a placement. Provider errors are counted apart and are not degradation failures.
 
-The same clips, the same three draws and the same baseline are used for the paired comparison.
+The bootstrap resamples **places (clusters)**, not clips: all cases that share a target feature stay
+together in every resample. The paired comparison uses the same places, cases, three draws and
+baseline.
+
+Cases without a named target are reported separately and must remain unchanged by the matcher. They
+do not enter the primary gain, but they do enter the unchanged check and the guardrail.
 
 ## Secondary criteria
 
 - candidate hit: when a question is asked, whether the expected place is among the candidates;
 - question rate, separately for expected questions and unexpected questions;
-- the same rates per language, with n shown.
+- the same rates per language, with n places and n cases shown;
+- the unchanged rate on cases without a named target.
 
 ## Blocking guardrail
 
@@ -70,16 +78,20 @@ Adopt a variant only if:
 1. the 95% paired bootstrap interval of the TEST gain is strictly positive, and
 2. the blocking guardrail holds.
 
-The paired bootstrap resamples clips with replacement, 10,000 times, seed `20261201`; the interval is
-the 2.5–97.5 percentile interval. The gain is the variant's correct-outcome rate minus the current
-pipeline's rate on the same clips and draws.
+The paired bootstrap resamples **places (clusters)** with replacement, 10,000 times, seed
+`20261201`; the interval is the 2.5–97.5 percentile interval. The gain is the variant's
+correct-outcome rate minus the current pipeline's rate on the same places, cases and draws.
 
 Otherwise the result is reported as negative. The rule is not changed after seeing TEST.
 
-Only **one** variant goes to TEST: the one retained on DEV. Its code and thresholds are frozen in a
-commit carrying an annotated tag (for example `radio-improve-matcher-v1`). The tag's commit hash is
-written into the sealed TEST result file, next to the baseline hash, the three noise seeds and the
-unique n. No second variant is tried on TEST.
+**DEV choice, written now.** Among V1, V2 and V3, retain the one with the best correct-outcome rate
+on the DEV named-target population, provided it has **0 confident false placements** on DEV named
+cases and on DEV negatives. On a tie, keep the simplest: V1 first, then V2, then V3.
+
+Only the retained variant goes to TEST. Its code and thresholds are frozen in a commit carrying an
+annotated tag (for example `radio-improve-matcher-v1`). The tag's commit hash is written into the
+sealed TEST result file, next to the baseline hash, the three noise seeds and the unique n. No second
+variant is tried on TEST.
 
 ## Three declared variants, no more
 
@@ -98,46 +110,72 @@ No other matcher is tried. Failed variants and their thresholds stay in the jour
 
 ## Sizes and power, fixed before the split
 
-The corpus has 119 extraction cases. 48 have a named target or heading; 71 have no named target
-(ambiguous, unresolved or a question). There are 25 distinct target features, so a feature-disjoint
-split is feasible without shrinking the target sizes.
+The current 119 extraction cases are not enough for a place-cluster test: 48 have a named target or
+heading over only 25 distinct features, and 71 have no named target (ambiguous, unresolved or a
+question). The corpus is therefore extended from the gazetteer, not from STT results.
 
-| set | target n | role |
-|---|---:|---|
-| DEV | 60 | thresholds and variant choice only |
-| TEST | 59 | one frozen variant, one pass |
-| negatives | 60 | false-placement guardrail |
+Target sizes:
 
-The TEST size gives the following smallest detectable gain, for a paired two-sided test at
-alpha = 0.05 and 80% power, as a function of the discordant-pair rate:
+| set | named places | named cases | no-target cases | negatives |
+|---|---:|---:|---:|---:|
+| DEV | 60 | 72 | 36 | 60 |
+| TEST | 60 | 72 | 35 | 60 |
 
-| discordant pairs | smallest detectable gain at n = 59 |
+The named cases are the primary population. The no-target cases are reported separately and must
+stay unchanged. The negative sets are disjoint: DEV tunes thresholds, TEST is sealed and tests the
+final guardrail.
+
+The smallest detectable gain uses the **place cluster** count, 60 in TEST, with 72 cases and a paired
+two-sided test at alpha = 0.05 and 80% power:
+
+| discordant places | smallest detectable gain at 60 places / 72 cases |
 |---:|---:|
 | 15% | ≈13 points |
 | 25% | ≈17 points |
 | 35% | ≈21 points |
 
-With 60 negatives and zero confident false placements, the 95% upper bound is `3/60 = 5%`.
+With 60 TEST negatives and zero confident false placements, the 95% upper bound is
+`3/60 = 5%`. The same bound is reported for DEV negatives.
+
+Step 1 writes the actual named-place and named-case counts into `evals/improve-split.json`. If they
+differ from 60/72, this power table is recomputed and committed before any matcher run; the method
+does not change.
+
+## Corpus generation and voices
+
+The extra named cases are generated from the gazetteer with simple templates in English, French and
+Ukrainian: “I am at X”, “in front of X”, “near X”. They are **synthetic templates**, not new natural
+speech, and this is repeated in the limits.
+
+Each generated clip records its synthesis engine, voice name and language. The DEV/TEST split is
+balanced by voice and by language as well as by place. Every generated case keeps a target feature
+from the gazetteer; no generated case introduces a new coordinate.
+
+If a language has no suitable local voice, Step 1 stops for that language and proposes an alternative
+instead of using a wrong voice.
 
 ## Data split and freeze
 
-Step 1 counts the cases in `evals/extraction.cases.json`, generates audio where a suitable synthetic
-voice exists, and writes a stratified DEV/TEST split to `evals/improve-split.json`, with each part's
-clip list and SHA-256.
+Step 1 counts the cases in `evals/extraction.cases.json`, adds gazetteer-generated cases, generates
+audio where a suitable synthetic voice exists, and writes a stratified DEV/TEST split to
+`evals/improve-split.json`, with each part's clip list and SHA-256. The file also records, per clip:
+engine, voice name, language and target feature; and the split balance by voice.
 
 The split unit is the **expected target feature**, not only scenario and language. All cases that
 share a target feature go to the same side; `feature_overlap` is the measured intersection of the
-DEV and TEST target-feature sets and must be written as `0`. Cases with no named target are assigned
-by scenario/language hash and cannot create a target overlap. If the measured overlap is not 0, the
-split is rejected and Step 1 stops with a proposal instead of hiding it.
+DEV and TEST target-feature sets and must be written as `0`, as must `feature_overlap_places` and
+`feature_overlap_cases`. Cases with no named target are assigned by scenario/language hash and cannot
+create a target overlap. If any measured overlap is not 0, the split is rejected and Step 1 stops
+with a proposal instead of hiding it.
 
 The TEST part is frozen: its baseline and variant results are written to sealed files
 (`evals/improve-test-sealed-*.json`) and only their SHA-256 is recorded until the matcher and its
 thresholds are committed. Reading a TEST result before that point invalidates the run.
 
-The negative set is separate: phonetically close names absent from the gazetteer, invented names,
-and deliberately ambiguous places. The expected answer is a question or unresolved, never a
-confident placement.
+There are two disjoint negative sets: **DEV negatives** for threshold tuning and **TEST negatives**
+for the final guardrail. Each has 60 cases: phonetically close names absent from the gazetteer,
+invented names, and deliberately ambiguous places. The expected answer is a question or unresolved,
+never a confident placement. TEST negatives are sealed with TEST and never read during tuning.
 
 ## LLM isolation and offline resolver
 
@@ -162,24 +200,39 @@ therefore what makes the with/without-matcher comparison paired and isolates the
 
 ## Budget and time
 
-Hard limit: **1,500 provider speech-to-text calls** for the four steps. Planned allocation:
+Hard limit: **1,500 provider speech-to-text calls** for the four steps. The complete plan, with the
+allowed DEV reduction (2 draws instead of 3; TEST stays at 3):
 
-| part | calls |
+| line | calls |
 |---|---:|
-| Step 1 baseline, DEV + TEST, 2 conditions, 3 draws (119 clips) | 714 |
-| Step 2 variants, same stored transcripts | 0 |
-| Step 3 codec2 reserve | 500 |
-| contingency | 286 |
-| **total ceiling** | **1,500** |
+| DEV named: 72 clean + 2 conditions × 2 draws | 72 + 288 = 360 |
+| TEST named: 72 clean + 2 conditions × 3 draws | 72 + 432 = 504 |
+| no-target DEV/TEST cases, offline intents | 0 |
+| DEV negatives, offline intents | 0 |
+| TEST negatives, offline intents | 0 |
+| codec2 reserve | 500 |
+| contingency | 136 |
+| **total** | **1,500** |
+
+If the negatives must also be audio, add `60 × (1+4) = 300` for DEV and `60 × (1+6) = 420` for TEST:
+1,584 calls before codec2 and contingency, 2,084 with the codec2 reserve. That would break the ceiling.
+The proposed reduction is therefore to keep **negatives as text/intent cases evaluated offline**
+(0 STT), which is sufficient for the matcher's false-placement guardrail; TEST keeps its 3 draws.
+If audio negatives are required, the plan needs a separate approval and a smaller codec2 reserve or
+corpus.
 
 At `--pace 2.1`, 1,500 report posts are about **52 min 30 s** of pacing, excluding model time. The
-Step 1 baseline alone is about **25 min** of pacing. Cached transcripts do not count as provider
-calls. If a step would exceed its allocation, stop and ask before running it.
+named baseline (864 calls) is about **30 min 15 s** of pacing. Cached transcripts do not count as
+provider calls. If a step would exceed its allocation, stop and ask before running it.
 
 ## Known limits
 
-- synthetic macOS voices only, not real radio speech;
-- small n, wide intervals, and the TEST set is frozen once;
+- synthetic TTS voices only, not real radio speech; the engine and voice name of every generated clip
+  are recorded, and the split is balanced by voice;
+- many named cases are gazetteer templates ("I am at X", "in front of X"), not naturally spoken
+  reports; this is a synthetic-template limit;
+- 60 named places and 72 named cases per side; small clusters, wide intervals, and TEST is frozen
+  once;
 - the degradation chain has not been validated by listening;
 - one noise family (MUSAN), a few draws;
 - short clips around 1.6 s, with some longer;
