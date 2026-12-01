@@ -125,7 +125,7 @@ Target sizes:
 
 | set | named places | named cases | no-target cases | negatives |
 |---|---:|---:|---:|---:|
-| DEV | 60 | 72 | 36 | 60 |
+| DEV | 60 | 72 | 40 | 60 |
 | TEST | 60 | 72 | 35 | 60 |
 
 The named cases are the primary population. The no-target cases are reported separately and must
@@ -218,20 +218,21 @@ allowed DEV reduction (2 draws instead of 3; TEST stays at 3):
 | line | calls |
 |---|---:|
 | DEV named: 72 clean + 2 conditions × 2 draws | 72 + 288 = 360 |
+| DEV no-target existing audio: 4 clean + 2 conditions × 2 draws | 4 + 16 = 20 |
 | TEST named: 72 clean + 2 conditions × 3 draws | 72 + 432 = 504 |
 | no-target DEV/TEST cases, offline intents | 0 |
 | DEV negatives, offline intents | 0 |
 | TEST negatives, offline intents | 0 |
 | codec2 reserve | 500 |
-| contingency | 136 |
+| contingency | 116 |
 | **total** | **1,500** |
 
 The offline text cases need **LLM extraction, not STT**:
 
 - 60 DEV negatives + 60 TEST negatives = 120;
-- 36 DEV no-target + 35 TEST no-target = 71;
+- 36 DEV text no-target + 35 TEST text no-target = 71; the four existing no-target audio clips are in the DEV audio baseline, not in this offline count;
 - **191 extra extraction calls**, once each, reused by every variant. They are outside the 1,500
-  STT ceiling. The audio baseline also performs one extraction per STT call (864), which is part of
+  STT ceiling. The audio baseline also performs one extraction per STT call (884), which is part of
   the pipeline but not of the STT count.
 
 If the negatives must also be audio, add `60 × (1+4) = 300` for DEV and `60 × (1+6) = 420` for TEST:
@@ -242,7 +243,7 @@ If audio negatives are required, the plan needs a separate approval and a smalle
 corpus.
 
 At `--pace 2.1`, 1,500 report posts are about **52 min 30 s** of pacing, excluding model time. The
-named baseline (864 calls) is about **30 min 15 s** of pacing. Cached transcripts do not count as
+named baseline (884 calls) is about **30 min 56 s** of pacing. Cached transcripts do not count as
 provider calls. If a step would exceed its allocation, stop and ask before running it.
 
 ## Known limits
