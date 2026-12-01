@@ -34,9 +34,9 @@ Exact matches keep their current behaviour and are not replaced by a fuzzy match
 ## Primary population and criterion
 
 Only cases with a **named target** place (`feature_id`, `heading_to`, or the expected `choose`) can be
-improved by the matcher. The primary criterion is the correct-outcome rate on this named-target
-population only, on **TEST**, analog profile, conditions `noise_5db` and `noise_0db`, with three new
-noise draws:
+improved by the matcher. The primary criterion is the **global** correct-outcome rate (all named
+languages pooled) on this named-target population only, on **TEST**, analog profile, conditions
+`noise_5db` and `noise_0db`, with three new noise draws:
 
 - seed 20261201
 - seed 20261202
@@ -184,6 +184,13 @@ The TEST part is frozen: its baseline and variant results are written to sealed 
 (`evals/improve-test-sealed-*.json`) and only their SHA-256 is recorded until the matcher and its
 thresholds are committed. Reading a TEST result before that point invalidates the run.
 
+Sealing rule, fixed before Step 1b: while TEST is sealed, only **aggregated counts** may be read:
+the number of correct placements per language and per voice, and the global counts needed by the
+guardrail. No per-clip result, no per-variant breakdown, no transcript and no list of failing TEST
+clips may be read or shown. Aggregated counts are written to the journal; the sealed files keep the
+per-clip detail. Opening the per-clip detail before the matcher and its thresholds are committed
+invalidates the run.
+
 There are two disjoint negative sets: **DEV negatives** for threshold tuning and **TEST negatives**
 for the final guardrail. Each has 60 cases: phonetically close names absent from the gazetteer,
 invented names, and deliberately ambiguous places. The expected answer is a question or unresolved,
@@ -250,6 +257,13 @@ provider calls. If a step would exceed its allocation, stop and ask before runni
 
 - synthetic TTS voices only, not real radio speech; the engine and voice name of every generated clip
   are recorded, and the split is balanced by voice;
+- the DEV voices are not the TEST voices: DEV has macOS `say`, Windows SAPI and Piper; TEST has only
+  SAPI and Piper. A difference between DEV and TEST can therefore come from the voice set, not from
+  the matcher;
+- French has a single voice (Microsoft Hortense Desktop), on both sides; French results cannot
+  separate voice from language;
+- Ukrainian is the majority of TEST generated cases (40 of 72, against 26 of 72 on DEV); per-language
+  results are exploratory and the primary criterion is the global rate, as written above;
 - many named cases are gazetteer templates ("I am at X", "in front of X"), not naturally spoken
   reports; this is a synthetic-template limit;
 - negatives are text, not audio: they do not cover real STT errors on unknown names, and their
