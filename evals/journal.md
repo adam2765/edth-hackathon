@@ -239,3 +239,11 @@ the highest line present at that moment. This table is the reminder, not a decis
 - The four empty Ukrainian transcripts at 0 dB are now graded `empty_transcript` instead of question or unresolved: i7, kyiv-17 on both seeds and izium-29. Counts: 4 at 0 dB, 0 on clean and at 5 dB. They are counted apart from questions and unresolved, as requested.
 - The clean baseline stays 47/72; the 7 false placements, the close/partial/lost margin and the power numbers are unchanged. The final DEV file is improve-dev-2026-12-01-20-27-06.jsonl; improve-dev-2026-12-01-20-07-34.jsonl is the same rows before the label.
 - The first replay attempt hit a Mistral HTTP/2 ECONNRESET after 42 min on t8. It made 0 new STT calls and wrote no result. The rerun used a 90 s client timeout, one retry and incremental checkpoints; it made 0 provider calls.
+
+## 2026-12-02, protocol amendment before any noisy TEST read
+
+- Primary population: all named case-runs (clean, 5 dB, 0 dB), not only the clips correct on clean. Exclusions by motif are reported, not removed.
+- Primary test: exact McNemar paired by place on the same stored intents; the 95% paired bootstrap over places remains the effect interval.
+- Descriptive measures: close-name recall (normalised name distance <= 0.35) and false-match rate on the 60 negatives with the exact 95% upper bound; recovered and broken counts and the pipeline→matcher discordance.
+- Adoption rule unchanged in substance: 95% lower bound > 0 and the guardrail; the McNemar test is the primary test, and a non-significant result is reported as "non démontré" with the descriptive measures.
+- Why now: the earlier power calculation used the clean→noise discordance (33% at 5 dB, 46% at 0 dB on DEV), not the pipeline→matcher discordance. The maximum matcher margin measured on DEV is +13.8 points on clips correct on clean, below the 24-28 point minimum detectable effect. No noisy TEST result has been read; only the TEST clean aggregates were read, as the sealing rule allows.

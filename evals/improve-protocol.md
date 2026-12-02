@@ -34,9 +34,13 @@ Exact matches keep their current behaviour and are not replaced by a fuzzy match
 ## Primary population and criterion
 
 Only cases with a **named target** place (`feature_id`, `heading_to`, or the expected `choose`) can be
-improved by the matcher. The primary criterion is the **global** correct-outcome rate (all named
-languages pooled) on this named-target population only, on **TEST**, analog profile, conditions
-`noise_5db` and `noise_0db`, with three new noise draws:
+improved by the matcher. The primary population is **all named case-runs**: clean, `noise_5db` and
+`noise_0db`. Clean is run once; each noise condition is run with three draws (TEST) or two (DEV).
+The primary criterion is the **global** correct-outcome rate over all these runs, all named languages
+pooled. Per-condition, per-language and per-voice rates are reported, but the global rate is the one
+the decision uses.
+
+TEST noise seeds, fixed before the split:
 
 - seed 20261201
 - seed 20261202
@@ -46,24 +50,47 @@ DEV uses two draws, 20261128 and 20261129. The 29 existing audio clips all go to
 have already been seen and motivated H1. TEST contains only generated cases whose results have not
 been consulted.
 
-The TEST population is 60 named places and 72 named cases, after audio-hash deduplication. The rate
-is the mean of the three draw-level rates. A result is correct when the coordinator matches
-the case: resolved at the expected feature or heading, or ambiguous with the expected choice. A
-question is not a placement. Provider errors are counted apart and are not degradation failures.
+The TEST population is 60 named places and 72 named cases, after audio-hash deduplication. A result
+is correct when the coordinator matches the case: resolved at the expected feature or heading, or
+ambiguous with the expected choice. A question is not a placement. Provider errors are counted apart
+and are not degradation failures.
+
+Cases that are not correct on clean are **not removed** from the primary population. They stay in it,
+and the report gives the exclusions by motif (name loss, question with the name close or intact,
+track state, generic target) so the reader can see why a run is wrong. The matcher is never tuned on
+the exclusions alone.
 
 The bootstrap resamples **places (clusters)**, not clips: all cases that share a target feature stay
-together in every resample. The paired comparison uses the same places, cases, three draws and
-baseline.
+together in every resample. The paired comparison uses the same places, cases, draws and baseline.
 
 Cases without a named target are reported separately and must remain unchanged by the matcher. They
 do not enter the primary gain, but they do enter the unchanged check and the guardrail.
+
+## Primary test: exact McNemar by place
+
+The primary test is the **exact McNemar test paired by place**, on the same stored intents. For each
+place, count the correct named runs under the current pipeline and under the variant over the same
+cases and draws. A place is **discordant** when the two counts differ: one side is better. The test is
+the exact two-sided binomial test on the number of discordant places, with p = 0.5. The place is the
+unit, so a place with several cases and draws contributes one paired comparison, not several
+independent ones.
+
+The effect size remains the difference in the global correct-outcome rate. The 95% paired bootstrap
+over places is the interval reported next to the McNemar p-value.
 
 ## Secondary criteria
 
 - candidate hit: when a question is asked, whether the expected place is among the candidates;
 - question rate, separately for expected questions and unexpected questions;
 - the same rates per language, with n places and n cases shown;
-- the unchanged rate on cases without a named target.
+- the unchanged rate on cases without a named target;
+- **close-name recall**: among runs whose stored transcript contains the expected name at a
+  normalised character distance of at most 0.35, the share the variant gets correct; the current
+  pipeline is the reference;
+- **false-match rate on the negatives**: the share of the 60 DEV negatives (and, after unsealing, the
+  60 TEST negatives) that the matcher resolves to a gazetteer place, with the exact 95% upper bound.
+  The negative text is matched directly, without an LLM call;
+- recovered and broken counts, and the pipeline→matcher discordance, reported descriptively.
 
 ## Blocking guardrail
 
@@ -81,24 +108,41 @@ evaluated before the primary gain is accepted.
 
 Adopt a variant only if:
 
-1. the 95% paired bootstrap interval of the TEST gain is strictly positive, and
-2. the blocking guardrail holds.
+1. the 95% paired bootstrap interval of the TEST gain is strictly positive,
+2. the exact McNemar test by place is significant at 0.05 two-sided, and
+3. the blocking guardrail holds.
 
 The paired bootstrap resamples **places (clusters)** with replacement, 10,000 times, seed
 `20261204`; the interval is the 2.5–97.5 percentile interval. The gain is the variant's
-correct-outcome rate minus the current pipeline's rate on the same places, cases and draws.
+correct-outcome rate minus the current pipeline's rate on the same places, cases and draws. The
+McNemar test is the primary test; the bootstrap interval is the effect estimate.
 
-Otherwise the result is reported as negative. The rule is not changed after seeing TEST.
+If the McNemar test is not significant, the result is reported as **“non démontré”** (not
+demonstrated), with the descriptive measures above. The rule is not changed after seeing TEST.
 
 **DEV choice, written now.** Among V0, V1, V2 and V3, retain the one with the best correct-outcome
 rate on the DEV named-target population, provided it has **no more confident false placements than
 the current pipeline** on the same DEV named cases and DEV negatives. On a tie, keep the simplest:
-V0 first, then V1, then V2, then V3.
+V0 first, then V1, then V2, then V3. If no variant beats the current pipeline within the guardrail,
+no variant is retained.
 
 Only the retained variant goes to TEST. Its code and thresholds are frozen in a commit carrying an
 annotated tag (for example `radio-improve-matcher-v1`). The tag's commit hash is written into the
 sealed TEST result file, next to the baseline hash, the three noise seeds and the unique n. No second
 variant is tried on TEST.
+
+### Amendment of 2026-12-02, before any noisy TEST read
+
+The primary population was the noise conditions only; it is now all named case-runs (clean, 5 dB and
+0 dB). The primary test is the exact McNemar by place on the stored intents. This amendment is made
+before any noisy TEST result is read, for a power reason: the earlier calculation used the
+clean→noise discordance (33% at 5 dB, 46% at 0 dB on DEV), not the pipeline→matcher discordance,
+which is much smaller. The maximum matcher margin measured on DEV is +13.8 points on the clips that
+are correct on clean, below the 24–28 point minimum detectable effect of that calculation. The
+matcher comparison must therefore use its own paired discordance, and the population must include
+the clean runs so the report does not select on clean correctness. No TEST noise result has been
+read; only the TEST clean aggregates were read, as allowed by the sealing rule.
+
 
 ## Four declared variants, no more
 
@@ -156,6 +200,11 @@ With 60 TEST negatives and zero confident false placements, the 95% upper bound 
 Step 1 writes the actual named-place and named-case counts into `evals/improve-split.json`. If they
 differ from 60/72, this power table is recomputed and committed before any matcher run; the method
 does not change.
+
+The table above is the design calculation for the noise-only population. With the amended population
+(clean + 5 dB + 0 dB), the number of runs per place is larger but the number of places is unchanged.
+The power of the matcher contrast is recomputed from the measured pipeline→matcher discordance on
+DEV and committed before any TEST noise run.
 
 ## Corpus generation and voices
 
