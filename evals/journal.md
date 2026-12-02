@@ -247,3 +247,16 @@ the highest line present at that moment. This table is the reminder, not a decis
 - Descriptive measures: close-name recall (normalised name distance <= 0.35) and false-match rate on the 60 negatives with the exact 95% upper bound; recovered and broken counts and the pipeline→matcher discordance.
 - Adoption rule unchanged in substance: 95% lower bound > 0 and the guardrail; the McNemar test is the primary test, and a non-significant result is reported as "non démontré" with the descriptive measures.
 - Why now: the earlier power calculation used the clean→noise discordance (33% at 5 dB, 46% at 0 dB on DEV), not the pipeline→matcher discordance. The maximum matcher margin measured on DEV is +13.8 points on clips correct on clean, below the 24-28 point minimum detectable effect. No noisy TEST result has been read; only the TEST clean aggregates were read, as the sealing rule allows.
+
+## 2026-12-02, Step 2: V0-V3 offline on DEV
+
+- Implemented `lib/geo/nameMatcher.ts`: V0 normalisation-exact, V1 folded edit distance, V2 language-specific phonetic key, V3 combined with a tighter rule for short names. `searchByName` uses `NAME_MATCHER` when set; the default is off, so the app is unchanged. 16 unit tests, including invented and close negatives.
+- Method: matcher-level on the 305 stored DEV intent rows that carry a name query. The resolver name decision is simulated with `GOOD_SCORE=0.7` and `SCORE_MARGIN=0.1`; lastPosition and track state are not replayed, so the numbers are a matcher contrast, not a full resolver replay. 75 of the 380 rows have no extracted intent or no name query and are ties.
+- Baseline off: 117/305 correct, 8 simulated named false placements, 16/60 negative false matches (26.7%, exact 95% upper bound 37.6%), total 24. Close-name recall 109/189 = 57.7%.
+- V0: 92 correct, 14 named false, 0/60 negative false (upper 4.9%), total 14. Recovered 9, broken 34, net -25. Close recall 89/189 = 47.1%.
+- V1, threshold 0.20: 138 correct, 15 named false, 19/60 negative false (31.7%, upper 42.9%), total 34. Recovered 32, broken 11, net +21. Close recall 135/189 = 71.4%.
+- V2, key distance 1: 137 correct, 26 named false, 29/60 negative false (48.3%, upper 59.7%), total 55. Recovered 39, broken 19, net +20. Close recall 123/189 = 65.1%.
+- V3, threshold 0.15 with key distance 1: 145 correct, 26 named false, 21/60 negative false (35.0%, upper 46.4%), total 47. Recovered 45, broken 17, net +28. Close recall 126/189 = 66.7%.
+- Choice rule: only V0 stays within the baseline false total (14 <= 24), but V0 is worse than the current pipeline (92 < 117). V1, V2 and V3 improve the correct count and the close-name recall but exceed the guardrail (34, 55 and 47 false placements). **No variant is retained.**
+- Pipeline→matcher discordance over all 380 rows, counting the 75 skipped rows as ties: V0/V1 43/380 = 11.3%, V2 58/380 = 15.3%, V3 62/380 = 16.3%. On the 305 matcher-evaluable rows: 14.1%, 19.0% and 20.3%. The net gains are +5.5, +5.3 and +7.4 points over 380 rows.
+- No STT or LLM call. Files: improve-dev-2026-12-01-20-27-06-matcher.json, lib/geo/nameMatcher.ts, tests/nameMatcher.test.ts, scripts/eval-matcher-dev.ts.

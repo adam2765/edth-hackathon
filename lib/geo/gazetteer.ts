@@ -4,6 +4,7 @@ import izium from "../../data/gazetteer.izium.json";
 import type { AreaId } from "./areas";
 import type { Category, GazetteerFeature } from "./types";
 import { normalize, tokens } from "./normalize";
+import { matchNames, matcherModeFromEnv, type MatcherLang, type MatcherMode } from "./nameMatcher";
 
 interface GazetteerFile {
   source: string;
@@ -316,8 +317,39 @@ export interface NameMatch {
   exact: boolean;
 }
 
+export interface SearchOptions {
+  mode?: MatcherMode;
+  lang?: MatcherLang;
+  nameLang?: MatcherLang;
+  threshold?: number;
+  phoneticDistance?: number;
+  shortNameLength?: number;
+}
+
+function inferNameLang(features: GazetteerFeature[]): MatcherLang {
+  const sample = features.slice(0, 50).map((f) => f.name).join(" ");
+  if (/[\u0400-\u04FF]/.test(sample)) return "uk";
+  if (/[éèêëàâçôûùîïœ]/.test(sample)) return "fr";
+  return "en";
+}
+
 /** All features scored against the query (or the best of several spellings of it), best first. */
-export function searchByName(query: string | string[], features: GazetteerFeature[]): NameMatch[] {
+export function searchByName(query: string | string[], features: GazetteerFeature[], opts: SearchOptions = {}): NameMatch[] {
+  const mode = opts.mode ?? matcherModeFromEnv();
+  if (mode !== "off") {
+    const nameLang = opts.nameLang ?? inferNameLang(features);
+    const lang = opts.lang ?? nameLang;
+    const best = new Map<string, NameMatch>();
+    for (const q of Array.isArray(query) ? query : [query]) {
+      for (const hit of matchNames(q, features, lang, nameLang, mode, opts)) {
+        const current = best.get(hit.feature.id);
+        if (!current || hit.score > current.score) {
+          best.set(hit.feature.id, { feature: hit.feature, score: hit.score, matched_name: hit.matched_name, exact: hit.exact });
+        }
+      }
+    }
+    return [...best.values()].sort((a, b) => b.score - a.score || Number(b.exact) - Number(a.exact));
+  }
   const queries = (Array.isArray(query) ? query : [query]).map((q) => canonTokens(q)).filter((q) => q.length);
   const keys = new Set(queries.map((q) => q.join(" ")));
   const out: NameMatch[] = [];

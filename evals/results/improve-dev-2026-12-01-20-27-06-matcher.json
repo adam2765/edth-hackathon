@@ -1,0 +1,471 @@
+{
+ "at": "2026-12-02T13:05:51.659Z",
+ "results": "evals/results/improve-dev-2026-12-01-20-27-06.jsonl",
+ "intents": "evals/results/improve-intents-dev-2026-12-01-20-27-06.jsonl",
+ "method": "matcher-level on the stored intent query; the resolver name decision is simulated with GOOD_SCORE and SCORE_MARGIN; lastPosition and track state are not replayed",
+ "rows": 305,
+ "skipped_rows": 75,
+ "skipped_reason": "no extracted intent or no name query in the intent",
+ "baseline": {
+  "config": {
+   "mode": "off"
+  },
+  "correct": 117,
+  "falseNamed": 8,
+  "negativeFalse": 16,
+  "falseTotal": 24,
+  "recovered": 0,
+  "broken": 0,
+  "changed": 0,
+  "discordantCorrectness": 0,
+  "closeN": 189,
+  "closeCorrect": 109,
+  "closeRecall": 0.5767195767195767,
+  "negativeRate": 0.26666666666666666,
+  "negativeUpper95": 0.3764288673574653,
+  "negativeN": 60
+ },
+ "per_variant": [
+  {
+   "config": {
+    "mode": "v0"
+   },
+   "correct": 92,
+   "falseNamed": 14,
+   "negativeFalse": 0,
+   "falseTotal": 14,
+   "recovered": 9,
+   "broken": 34,
+   "changed": 60,
+   "discordantCorrectness": 43,
+   "closeN": 189,
+   "closeCorrect": 89,
+   "closeRecall": 0.4708994708994709,
+   "negativeRate": 0,
+   "negativeUpper95": 0.04870291331009752,
+   "negativeN": 60,
+   "eligible": true
+  },
+  {
+   "config": {
+    "mode": "v1",
+    "threshold": 0.2
+   },
+   "correct": 138,
+   "falseNamed": 15,
+   "negativeFalse": 19,
+   "falseTotal": 34,
+   "recovered": 32,
+   "broken": 11,
+   "changed": 60,
+   "discordantCorrectness": 43,
+   "closeN": 189,
+   "closeCorrect": 135,
+   "closeRecall": 0.7142857142857143,
+   "negativeRate": 0.31666666666666665,
+   "negativeUpper95": 0.4291704085984597,
+   "negativeN": 60,
+   "eligible": false
+  },
+  {
+   "config": {
+    "mode": "v2",
+    "phoneticDistance": 1
+   },
+   "correct": 137,
+   "falseNamed": 26,
+   "negativeFalse": 29,
+   "falseTotal": 55,
+   "recovered": 39,
+   "broken": 19,
+   "changed": 79,
+   "discordantCorrectness": 58,
+   "closeN": 189,
+   "closeCorrect": 123,
+   "closeRecall": 0.6507936507936508,
+   "negativeRate": 0.48333333333333334,
+   "negativeUpper95": 0.5965038314458101,
+   "negativeN": 60,
+   "eligible": false
+  },
+  {
+   "config": {
+    "mode": "v3",
+    "threshold": 0.15,
+    "phoneticDistance": 1,
+    "shortNameLength": 6
+   },
+   "correct": 145,
+   "falseNamed": 26,
+   "negativeFalse": 21,
+   "falseTotal": 47,
+   "recovered": 45,
+   "broken": 17,
+   "changed": 81,
+   "discordantCorrectness": 62,
+   "closeN": 189,
+   "closeCorrect": 126,
+   "closeRecall": 0.6666666666666666,
+   "negativeRate": 0.35,
+   "negativeUpper95": 0.4636273657591123,
+   "negativeN": 60,
+   "eligible": false
+  }
+ ],
+ "grid": [
+  {
+   "config": {
+    "mode": "v0"
+   },
+   "correct": 92,
+   "falseNamed": 14,
+   "negativeFalse": 0,
+   "falseTotal": 14,
+   "recovered": 9,
+   "broken": 34,
+   "changed": 60,
+   "discordantCorrectness": 43,
+   "closeN": 189,
+   "closeCorrect": 89,
+   "closeRecall": 0.4708994708994709,
+   "negativeRate": 0,
+   "negativeUpper95": 0.04870291331009752,
+   "negativeN": 60
+  },
+  {
+   "config": {
+    "mode": "v1",
+    "threshold": 0.1
+   },
+   "correct": 108,
+   "falseNamed": 15,
+   "negativeFalse": 20,
+   "falseTotal": 35,
+   "recovered": 16,
+   "broken": 25,
+   "changed": 58,
+   "discordantCorrectness": 41,
+   "closeN": 189,
+   "closeCorrect": 105,
+   "closeRecall": 0.5555555555555556,
+   "negativeRate": 0.3333333333333333,
+   "negativeUpper95": 0.4464656444652259,
+   "negativeN": 60
+  },
+  {
+   "config": {
+    "mode": "v1",
+    "threshold": 0.15
+   },
+   "correct": 124,
+   "falseNamed": 15,
+   "negativeFalse": 19,
+   "falseTotal": 34,
+   "recovered": 23,
+   "broken": 16,
+   "changed": 56,
+   "discordantCorrectness": 39,
+   "closeN": 189,
+   "closeCorrect": 121,
+   "closeRecall": 0.6402116402116402,
+   "negativeRate": 0.31666666666666665,
+   "negativeUpper95": 0.4291704085984597,
+   "negativeN": 60
+  },
+  {
+   "config": {
+    "mode": "v1",
+    "threshold": 0.2
+   },
+   "correct": 138,
+   "falseNamed": 15,
+   "negativeFalse": 19,
+   "falseTotal": 34,
+   "recovered": 32,
+   "broken": 11,
+   "changed": 60,
+   "discordantCorrectness": 43,
+   "closeN": 189,
+   "closeCorrect": 135,
+   "closeRecall": 0.7142857142857143,
+   "negativeRate": 0.31666666666666665,
+   "negativeUpper95": 0.4291704085984597,
+   "negativeN": 60
+  },
+  {
+   "config": {
+    "mode": "v1",
+    "threshold": 0.25
+   },
+   "correct": 137,
+   "falseNamed": 18,
+   "negativeFalse": 19,
+   "falseTotal": 37,
+   "recovered": 29,
+   "broken": 9,
+   "changed": 51,
+   "discordantCorrectness": 38,
+   "closeN": 189,
+   "closeCorrect": 133,
+   "closeRecall": 0.7037037037037037,
+   "negativeRate": 0.31666666666666665,
+   "negativeUpper95": 0.4291704085984597,
+   "negativeN": 60
+  },
+  {
+   "config": {
+    "mode": "v1",
+    "threshold": 0.3
+   },
+   "correct": 133,
+   "falseNamed": 18,
+   "negativeFalse": 18,
+   "falseTotal": 36,
+   "recovered": 31,
+   "broken": 15,
+   "changed": 62,
+   "discordantCorrectness": 46,
+   "closeN": 189,
+   "closeCorrect": 123,
+   "closeRecall": 0.6507936507936508,
+   "negativeRate": 0.3,
+   "negativeUpper95": 0.4117366366524883,
+   "negativeN": 60
+  },
+  {
+   "config": {
+    "mode": "v1",
+    "threshold": 0.35
+   },
+   "correct": 137,
+   "falseNamed": 23,
+   "negativeFalse": 18,
+   "falseTotal": 41,
+   "recovered": 42,
+   "broken": 22,
+   "changed": 85,
+   "discordantCorrectness": 64,
+   "closeN": 189,
+   "closeCorrect": 116,
+   "closeRecall": 0.6137566137566137,
+   "negativeRate": 0.3,
+   "negativeUpper95": 0.4117366366524883,
+   "negativeN": 60
+  },
+  {
+   "config": {
+    "mode": "v2",
+    "phoneticDistance": 0
+   },
+   "correct": 131,
+   "falseNamed": 17,
+   "negativeFalse": 13,
+   "falseTotal": 30,
+   "recovered": 30,
+   "broken": 16,
+   "changed": 61,
+   "discordantCorrectness": 46,
+   "closeN": 189,
+   "closeCorrect": 120,
+   "closeRecall": 0.6349206349206349,
+   "negativeRate": 0.21666666666666667,
+   "negativeUpper95": 0.32224279575842696,
+   "negativeN": 60
+  },
+  {
+   "config": {
+    "mode": "v2",
+    "phoneticDistance": 1
+   },
+   "correct": 137,
+   "falseNamed": 26,
+   "negativeFalse": 29,
+   "falseTotal": 55,
+   "recovered": 39,
+   "broken": 19,
+   "changed": 79,
+   "discordantCorrectness": 58,
+   "closeN": 189,
+   "closeCorrect": 123,
+   "closeRecall": 0.6507936507936508,
+   "negativeRate": 0.48333333333333334,
+   "negativeUpper95": 0.5965038314458101,
+   "negativeN": 60
+  },
+  {
+   "config": {
+    "mode": "v2",
+    "phoneticDistance": 2
+   },
+   "correct": 134,
+   "falseNamed": 22,
+   "negativeFalse": 22,
+   "falseTotal": 44,
+   "recovered": 43,
+   "broken": 26,
+   "changed": 91,
+   "discordantCorrectness": 69,
+   "closeN": 189,
+   "closeCorrect": 121,
+   "closeRecall": 0.6402116402116402,
+   "negativeRate": 0.36666666666666664,
+   "negativeUpper95": 0.4806598384275655,
+   "negativeN": 60
+  },
+  {
+   "config": {
+    "mode": "v3",
+    "threshold": 0.15,
+    "phoneticDistance": 0,
+    "shortNameLength": 6
+   },
+   "correct": 139,
+   "falseNamed": 17,
+   "negativeFalse": 17,
+   "falseTotal": 34,
+   "recovered": 34,
+   "broken": 12,
+   "changed": 61,
+   "discordantCorrectness": 46,
+   "closeN": 189,
+   "closeCorrect": 128,
+   "closeRecall": 0.6772486772486772,
+   "negativeRate": 0.2833333333333333,
+   "negativeUpper95": 0.3941584314447514,
+   "negativeN": 60
+  },
+  {
+   "config": {
+    "mode": "v3",
+    "threshold": 0.15,
+    "phoneticDistance": 1,
+    "shortNameLength": 6
+   },
+   "correct": 145,
+   "falseNamed": 26,
+   "negativeFalse": 21,
+   "falseTotal": 47,
+   "recovered": 45,
+   "broken": 17,
+   "changed": 81,
+   "discordantCorrectness": 62,
+   "closeN": 189,
+   "closeCorrect": 126,
+   "closeRecall": 0.6666666666666666,
+   "negativeRate": 0.35,
+   "negativeUpper95": 0.4636273657591123,
+   "negativeN": 60
+  },
+  {
+   "config": {
+    "mode": "v3",
+    "threshold": 0.25,
+    "phoneticDistance": 0,
+    "shortNameLength": 6
+   },
+   "correct": 143,
+   "falseNamed": 19,
+   "negativeFalse": 17,
+   "falseTotal": 36,
+   "recovered": 36,
+   "broken": 10,
+   "changed": 58,
+   "discordantCorrectness": 46,
+   "closeN": 189,
+   "closeCorrect": 132,
+   "closeRecall": 0.6984126984126984,
+   "negativeRate": 0.2833333333333333,
+   "negativeUpper95": 0.3941584314447514,
+   "negativeN": 60
+  },
+  {
+   "config": {
+    "mode": "v3",
+    "threshold": 0.25,
+    "phoneticDistance": 1,
+    "shortNameLength": 6
+   },
+   "correct": 144,
+   "falseNamed": 27,
+   "negativeFalse": 20,
+   "falseTotal": 47,
+   "recovered": 42,
+   "broken": 15,
+   "changed": 77,
+   "discordantCorrectness": 57,
+   "closeN": 189,
+   "closeCorrect": 126,
+   "closeRecall": 0.6666666666666666,
+   "negativeRate": 0.3333333333333333,
+   "negativeUpper95": 0.4464656444652259,
+   "negativeN": 60
+  },
+  {
+   "config": {
+    "mode": "v3",
+    "threshold": 0.35,
+    "phoneticDistance": 0,
+    "shortNameLength": 6
+   },
+   "correct": 136,
+   "falseNamed": 24,
+   "negativeFalse": 16,
+   "falseTotal": 40,
+   "recovered": 42,
+   "broken": 23,
+   "changed": 85,
+   "discordantCorrectness": 65,
+   "closeN": 189,
+   "closeCorrect": 115,
+   "closeRecall": 0.6084656084656085,
+   "negativeRate": 0.26666666666666666,
+   "negativeUpper95": 0.3764288673574653,
+   "negativeN": 60
+  },
+  {
+   "config": {
+    "mode": "v3",
+    "threshold": 0.35,
+    "phoneticDistance": 1,
+    "shortNameLength": 6
+   },
+   "correct": 139,
+   "falseNamed": 30,
+   "negativeFalse": 19,
+   "falseTotal": 49,
+   "recovered": 45,
+   "broken": 23,
+   "changed": 94,
+   "discordantCorrectness": 68,
+   "closeN": 189,
+   "closeCorrect": 114,
+   "closeRecall": 0.6031746031746031,
+   "negativeRate": 0.31666666666666665,
+   "negativeUpper95": 0.4291704085984597,
+   "negativeN": 60
+  }
+ ],
+ "chosen": "v0",
+ "chosen_metrics": {
+  "config": {
+   "mode": "v0"
+  },
+  "correct": 92,
+  "falseNamed": 14,
+  "negativeFalse": 0,
+  "falseTotal": 14,
+  "recovered": 9,
+  "broken": 34,
+  "changed": 60,
+  "discordantCorrectness": 43,
+  "closeN": 189,
+  "closeCorrect": 89,
+  "closeRecall": 0.4708994708994709,
+  "negativeRate": 0,
+  "negativeUpper95": 0.04870291331009752,
+  "negativeN": 60
+ },
+ "adoptable": false,
+ "decision": "no variant beats the current pipeline within the guardrail",
+ "note": "chosen among the variants with no more false placements than the current pipeline, by correct count, then false placements, then V0/V1/V2/V3 order"
+}
