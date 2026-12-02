@@ -267,3 +267,8 @@ the highest line present at that moment. This table is the reminder, not a decis
 - TEST has 46 clean-correct clips, 60 design places and 40 places in the DEV selection. Smallest detectable gain at 80% power, alpha 0.05 two-sided: V1 12.2 points at 60 places, 13.9 at 46 clips, 14.9 at 40 places; V2 14.1 / 16.1 / 17.3; V3 14.6 / 16.7 / 17.9.
 - Every observed net gain is below its MDE. V1, V2 and V3 also fail the false-placement guardrail; V0 passes the guardrail but has a negative net gain. The maximum matcher margin (+13.8 points on clean-correct clips) is at the edge of V1's 60-place MDE, above the observed net gain and below the 46-clip MDE.
 - Conclusion: (b2) is not worth the expense. No TEST noise run, no variant retained, no new STT or LLM call.
+
+## 2026-12-02, radio synthesis: the 7 false placements are mostly partial name matches
+
+- Five of the seven confident false placements on the expanded DEV corpus are partial name matches to a different gazetteer place: Porte de Montreuil instead of Ibis Paris Porte de Montreuil (2 runs), Rue Raspail instead of Raspail - République, Avenue Alphand instead of Île Sud, and Центр instead of Центральна. The sixth is a relative-position report (i8); the seventh is a substitution, "Клов" for "Гала".
+- Added this list to `evals/radio-synthesis.md` as a limit of the current resolver's name matching: a contained name can win before the full name, and the qualifier that tells two places apart is not required. This is not only an STT problem.

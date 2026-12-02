@@ -47,6 +47,27 @@ about `3/28 ≈ 11%` (rule of three). On the expanded DEV corpus, 7 confident fa
 in 288 noisy runs (72 named cases × 2 conditions × 2 seeds), against 0 on clean. A "0% risk" must not
 be read into the earlier benchmark.
 
+### What the 7 false placements have in common
+
+Five of the seven are **partial name matches to a different gazetteer place**, not a wrong coordinate
+from the model:
+
+- `gen-dev-vincennes-1-0` and `-1-1`: "Porte de Montreuil" is placed at the gate instead of the
+  expected "Ibis Paris Porte de Montreuil".
+- `gen-dev-vincennes-6-0`: "Raspail, Republic" is placed at "Rue Raspail" instead of "Raspail -
+  République".
+- `gen-dev-vincennes-12-0`: "Alphand" is placed at "Avenue Alphand" instead of "Île Sud".
+- `gen-dev-izium-38-0`: "Центрої" is placed at "Центр" instead of "Центральна".
+
+The sixth is a relative-position report (`existing/izium-demo/i8`, "Passing the next intersection"),
+not a name match. The seventh is a substitution: `gen-dev-kyiv-17-0` says "Клов" for the expected
+"Гала", so the transcript names a different place.
+
+The five partial matches are a limit of the **current resolver's name matching**: a name contained in
+a longer gazetteer name can win before the full name, and the qualifier that tells two places apart is
+not required. This is not only a speech-to-text problem, and a fuzzy matcher that lowers the match
+threshold can make it worse (see the DEV negative false-match rate in the improvement journal).
+
 ## WER by SNR
 
 ![WER by SNR](figures/radio-wer-snr.svg)
