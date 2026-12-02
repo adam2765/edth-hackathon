@@ -260,3 +260,10 @@ the highest line present at that moment. This table is the reminder, not a decis
 - Choice rule: only V0 stays within the baseline false total (14 <= 24), but V0 is worse than the current pipeline (92 < 117). V1, V2 and V3 improve the correct count and the close-name recall but exceed the guardrail (34, 55 and 47 false placements). **No variant is retained.**
 - Pipeline→matcher discordance over all 380 rows, counting the 75 skipped rows as ties: V0/V1 43/380 = 11.3%, V2 58/380 = 15.3%, V3 62/380 = 16.3%. On the 305 matcher-evaluable rows: 14.1%, 19.0% and 20.3%. The net gains are +5.5, +5.3 and +7.4 points over 380 rows.
 - No STT or LLM call. Files: improve-dev-2026-12-01-20-27-06-matcher.json, lib/geo/nameMatcher.ts, tests/nameMatcher.test.ts, scripts/eval-matcher-dev.ts.
+
+## 2026-12-02, Step 3: TEST power with the measured matcher discordance
+
+- DEV pipeline→matcher correctness discordance, counting the 75 rows without a name query as ties over the full 380 rows: V1 11.3%, V2 15.3%, V3 16.3%. On the 305 matcher-evaluable rows: 14.1%, 19.0% and 20.3%. Net gains over 380 rows: V1 +5.5, V2 +5.3, V3 +7.4 points; V0 -6.6.
+- TEST has 46 clean-correct clips, 60 design places and 40 places in the DEV selection. Smallest detectable gain at 80% power, alpha 0.05 two-sided: V1 12.2 points at 60 places, 13.9 at 46 clips, 14.9 at 40 places; V2 14.1 / 16.1 / 17.3; V3 14.6 / 16.7 / 17.9.
+- Every observed net gain is below its MDE. V1, V2 and V3 also fail the false-placement guardrail; V0 passes the guardrail but has a negative net gain. The maximum matcher margin (+13.8 points on clean-correct clips) is at the edge of V1's 60-place MDE, above the observed net gain and below the 46-clip MDE.
+- Conclusion: (b2) is not worth the expense. No TEST noise run, no variant retained, no new STT or LLM call.
