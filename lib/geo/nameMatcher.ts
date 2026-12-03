@@ -184,6 +184,24 @@ export function matchNames(
   return out.sort((a, b) => b.score - a.score || Number(b.exact) - Number(a.exact));
 }
 
+export interface MatcherContext {
+  mode: MatcherMode;
+  lang?: MatcherLang;
+  nameLang?: MatcherLang;
+  threshold?: number;
+  phoneticDistance?: number;
+  shortNameLength?: number;
+}
+
+let context: MatcherContext | null = null;
+/** Offline evaluators set this per row; the app leaves it null and uses NAME_MATCHER. */
+export function setMatcherContext(c: MatcherContext | null): void {
+  context = c;
+}
+export function matcherContext(): MatcherContext | null {
+  return context;
+}
+
 /** The mode selected by NAME_MATCHER, off when unset or unknown. */
 export function matcherModeFromEnv(): MatcherMode {
   const v = (process.env.NAME_MATCHER ?? "").toLowerCase();

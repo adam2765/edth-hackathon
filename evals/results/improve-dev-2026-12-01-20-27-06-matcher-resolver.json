@@ -1,0 +1,483 @@
+{
+ "at": "2026-12-03T17:09:02.624Z",
+ "results": "evals/results/improve-dev-2026-12-01-20-27-06.jsonl",
+ "intents": "evals/results/improve-intents-dev-2026-12-01-20-27-06.jsonl",
+ "method": "real resolver on the stored intents, sequential mission state; track list 1-4 for vincennes-tracks, BRAVO 2 last position at the mairie for t5/t9, lastPosition updated after each resolved report",
+ "rows": 356,
+ "skipped_no_intent": 4,
+ "agreement": {
+  "category": {
+   "ok": 356,
+   "n": 356,
+   "rate": 1
+  },
+  "status": {
+   "ok": 356,
+   "n": 356,
+   "rate": 1
+  },
+  "mismatches": []
+ },
+ "negatives_note": "the name is cut from the template text and passed as landmark_name/landmark_text in a minimal position intent, relation at, no category; no LLM extraction",
+ "baseline": {
+  "config": {
+   "mode": "off"
+  },
+  "correct": 165,
+  "falseNamed": 7,
+  "negativeFalse": 16,
+  "falseTotal": 23,
+  "recovered": 0,
+  "broken": 0,
+  "changed": 0,
+  "discordantCorrectness": 0,
+  "closeN": 205,
+  "closeCorrect": 121,
+  "closeRecall": 0.5902439024390244,
+  "negativeRate": 0.26666666666666666,
+  "negativeUpper95": 0.3764288673574653,
+  "negativeN": 60
+ },
+ "per_variant": [
+  {
+   "config": {
+    "mode": "v0"
+   },
+   "correct": 165,
+   "falseNamed": 7,
+   "negativeFalse": 16,
+   "falseTotal": 23,
+   "recovered": 0,
+   "broken": 0,
+   "changed": 0,
+   "discordantCorrectness": 0,
+   "closeN": 205,
+   "closeCorrect": 121,
+   "closeRecall": 0.5902439024390244,
+   "negativeRate": 0.26666666666666666,
+   "negativeUpper95": 0.3764288673574653,
+   "negativeN": 60,
+   "eligible": true
+  },
+  {
+   "config": {
+    "mode": "v1",
+    "threshold": 0.3
+   },
+   "correct": 191,
+   "falseNamed": 10,
+   "negativeFalse": 20,
+   "falseTotal": 30,
+   "recovered": 26,
+   "broken": 0,
+   "changed": 29,
+   "discordantCorrectness": 26,
+   "closeN": 205,
+   "closeCorrect": 138,
+   "closeRecall": 0.6731707317073171,
+   "negativeRate": 0.3333333333333333,
+   "negativeUpper95": 0.4464656444652259,
+   "negativeN": 60,
+   "eligible": false
+  },
+  {
+   "config": {
+    "mode": "v2",
+    "phoneticDistance": 1
+   },
+   "correct": 198,
+   "falseNamed": 13,
+   "negativeFalse": 20,
+   "falseTotal": 33,
+   "recovered": 33,
+   "broken": 0,
+   "changed": 39,
+   "discordantCorrectness": 33,
+   "closeN": 205,
+   "closeCorrect": 135,
+   "closeRecall": 0.6585365853658537,
+   "negativeRate": 0.3333333333333333,
+   "negativeUpper95": 0.4464656444652259,
+   "negativeN": 60,
+   "eligible": false
+  },
+  {
+   "config": {
+    "mode": "v3",
+    "threshold": 0.25,
+    "phoneticDistance": 1,
+    "shortNameLength": 6
+   },
+   "correct": 200,
+   "falseNamed": 13,
+   "negativeFalse": 19,
+   "falseTotal": 32,
+   "recovered": 35,
+   "broken": 0,
+   "changed": 41,
+   "discordantCorrectness": 35,
+   "closeN": 205,
+   "closeCorrect": 136,
+   "closeRecall": 0.6634146341463415,
+   "negativeRate": 0.31666666666666665,
+   "negativeUpper95": 0.4291704085984597,
+   "negativeN": 60,
+   "eligible": false
+  }
+ ],
+ "grid": [
+  {
+   "config": {
+    "mode": "v0"
+   },
+   "correct": 165,
+   "falseNamed": 7,
+   "negativeFalse": 16,
+   "falseTotal": 23,
+   "recovered": 0,
+   "broken": 0,
+   "changed": 0,
+   "discordantCorrectness": 0,
+   "closeN": 205,
+   "closeCorrect": 121,
+   "closeRecall": 0.5902439024390244,
+   "negativeRate": 0.26666666666666666,
+   "negativeUpper95": 0.3764288673574653,
+   "negativeN": 60
+  },
+  {
+   "config": {
+    "mode": "v1",
+    "threshold": 0.1
+   },
+   "correct": 169,
+   "falseNamed": 7,
+   "negativeFalse": 20,
+   "falseTotal": 27,
+   "recovered": 4,
+   "broken": 0,
+   "changed": 4,
+   "discordantCorrectness": 4,
+   "closeN": 205,
+   "closeCorrect": 125,
+   "closeRecall": 0.6097560975609756,
+   "negativeRate": 0.3333333333333333,
+   "negativeUpper95": 0.4464656444652259,
+   "negativeN": 60
+  },
+  {
+   "config": {
+    "mode": "v1",
+    "threshold": 0.15
+   },
+   "correct": 175,
+   "falseNamed": 7,
+   "negativeFalse": 19,
+   "falseTotal": 26,
+   "recovered": 10,
+   "broken": 0,
+   "changed": 10,
+   "discordantCorrectness": 10,
+   "closeN": 205,
+   "closeCorrect": 131,
+   "closeRecall": 0.6390243902439025,
+   "negativeRate": 0.31666666666666665,
+   "negativeUpper95": 0.4291704085984597,
+   "negativeN": 60
+  },
+  {
+   "config": {
+    "mode": "v1",
+    "threshold": 0.2
+   },
+   "correct": 185,
+   "falseNamed": 8,
+   "negativeFalse": 19,
+   "falseTotal": 27,
+   "recovered": 20,
+   "broken": 0,
+   "changed": 21,
+   "discordantCorrectness": 20,
+   "closeN": 205,
+   "closeCorrect": 141,
+   "closeRecall": 0.6878048780487804,
+   "negativeRate": 0.31666666666666665,
+   "negativeUpper95": 0.4291704085984597,
+   "negativeN": 60
+  },
+  {
+   "config": {
+    "mode": "v1",
+    "threshold": 0.25
+   },
+   "correct": 184,
+   "falseNamed": 9,
+   "negativeFalse": 20,
+   "falseTotal": 29,
+   "recovered": 19,
+   "broken": 0,
+   "changed": 21,
+   "discordantCorrectness": 19,
+   "closeN": 205,
+   "closeCorrect": 137,
+   "closeRecall": 0.6682926829268293,
+   "negativeRate": 0.3333333333333333,
+   "negativeUpper95": 0.4464656444652259,
+   "negativeN": 60
+  },
+  {
+   "config": {
+    "mode": "v1",
+    "threshold": 0.3
+   },
+   "correct": 191,
+   "falseNamed": 10,
+   "negativeFalse": 20,
+   "falseTotal": 30,
+   "recovered": 26,
+   "broken": 0,
+   "changed": 29,
+   "discordantCorrectness": 26,
+   "closeN": 205,
+   "closeCorrect": 138,
+   "closeRecall": 0.6731707317073171,
+   "negativeRate": 0.3333333333333333,
+   "negativeUpper95": 0.4464656444652259,
+   "negativeN": 60
+  },
+  {
+   "config": {
+    "mode": "v1",
+    "threshold": 0.35
+   },
+   "correct": 191,
+   "falseNamed": 18,
+   "negativeFalse": 19,
+   "falseTotal": 37,
+   "recovered": 32,
+   "broken": 6,
+   "changed": 49,
+   "discordantCorrectness": 38,
+   "closeN": 205,
+   "closeCorrect": 132,
+   "closeRecall": 0.6439024390243903,
+   "negativeRate": 0.31666666666666665,
+   "negativeUpper95": 0.4291704085984597,
+   "negativeN": 60
+  },
+  {
+   "config": {
+    "mode": "v2",
+    "phoneticDistance": 0
+   },
+   "correct": 183,
+   "falseNamed": 9,
+   "negativeFalse": 18,
+   "falseTotal": 27,
+   "recovered": 18,
+   "broken": 0,
+   "changed": 20,
+   "discordantCorrectness": 18,
+   "closeN": 205,
+   "closeCorrect": 131,
+   "closeRecall": 0.6390243902439025,
+   "negativeRate": 0.3,
+   "negativeUpper95": 0.4117366366524883,
+   "negativeN": 60
+  },
+  {
+   "config": {
+    "mode": "v2",
+    "phoneticDistance": 1
+   },
+   "correct": 198,
+   "falseNamed": 13,
+   "negativeFalse": 20,
+   "falseTotal": 33,
+   "recovered": 33,
+   "broken": 0,
+   "changed": 39,
+   "discordantCorrectness": 33,
+   "closeN": 205,
+   "closeCorrect": 135,
+   "closeRecall": 0.6585365853658537,
+   "negativeRate": 0.3333333333333333,
+   "negativeUpper95": 0.4464656444652259,
+   "negativeN": 60
+  },
+  {
+   "config": {
+    "mode": "v2",
+    "phoneticDistance": 2
+   },
+   "correct": 197,
+   "falseNamed": 16,
+   "negativeFalse": 16,
+   "falseTotal": 32,
+   "recovered": 36,
+   "broken": 4,
+   "changed": 49,
+   "discordantCorrectness": 40,
+   "closeN": 205,
+   "closeCorrect": 135,
+   "closeRecall": 0.6585365853658537,
+   "negativeRate": 0.26666666666666666,
+   "negativeUpper95": 0.3764288673574653,
+   "negativeN": 60
+  },
+  {
+   "config": {
+    "mode": "v3",
+    "threshold": 0.15,
+    "phoneticDistance": 0,
+    "shortNameLength": 6
+   },
+   "correct": 186,
+   "falseNamed": 9,
+   "negativeFalse": 17,
+   "falseTotal": 26,
+   "recovered": 21,
+   "broken": 0,
+   "changed": 23,
+   "discordantCorrectness": 21,
+   "closeN": 205,
+   "closeCorrect": 134,
+   "closeRecall": 0.6536585365853659,
+   "negativeRate": 0.2833333333333333,
+   "negativeUpper95": 0.3941584314447514,
+   "negativeN": 60
+  },
+  {
+   "config": {
+    "mode": "v3",
+    "threshold": 0.15,
+    "phoneticDistance": 1,
+    "shortNameLength": 6
+   },
+   "correct": 199,
+   "falseNamed": 12,
+   "negativeFalse": 19,
+   "falseTotal": 31,
+   "recovered": 34,
+   "broken": 0,
+   "changed": 39,
+   "discordantCorrectness": 34,
+   "closeN": 205,
+   "closeCorrect": 135,
+   "closeRecall": 0.6585365853658537,
+   "negativeRate": 0.31666666666666665,
+   "negativeUpper95": 0.4291704085984597,
+   "negativeN": 60
+  },
+  {
+   "config": {
+    "mode": "v3",
+    "threshold": 0.25,
+    "phoneticDistance": 0,
+    "shortNameLength": 6
+   },
+   "correct": 191,
+   "falseNamed": 11,
+   "negativeFalse": 18,
+   "falseTotal": 29,
+   "recovered": 26,
+   "broken": 0,
+   "changed": 30,
+   "discordantCorrectness": 26,
+   "closeN": 205,
+   "closeCorrect": 137,
+   "closeRecall": 0.6682926829268293,
+   "negativeRate": 0.3,
+   "negativeUpper95": 0.4117366366524883,
+   "negativeN": 60
+  },
+  {
+   "config": {
+    "mode": "v3",
+    "threshold": 0.25,
+    "phoneticDistance": 1,
+    "shortNameLength": 6
+   },
+   "correct": 200,
+   "falseNamed": 13,
+   "negativeFalse": 19,
+   "falseTotal": 32,
+   "recovered": 35,
+   "broken": 0,
+   "changed": 41,
+   "discordantCorrectness": 35,
+   "closeN": 205,
+   "closeCorrect": 136,
+   "closeRecall": 0.6634146341463415,
+   "negativeRate": 0.31666666666666665,
+   "negativeUpper95": 0.4291704085984597,
+   "negativeN": 60
+  },
+  {
+   "config": {
+    "mode": "v3",
+    "threshold": 0.35,
+    "phoneticDistance": 0,
+    "shortNameLength": 6
+   },
+   "correct": 191,
+   "falseNamed": 20,
+   "negativeFalse": 17,
+   "falseTotal": 37,
+   "recovered": 32,
+   "broken": 6,
+   "changed": 51,
+   "discordantCorrectness": 38,
+   "closeN": 205,
+   "closeCorrect": 132,
+   "closeRecall": 0.6439024390243903,
+   "negativeRate": 0.2833333333333333,
+   "negativeUpper95": 0.3941584314447514,
+   "negativeN": 60
+  },
+  {
+   "config": {
+    "mode": "v3",
+    "threshold": 0.35,
+    "phoneticDistance": 1,
+    "shortNameLength": 6
+   },
+   "correct": 196,
+   "falseNamed": 23,
+   "negativeFalse": 18,
+   "falseTotal": 41,
+   "recovered": 37,
+   "broken": 6,
+   "changed": 59,
+   "discordantCorrectness": 43,
+   "closeN": 205,
+   "closeCorrect": 131,
+   "closeRecall": 0.6390243902439025,
+   "negativeRate": 0.3,
+   "negativeUpper95": 0.4117366366524883,
+   "negativeN": 60
+  }
+ ],
+ "chosen": "v0",
+ "chosen_metrics": {
+  "config": {
+   "mode": "v0"
+  },
+  "correct": 165,
+  "falseNamed": 7,
+  "negativeFalse": 16,
+  "falseTotal": 23,
+  "recovered": 0,
+  "broken": 0,
+  "changed": 0,
+  "discordantCorrectness": 0,
+  "closeN": 205,
+  "closeCorrect": 121,
+  "closeRecall": 0.5902439024390244,
+  "negativeRate": 0.26666666666666666,
+  "negativeUpper95": 0.3764288673574653,
+  "negativeN": 60
+ },
+ "adoptable": false,
+ "decision": "no variant beats the current pipeline within the guardrail"
+}

@@ -4,7 +4,7 @@ import izium from "../../data/gazetteer.izium.json";
 import type { AreaId } from "./areas";
 import type { Category, GazetteerFeature } from "./types";
 import { normalize, tokens } from "./normalize";
-import { matchNames, matcherModeFromEnv, type MatcherLang, type MatcherMode } from "./nameMatcher";
+import { matchNames, matcherContext, matcherModeFromEnv, type MatcherLang, type MatcherMode } from "./nameMatcher";
 
 interface GazetteerFile {
   source: string;
@@ -335,23 +335,52 @@ function inferNameLang(features: GazetteerFeature[]): MatcherLang {
 
 /** All features scored against the query (or the best of several spellings of it), best first. */
 export function searchByName(query: string | string[], features: GazetteerFeature[], opts: SearchOptions = {}): NameMatch[] {
-  const mode = opts.mode ?? matcherModeFromEnv();
+  const ctx = matcherContext();
+  const mode = opts.mode ?? ctx?.mode ?? matcherModeFromEnv();
+  const rawQueries = Array.isArray(query) ? query : [query];
+  const queries = rawQueries.map((q) => canonTokens(q)).filter((q) => q.length);
+  const keys = new Set(queries.map((q) => q.join(" ")));
   if (mode !== "off") {
-    const nameLang = opts.nameLang ?? inferNameLang(features);
-    const lang = opts.lang ?? nameLang;
+    const nameLang = opts.nameLang ?? ctx?.nameLang ?? inferNameLang(features);
+    const lang = opts.lang ?? ctx?.lang ?? nameLang;
     const best = new Map<string, NameMatch>();
-    for (const q of Array.isArray(query) ? query : [query]) {
-      for (const hit of matchNames(q, features, lang, nameLang, mode, opts)) {
+    // The current matcher's score is the floor: a variant may add matches but may never lower one.
+    for (const { feature, names } of indexOf(features)) {
+      let current = 0;
+      let matched = feature.name;
+      let exact = false;
+      for (const n of names) {
+        if (keys.has(n.key) || queries.some((q) => sameName(q, n.toks))) exact = true;
+        for (const q of queries) {
+          const s = scoreTokens(q, n.toks);
+          if (s > current) {
+            current = s;
+            matched = n.raw;
+          }
+        }
+      }
+      if (current > 0) best.set(feature.id, { feature, score: current, matched_name: matched, exact });
+    }
+    for (const q of rawQueries) {
+      for (const hit of matchNames(q, features, lang, nameLang, mode, {
+        threshold: opts.threshold ?? ctx?.threshold,
+        phoneticDistance: opts.phoneticDistance ?? ctx?.phoneticDistance,
+        shortNameLength: opts.shortNameLength ?? ctx?.shortNameLength,
+      })) {
         const current = best.get(hit.feature.id);
-        if (!current || hit.score > current.score) {
+        if (!current) {
           best.set(hit.feature.id, { feature: hit.feature, score: hit.score, matched_name: hit.matched_name, exact: hit.exact });
+          continue;
+        }
+        const score = Math.max(current.score, hit.score);
+        const exact = current.exact || hit.exact;
+        if (score > current.score || (exact && !current.exact)) {
+          best.set(hit.feature.id, { feature: hit.feature, score, matched_name: score === current.score ? current.matched_name : hit.matched_name, exact });
         }
       }
     }
     return [...best.values()].sort((a, b) => b.score - a.score || Number(b.exact) - Number(a.exact));
   }
-  const queries = (Array.isArray(query) ? query : [query]).map((q) => canonTokens(q)).filter((q) => q.length);
-  const keys = new Set(queries.map((q) => q.join(" ")));
   const out: NameMatch[] = [];
   for (const { feature, names } of indexOf(features)) {
     let best = 0;
