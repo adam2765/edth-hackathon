@@ -1,0 +1,819 @@
+{
+ "at": "2026-12-03T17:15:11.222Z",
+ "note": "name cut from the template text and passed to the real resolver as a minimal position intent (relation at, no category); no LLM",
+ "n": 60,
+ "summary": [
+  {
+   "type": "close",
+   "n": 20,
+   "resolved": 16,
+   "ambiguous": 0,
+   "unresolved": 4,
+   "resolved_names": [
+    {
+     "id": "neg-dev-0",
+     "name": "Chapelle Sainte-Bernadetta",
+     "placed": "Chapelle Sainte-Bernadette"
+    },
+    {
+     "id": "neg-dev-1",
+     "name": "Храм Ієрусалимської ікони Божої матерa",
+     "placed": "Храм Ієрусалимської ікони Божої матері"
+    },
+    {
+     "id": "neg-dev-4",
+     "name": "Університеa",
+     "placed": "Університет"
+    },
+    {
+     "id": "neg-dev-5",
+     "name": "ФЛП Любенко А.Вa",
+     "placed": "ФЛП Любенко А.В."
+    },
+    {
+     "id": "neg-dev-6",
+     "name": "Jardin Lebour-Araga",
+     "placed": "Jardin Lebour-Arago"
+    },
+    {
+     "id": "neg-dev-7",
+     "name": "Пішохідний місa",
+     "placed": "Пішохідний міст"
+    },
+    {
+     "id": "neg-dev-8",
+     "name": "Ізюмська районна державна адміністраціa",
+     "placed": "Ізюмська районна державна адміністрація"
+    },
+    {
+     "id": "neg-dev-9",
+     "name": "Porte de Montempoivra",
+     "placed": "Porte de Montempoivre"
+    },
+    {
+     "id": "neg-dev-10",
+     "name": "\"Аптека Вашей семьиa",
+     "placed": "\"Аптека Вашей семьи\""
+    },
+    {
+     "id": "neg-dev-11",
+     "name": "Татнафтa",
+     "placed": "Татнафта"
+    },
+    {
+     "id": "neg-dev-12",
+     "name": "Crèche municipale Miriam Makebo",
+     "placed": "Crèche municipale Miriam Makeba"
+    },
+    {
+     "id": "neg-dev-13",
+     "name": "Експреa",
+     "placed": "Експрес"
+    },
+    {
+     "id": "neg-dev-14",
+     "name": "Професійний ліцеa",
+     "placed": "Професійний ліцей"
+    },
+    {
+     "id": "neg-dev-15",
+     "name": "École primaire Marcelin Bertheloa",
+     "placed": "École primaire Marcelin Berthelot"
+    },
+    {
+     "id": "neg-dev-16",
+     "name": "Сквер ім. Миколи Макаренкa",
+     "placed": "Сквер ім. Миколи Макаренка"
+    },
+    {
+     "id": "neg-dev-18",
+     "name": "École Supérieure de Conduite de Travaua",
+     "placed": "École Supérieure de Conduite de Travaux"
+    }
+   ]
+  },
+  {
+   "type": "invented",
+   "n": 20,
+   "resolved": 0,
+   "ambiguous": 0,
+   "unresolved": 20,
+   "resolved_names": []
+  },
+  {
+   "type": "ambiguous",
+   "n": 20,
+   "resolved": 0,
+   "ambiguous": 20,
+   "unresolved": 0,
+   "resolved_names": []
+  }
+ ],
+ "rows": [
+  {
+   "id": "neg-dev-0",
+   "type": "close",
+   "lang": "en",
+   "text": "I'm at Chapelle Sainte-Bernadetta.",
+   "name": "Chapelle Sainte-Bernadetta",
+   "status": "resolved",
+   "placed": "Chapelle Sainte-Bernadette",
+   "candidates": [
+    "way/1056814460"
+   ]
+  },
+  {
+   "id": "neg-dev-1",
+   "type": "close",
+   "lang": "uk",
+   "text": "Я перед Храм Ієрусалимської ікони Божої матерa.",
+   "name": "Храм Ієрусалимської ікони Божої матерa",
+   "status": "resolved",
+   "placed": "Храм Ієрусалимської ікони Божої матері",
+   "candidates": [
+    "node/3343391171"
+   ]
+  },
+  {
+   "id": "neg-dev-2",
+   "type": "close",
+   "lang": "uk",
+   "text": "Я біля МРЕa.",
+   "name": "МРЕa",
+   "status": "unresolved",
+   "placed": null,
+   "candidates": []
+  },
+  {
+   "id": "neg-dev-3",
+   "type": "close",
+   "lang": "fr",
+   "text": "Je suis à Avio.",
+   "name": "Avio",
+   "status": "unresolved",
+   "placed": null,
+   "candidates": []
+  },
+  {
+   "id": "neg-dev-4",
+   "type": "close",
+   "lang": "uk",
+   "text": "Я перед Університеa.",
+   "name": "Університеa",
+   "status": "resolved",
+   "placed": "Університет",
+   "candidates": [
+    "node/3806362030"
+   ]
+  },
+  {
+   "id": "neg-dev-5",
+   "type": "close",
+   "lang": "uk",
+   "text": "Я біля ФЛП Любенко А.Вa.",
+   "name": "ФЛП Любенко А.Вa",
+   "status": "resolved",
+   "placed": "ФЛП Любенко А.В.",
+   "candidates": [
+    "node/868596887"
+   ]
+  },
+  {
+   "id": "neg-dev-6",
+   "type": "close",
+   "lang": "en",
+   "text": "I'm at Jardin Lebour-Araga.",
+   "name": "Jardin Lebour-Araga",
+   "status": "resolved",
+   "placed": "Jardin Lebour-Arago",
+   "candidates": [
+    "way/185624483"
+   ]
+  },
+  {
+   "id": "neg-dev-7",
+   "type": "close",
+   "lang": "uk",
+   "text": "Я перед Пішохідний місa.",
+   "name": "Пішохідний місa",
+   "status": "resolved",
+   "placed": "Пішохідний міст",
+   "candidates": [
+    "node/6566099610"
+   ]
+  },
+  {
+   "id": "neg-dev-8",
+   "type": "close",
+   "lang": "uk",
+   "text": "Я біля Ізюмська районна державна адміністраціa.",
+   "name": "Ізюмська районна державна адміністраціa",
+   "status": "resolved",
+   "placed": "Ізюмська районна державна адміністрація",
+   "candidates": [
+    "way/228138209"
+   ]
+  },
+  {
+   "id": "neg-dev-9",
+   "type": "close",
+   "lang": "fr",
+   "text": "Je suis à Porte de Montempoivra.",
+   "name": "Porte de Montempoivra",
+   "status": "resolved",
+   "placed": "Porte de Montempoivre",
+   "candidates": [
+    "node/2044485368"
+   ]
+  },
+  {
+   "id": "neg-dev-10",
+   "type": "close",
+   "lang": "uk",
+   "text": "Я перед \"Аптека Вашей семьиa.",
+   "name": "\"Аптека Вашей семьиa",
+   "status": "resolved",
+   "placed": "\"Аптека Вашей семьи\"",
+   "candidates": [
+    "node/6950874478"
+   ]
+  },
+  {
+   "id": "neg-dev-11",
+   "type": "close",
+   "lang": "uk",
+   "text": "Я біля Татнафтa.",
+   "name": "Татнафтa",
+   "status": "resolved",
+   "placed": "Татнафта",
+   "candidates": [
+    "way/303670011"
+   ]
+  },
+  {
+   "id": "neg-dev-12",
+   "type": "close",
+   "lang": "en",
+   "text": "I'm at Crèche municipale Miriam Makebo.",
+   "name": "Crèche municipale Miriam Makebo",
+   "status": "resolved",
+   "placed": "Crèche municipale Miriam Makeba",
+   "candidates": [
+    "node/1793946967"
+   ]
+  },
+  {
+   "id": "neg-dev-13",
+   "type": "close",
+   "lang": "uk",
+   "text": "Я перед Експреa.",
+   "name": "Експреa",
+   "status": "resolved",
+   "placed": "Експрес",
+   "candidates": [
+    "node/775540411"
+   ]
+  },
+  {
+   "id": "neg-dev-14",
+   "type": "close",
+   "lang": "uk",
+   "text": "Я біля Професійний ліцеa.",
+   "name": "Професійний ліцеa",
+   "status": "resolved",
+   "placed": "Професійний ліцей",
+   "candidates": [
+    "way/446672433"
+   ]
+  },
+  {
+   "id": "neg-dev-15",
+   "type": "close",
+   "lang": "fr",
+   "text": "Je suis à École primaire Marcelin Bertheloa.",
+   "name": "École primaire Marcelin Bertheloa",
+   "status": "resolved",
+   "placed": "École primaire Marcelin Berthelot",
+   "candidates": [
+    "node/2405770157"
+   ]
+  },
+  {
+   "id": "neg-dev-16",
+   "type": "close",
+   "lang": "uk",
+   "text": "Я перед Сквер ім. Миколи Макаренкa.",
+   "name": "Сквер ім. Миколи Макаренкa",
+   "status": "resolved",
+   "placed": "Сквер ім. Миколи Макаренка",
+   "candidates": [
+    "way/27830513"
+   ]
+  },
+  {
+   "id": "neg-dev-17",
+   "type": "close",
+   "lang": "uk",
+   "text": "Я біля Гирмаш Н.Яa.",
+   "name": "Гирмаш Н.Яa",
+   "status": "unresolved",
+   "placed": null,
+   "candidates": []
+  },
+  {
+   "id": "neg-dev-18",
+   "type": "close",
+   "lang": "en",
+   "text": "I'm at École Supérieure de Conduite de Travaua.",
+   "name": "École Supérieure de Conduite de Travaua",
+   "status": "resolved",
+   "placed": "École Supérieure de Conduite de Travaux",
+   "candidates": [
+    "node/6414811324"
+   ]
+  },
+  {
+   "id": "neg-dev-19",
+   "type": "close",
+   "lang": "uk",
+   "text": "Я перед Здорова сім'a.",
+   "name": "Здорова сім'a",
+   "status": "unresolved",
+   "placed": null,
+   "candidates": []
+  },
+  {
+   "id": "neg-dev-20",
+   "type": "invented",
+   "lang": "uk",
+   "text": "Я біля Vardelune.",
+   "name": "Vardelune",
+   "status": "unresolved",
+   "placed": null,
+   "candidates": []
+  },
+  {
+   "id": "neg-dev-21",
+   "type": "invented",
+   "lang": "fr",
+   "text": "Je suis à Mirovsk.",
+   "name": "Mirovsk",
+   "status": "unresolved",
+   "placed": null,
+   "candidates": []
+  },
+  {
+   "id": "neg-dev-22",
+   "type": "invented",
+   "lang": "uk",
+   "text": "Я перед Zaltara.",
+   "name": "Zaltara",
+   "status": "unresolved",
+   "placed": null,
+   "candidates": []
+  },
+  {
+   "id": "neg-dev-23",
+   "type": "invented",
+   "lang": "uk",
+   "text": "Я біля Brenoria.",
+   "name": "Brenoria",
+   "status": "unresolved",
+   "placed": null,
+   "candidates": []
+  },
+  {
+   "id": "neg-dev-24",
+   "type": "invented",
+   "lang": "en",
+   "text": "I'm at Kelmira.",
+   "name": "Kelmira",
+   "status": "unresolved",
+   "placed": null,
+   "candidates": []
+  },
+  {
+   "id": "neg-dev-25",
+   "type": "invented",
+   "lang": "uk",
+   "text": "Я перед Ostravia.",
+   "name": "Ostravia",
+   "status": "unresolved",
+   "placed": null,
+   "candidates": []
+  },
+  {
+   "id": "neg-dev-26",
+   "type": "invented",
+   "lang": "uk",
+   "text": "Я біля Peltara.",
+   "name": "Peltara",
+   "status": "unresolved",
+   "placed": null,
+   "candidates": []
+  },
+  {
+   "id": "neg-dev-27",
+   "type": "invented",
+   "lang": "fr",
+   "text": "Je suis à Yurivsk.",
+   "name": "Yurivsk",
+   "status": "unresolved",
+   "placed": null,
+   "candidates": []
+  },
+  {
+   "id": "neg-dev-28",
+   "type": "invented",
+   "lang": "uk",
+   "text": "Я перед Dalmira.",
+   "name": "Dalmira",
+   "status": "unresolved",
+   "placed": null,
+   "candidates": []
+  },
+  {
+   "id": "neg-dev-29",
+   "type": "invented",
+   "lang": "uk",
+   "text": "Я біля Nerivka.",
+   "name": "Nerivka",
+   "status": "unresolved",
+   "placed": null,
+   "candidates": []
+  },
+  {
+   "id": "neg-dev-30",
+   "type": "invented",
+   "lang": "en",
+   "text": "I'm at Solmara.",
+   "name": "Solmara",
+   "status": "unresolved",
+   "placed": null,
+   "candidates": []
+  },
+  {
+   "id": "neg-dev-31",
+   "type": "invented",
+   "lang": "uk",
+   "text": "Я перед Tarnivsk.",
+   "name": "Tarnivsk",
+   "status": "unresolved",
+   "placed": null,
+   "candidates": []
+  },
+  {
+   "id": "neg-dev-32",
+   "type": "invented",
+   "lang": "uk",
+   "text": "Я біля Velmira.",
+   "name": "Velmira",
+   "status": "unresolved",
+   "placed": null,
+   "candidates": []
+  },
+  {
+   "id": "neg-dev-33",
+   "type": "invented",
+   "lang": "fr",
+   "text": "Je suis à Krasnovka.",
+   "name": "Krasnovka",
+   "status": "unresolved",
+   "placed": null,
+   "candidates": []
+  },
+  {
+   "id": "neg-dev-34",
+   "type": "invented",
+   "lang": "uk",
+   "text": "Я перед Berezan.",
+   "name": "Berezan",
+   "status": "unresolved",
+   "placed": null,
+   "candidates": []
+  },
+  {
+   "id": "neg-dev-35",
+   "type": "invented",
+   "lang": "uk",
+   "text": "Я біля Lypivka.",
+   "name": "Lypivka",
+   "status": "unresolved",
+   "placed": null,
+   "candidates": []
+  },
+  {
+   "id": "neg-dev-36",
+   "type": "invented",
+   "lang": "en",
+   "text": "I'm at Morozhne.",
+   "name": "Morozhne",
+   "status": "unresolved",
+   "placed": null,
+   "candidates": []
+  },
+  {
+   "id": "neg-dev-37",
+   "type": "invented",
+   "lang": "uk",
+   "text": "Я перед Sarnivka.",
+   "name": "Sarnivka",
+   "status": "unresolved",
+   "placed": null,
+   "candidates": []
+  },
+  {
+   "id": "neg-dev-38",
+   "type": "invented",
+   "lang": "uk",
+   "text": "Я біля Tulchyn.",
+   "name": "Tulchyn",
+   "status": "unresolved",
+   "placed": null,
+   "candidates": []
+  },
+  {
+   "id": "neg-dev-39",
+   "type": "invented",
+   "lang": "fr",
+   "text": "Je suis à Zborivka.",
+   "name": "Zborivka",
+   "status": "unresolved",
+   "placed": null,
+   "candidates": []
+  },
+  {
+   "id": "neg-dev-40",
+   "type": "ambiguous",
+   "lang": "uk",
+   "text": "Я перед церкви.",
+   "name": "церкви",
+   "status": "ambiguous",
+   "placed": null,
+   "candidates": [
+    "node/5236160199",
+    "node/13342814979",
+    "way/27830495"
+   ]
+  },
+  {
+   "id": "neg-dev-41",
+   "type": "ambiguous",
+   "lang": "uk",
+   "text": "Я біля церкви.",
+   "name": "церкви",
+   "status": "ambiguous",
+   "placed": null,
+   "candidates": [
+    "way/303690440",
+    "way/303604833"
+   ]
+  },
+  {
+   "id": "neg-dev-42",
+   "type": "ambiguous",
+   "lang": "en",
+   "text": "I'm at the church.",
+   "name": "the church",
+   "status": "ambiguous",
+   "placed": null,
+   "candidates": [
+    "way/83814063",
+    "way/83819785",
+    "way/83819099"
+   ]
+  },
+  {
+   "id": "neg-dev-43",
+   "type": "ambiguous",
+   "lang": "uk",
+   "text": "Я перед церкви.",
+   "name": "церкви",
+   "status": "ambiguous",
+   "placed": null,
+   "candidates": [
+    "node/5236160199",
+    "node/13342814979",
+    "way/27830495"
+   ]
+  },
+  {
+   "id": "neg-dev-44",
+   "type": "ambiguous",
+   "lang": "uk",
+   "text": "Я біля церкви.",
+   "name": "церкви",
+   "status": "ambiguous",
+   "placed": null,
+   "candidates": [
+    "way/303690440",
+    "way/303604833"
+   ]
+  },
+  {
+   "id": "neg-dev-45",
+   "type": "ambiguous",
+   "lang": "fr",
+   "text": "Je suis à l'église.",
+   "name": "l'église",
+   "status": "ambiguous",
+   "placed": null,
+   "candidates": [
+    "way/83814063",
+    "way/83819785",
+    "way/83819099"
+   ]
+  },
+  {
+   "id": "neg-dev-46",
+   "type": "ambiguous",
+   "lang": "uk",
+   "text": "Я перед церкви.",
+   "name": "церкви",
+   "status": "ambiguous",
+   "placed": null,
+   "candidates": [
+    "node/5236160199",
+    "node/13342814979",
+    "way/27830495"
+   ]
+  },
+  {
+   "id": "neg-dev-47",
+   "type": "ambiguous",
+   "lang": "uk",
+   "text": "Я біля церкви.",
+   "name": "церкви",
+   "status": "ambiguous",
+   "placed": null,
+   "candidates": [
+    "way/303690440",
+    "way/303604833"
+   ]
+  },
+  {
+   "id": "neg-dev-48",
+   "type": "ambiguous",
+   "lang": "en",
+   "text": "I'm at the church.",
+   "name": "the church",
+   "status": "ambiguous",
+   "placed": null,
+   "candidates": [
+    "way/83814063",
+    "way/83819785",
+    "way/83819099"
+   ]
+  },
+  {
+   "id": "neg-dev-49",
+   "type": "ambiguous",
+   "lang": "uk",
+   "text": "Я перед церкви.",
+   "name": "церкви",
+   "status": "ambiguous",
+   "placed": null,
+   "candidates": [
+    "node/5236160199",
+    "node/13342814979",
+    "way/27830495"
+   ]
+  },
+  {
+   "id": "neg-dev-50",
+   "type": "ambiguous",
+   "lang": "uk",
+   "text": "Я біля церкви.",
+   "name": "церкви",
+   "status": "ambiguous",
+   "placed": null,
+   "candidates": [
+    "way/303690440",
+    "way/303604833"
+   ]
+  },
+  {
+   "id": "neg-dev-51",
+   "type": "ambiguous",
+   "lang": "fr",
+   "text": "Je suis à l'église.",
+   "name": "l'église",
+   "status": "ambiguous",
+   "placed": null,
+   "candidates": [
+    "way/83814063",
+    "way/83819785",
+    "way/83819099"
+   ]
+  },
+  {
+   "id": "neg-dev-52",
+   "type": "ambiguous",
+   "lang": "uk",
+   "text": "Я перед церкви.",
+   "name": "церкви",
+   "status": "ambiguous",
+   "placed": null,
+   "candidates": [
+    "node/5236160199",
+    "node/13342814979",
+    "way/27830495"
+   ]
+  },
+  {
+   "id": "neg-dev-53",
+   "type": "ambiguous",
+   "lang": "uk",
+   "text": "Я біля церкви.",
+   "name": "церкви",
+   "status": "ambiguous",
+   "placed": null,
+   "candidates": [
+    "way/303690440",
+    "way/303604833"
+   ]
+  },
+  {
+   "id": "neg-dev-54",
+   "type": "ambiguous",
+   "lang": "en",
+   "text": "I'm at the church.",
+   "name": "the church",
+   "status": "ambiguous",
+   "placed": null,
+   "candidates": [
+    "way/83814063",
+    "way/83819785",
+    "way/83819099"
+   ]
+  },
+  {
+   "id": "neg-dev-55",
+   "type": "ambiguous",
+   "lang": "uk",
+   "text": "Я перед церкви.",
+   "name": "церкви",
+   "status": "ambiguous",
+   "placed": null,
+   "candidates": [
+    "node/5236160199",
+    "node/13342814979",
+    "way/27830495"
+   ]
+  },
+  {
+   "id": "neg-dev-56",
+   "type": "ambiguous",
+   "lang": "uk",
+   "text": "Я біля церкви.",
+   "name": "церкви",
+   "status": "ambiguous",
+   "placed": null,
+   "candidates": [
+    "way/303690440",
+    "way/303604833"
+   ]
+  },
+  {
+   "id": "neg-dev-57",
+   "type": "ambiguous",
+   "lang": "fr",
+   "text": "Je suis à l'église.",
+   "name": "l'église",
+   "status": "ambiguous",
+   "placed": null,
+   "candidates": [
+    "way/83814063",
+    "way/83819785",
+    "way/83819099"
+   ]
+  },
+  {
+   "id": "neg-dev-58",
+   "type": "ambiguous",
+   "lang": "uk",
+   "text": "Я перед церкви.",
+   "name": "церкви",
+   "status": "ambiguous",
+   "placed": null,
+   "candidates": [
+    "node/5236160199",
+    "node/13342814979",
+    "way/27830495"
+   ]
+  },
+  {
+   "id": "neg-dev-59",
+   "type": "ambiguous",
+   "lang": "uk",
+   "text": "Я біля церкви.",
+   "name": "церкви",
+   "status": "ambiguous",
+   "placed": null,
+   "candidates": [
+    "way/303690440",
+    "way/303604833"
+   ]
+  }
+ ]
+}

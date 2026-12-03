@@ -291,3 +291,9 @@ the highest line present at that moment. This table is the reminder, not a decis
   - V3 threshold 0.25 + key 1: 200, 13, 19/60 (31.7%, upper 42.9%), total 32, recovered 35, broken 0, close 136/205 = 66.3%.
 - Choice rule: V1, V2 and V3 exceed the baseline false total (30, 33, 32 against 23); V0 is eligible but identical to the current pipeline. No variant is retained.
 - Power with the real-resolver discordance over 360 named rows (the 4 empty rows are ties): V1 net +7.2 points, discordance 7.2%, MDE 9.7 at 60 places, 11.1 at 46 clips, 11.9 at 40 places; V2 +9.2, 11.0/12.5/13.4; V3 +9.7, 11.3/12.9/13.8. Every observed gain is below the MDE; (b2) remains not worth the expense. `improve-dev-2026-12-01-20-27-06-matcher-resolver-power.json`.
+
+## 2026-12-03, verification 3: the 16 baseline negative false matches are all close names
+
+- The 60 DEV negatives, through the real resolver with the current matcher (name cut from the template, minimal position intent, no LLM): close names 20, 16 resolved to a gazetteer place (false matches), 4 unresolved; invented names 20, 0 resolved, 20 unresolved; ambiguous names 20, 0 resolved, 20 ambiguous (the app asks).
+- All 16 baseline false matches are one-letter variants of a known name: Chapelle Sainte-Bernadetta -> Sainte-Bernadette, Jardin Lebour-Araga -> Arago, Університеa -> Університет, Porte de Montempoivra -> Montempoivre, Crèche Miriam Makebo -> Makeba, etc. The invented and ambiguous negatives are safe.
+- This is why V1, V2 and V3 add false matches on the close negatives when they lower the threshold, and why they fail the guardrail. Details: `improve-dev-2026-12-01-20-27-06-negatives-dev.json`.
