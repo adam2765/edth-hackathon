@@ -272,3 +272,9 @@ the highest line present at that moment. This table is the reminder, not a decis
 
 - Five of the seven confident false placements on the expanded DEV corpus are partial name matches to a different gazetteer place: Porte de Montreuil instead of Ibis Paris Porte de Montreuil (2 runs), Rue Raspail instead of Raspail - République, Avenue Alphand instead of Île Sud, and Центр instead of Центральна. The sixth is a relative-position report (i8); the seventh is a substitution, "Клов" for "Гала".
 - Added this list to `evals/radio-synthesis.md` as a limit of the current resolver's name matching: a contained name can win before the full name, and the qualifier that tells two places apart is not required. This is not only an STT problem.
+
+## 2026-12-03, verification 1: the matcher simulation is invalid
+
+- On the 305 named DEV rows that carry a name query, the simulation (searchByName + GOOD_SCORE + SCORE_MARGIN) agrees with the recorded pipeline outcome on 223/305 rows by category (73.1%) and 227/305 by correctness (74.4%). The threshold was 95%, so the simulation is invalid. The 55 named rows without a name query are ties.
+- Replaced by the real resolver (`resolveReport`) on the stored intents, with the recorded mission state reconstructed: track list 1-4 for `vincennes-tracks`, BRAVO 2's last position at the Mairie for t5/t9, and a lastPosition update after each resolved report. The replay agrees with the recorded pipeline on 356/356 rows by category and by status (100%). The 4 rows with an empty transcript have no extracted intent and are ties. See `scripts/eval-matcher-resolver.ts` and `improve-dev-2026-12-01-20-27-06-matcher-resolver.json`.
+- For the negatives, the name is cut from the template text and passed as `landmark_name`/`landmark_text` in a minimal position intent (relation at, no category) to the real resolver; no LLM extraction is used.

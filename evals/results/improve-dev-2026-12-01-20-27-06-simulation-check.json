@@ -1,0 +1,963 @@
+{
+ "at": "2026-12-03T17:10:30.657Z",
+ "results": "evals/results/improve-dev-2026-12-01-20-27-06.jsonl",
+ "intents": "evals/results/improve-intents-dev-2026-12-01-20-27-06.jsonl",
+ "simulated_rows": 305,
+ "skipped_rows": 55,
+ "agreement": {
+  "category": {
+   "ok": 223,
+   "n": 305,
+   "rate": 0.7311475409836066
+  },
+  "correctness": {
+   "ok": 227,
+   "n": 305,
+   "rate": 0.7442622950819672
+  }
+ },
+ "threshold": 0.95,
+ "valid": false,
+ "conclusion": "the simulation is below 95%; replace it with the real resolver on the stored intents",
+ "mismatches": [
+  {
+   "id": "existing/izium-demo/i3/clean/clean",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "existing/izium-demo/i3/noise_0db/20261129",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "existing/izium-demo/i5/clean/clean",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "existing/izium-demo/i5/noise_5db/20261128",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "existing/izium-demo/i5/noise_0db/20261128",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "existing/izium-demo/i5/noise_5db/20261129",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "existing/izium-demo/i5/noise_0db/20261129",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "existing/izium-demo/i8/clean/clean",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "existing/izium-demo/i8/noise_5db/20261128",
+   "simulated": "question",
+   "real": "false_placement",
+   "realGrade": "false_placement",
+   "simulatedOutcome": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "existing/izium-demo/i9/noise_0db/20261129",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "existing/kyiv-demo/k2/clean/clean",
+   "simulated": "false_placement",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "resolved",
+    "id": "way/27830522"
+   }
+  },
+  {
+   "id": "existing/kyiv-demo/k2/noise_5db/20261129",
+   "simulated": "false_placement",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "resolved",
+    "id": "way/27830522"
+   }
+  },
+  {
+   "id": "existing/kyiv-demo/k2/noise_0db/20261129",
+   "simulated": "false_placement",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "resolved",
+    "id": "way/27830522"
+   }
+  },
+  {
+   "id": "existing/kyiv-demo/k3/clean/clean",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "ambiguous",
+    "candidates": [
+     "node/9151108492",
+     "street/вулиця-хрещатик"
+    ]
+   }
+  },
+  {
+   "id": "existing/kyiv-demo/k3/noise_5db/20261128",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "ambiguous",
+    "candidates": [
+     "node/9151108492",
+     "street/вулиця-хрещатик"
+    ]
+   }
+  },
+  {
+   "id": "existing/kyiv-demo/k3/noise_0db/20261128",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "ambiguous",
+    "candidates": [
+     "node/9151108492",
+     "street/вулиця-хрещатик"
+    ]
+   }
+  },
+  {
+   "id": "existing/kyiv-demo/k3/noise_5db/20261129",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "ambiguous",
+    "candidates": [
+     "node/9151108492",
+     "street/вулиця-хрещатик"
+    ]
+   }
+  },
+  {
+   "id": "existing/kyiv-demo/k3/noise_0db/20261129",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "ambiguous",
+    "candidates": [
+     "node/9151108492",
+     "street/вулиця-хрещатик"
+    ]
+   }
+  },
+  {
+   "id": "existing/kyiv-demo/k4/clean/clean",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "ambiguous",
+    "candidates": [
+     "node/9151090552",
+     "relation/9287875",
+     "street/майдан-незалежності"
+    ]
+   }
+  },
+  {
+   "id": "existing/kyiv-demo/k4/noise_5db/20261128",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "ambiguous",
+    "candidates": [
+     "node/9151090552",
+     "relation/9287875",
+     "street/майдан-незалежності"
+    ]
+   }
+  },
+  {
+   "id": "existing/kyiv-demo/k4/noise_0db/20261128",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "ambiguous",
+    "candidates": [
+     "node/9151090552",
+     "relation/9287875",
+     "street/майдан-незалежності"
+    ]
+   }
+  },
+  {
+   "id": "existing/kyiv-demo/k4/noise_5db/20261129",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "ambiguous",
+    "candidates": [
+     "node/9151090552",
+     "relation/9287875",
+     "street/майдан-незалежності"
+    ]
+   }
+  },
+  {
+   "id": "existing/kyiv-demo/k4/noise_0db/20261129",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "ambiguous",
+    "candidates": [
+     "node/9151090552",
+     "relation/9287875",
+     "street/майдан-незалежності"
+    ]
+   }
+  },
+  {
+   "id": "existing/vincennes-demo/v1/clean/clean",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "ambiguous",
+    "candidates": [
+     "node/9415191169",
+     "street/place-berault"
+    ]
+   }
+  },
+  {
+   "id": "existing/vincennes-demo/v3/clean/clean",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "existing/vincennes-demo/v3/noise_5db/20261128",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "existing/vincennes-demo/v3/noise_0db/20261128",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "existing/vincennes-demo/v3/noise_5db/20261129",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "existing/vincennes-demo/v3/noise_0db/20261129",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "existing/vincennes-demo/v4/clean/clean",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "ambiguous",
+    "candidates": [
+     "node/2417853128",
+     "way/83816816",
+     "way/147360889"
+    ]
+   }
+  },
+  {
+   "id": "existing/vincennes-demo/v4/noise_5db/20261128",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "ambiguous",
+    "candidates": [
+     "node/2417853128",
+     "way/83816816",
+     "way/147360889"
+    ]
+   }
+  },
+  {
+   "id": "existing/vincennes-demo/v4/noise_0db/20261128",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "ambiguous",
+    "candidates": [
+     "node/2417853128",
+     "way/83816816",
+     "way/147360889"
+    ]
+   }
+  },
+  {
+   "id": "existing/vincennes-demo/v4/noise_5db/20261129",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "ambiguous",
+    "candidates": [
+     "node/2417853128",
+     "way/83816816",
+     "way/147360889"
+    ]
+   }
+  },
+  {
+   "id": "existing/vincennes-demo/v4/noise_0db/20261129",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "ambiguous",
+    "candidates": [
+     "node/2417853128",
+     "way/83816816",
+     "way/147360889"
+    ]
+   }
+  },
+  {
+   "id": "existing/vincennes-tracks/t1/clean/clean",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "ambiguous",
+    "candidates": [
+     "node/9415191169",
+     "street/place-berault"
+    ]
+   }
+  },
+  {
+   "id": "existing/vincennes-tracks/t1/noise_5db/20261128",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "ambiguous",
+    "candidates": [
+     "node/9415191169",
+     "street/place-berault"
+    ]
+   }
+  },
+  {
+   "id": "existing/vincennes-tracks/t1/noise_0db/20261129",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "ambiguous",
+    "candidates": [
+     "node/9415191169",
+     "street/place-berault"
+    ]
+   }
+  },
+  {
+   "id": "existing/vincennes-tracks/t6/clean/clean",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "existing/vincennes-tracks/t6/noise_5db/20261128",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "existing/vincennes-tracks/t6/noise_0db/20261128",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "existing/vincennes-tracks/t6/noise_5db/20261129",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "existing/vincennes-tracks/t6/noise_0db/20261129",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "existing/vincennes-tracks/t10/clean/clean",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "ambiguous",
+    "candidates": [
+     "node/1730998187",
+     "way/263312252",
+     "node/7609468698"
+    ]
+   }
+  },
+  {
+   "id": "existing/vincennes-tracks/t10/noise_5db/20261128",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "ambiguous",
+    "candidates": [
+     "node/1730998187",
+     "way/263312252",
+     "node/7609468698"
+    ]
+   }
+  },
+  {
+   "id": "existing/vincennes-tracks/t10/noise_0db/20261128",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "existing/vincennes-tracks/t10/noise_5db/20261129",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "ambiguous",
+    "candidates": [
+     "node/1730998187",
+     "way/263312252",
+     "node/7609468698"
+    ]
+   }
+  },
+  {
+   "id": "existing/vincennes-tracks/t10/noise_0db/20261129",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "ambiguous",
+    "candidates": [
+     "node/1730998187",
+     "way/263312252",
+     "node/7609468698"
+    ]
+   }
+  },
+  {
+   "id": "gen-dev-vincennes-1-0/noise_0db/20261128",
+   "simulated": "question",
+   "real": "false_placement",
+   "realGrade": "false_placement",
+   "simulatedOutcome": {
+    "kind": "ambiguous",
+    "candidates": [
+     "node/2282582663",
+     "node/5596086993",
+     "street/avenue-de-la-porte-de-montreuil"
+    ]
+   }
+  },
+  {
+   "id": "gen-dev-vincennes-1-1/noise_0db/20261128",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "ambiguous",
+    "candidates": [
+     "way/81614189",
+     "node/2047107634"
+    ]
+   }
+  },
+  {
+   "id": "gen-dev-vincennes-1-1/noise_0db/20261129",
+   "simulated": "question",
+   "real": "false_placement",
+   "realGrade": "false_placement",
+   "simulatedOutcome": {
+    "kind": "ambiguous",
+    "candidates": [
+     "node/2282582663",
+     "node/5596086993",
+     "street/avenue-de-la-porte-de-montreuil"
+    ]
+   }
+  },
+  {
+   "id": "gen-dev-vincennes-2-0/noise_0db/20261128",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "ambiguous",
+    "candidates": [
+     "node/7398571957",
+     "way/182906863",
+     "way/160089221"
+    ]
+   }
+  },
+  {
+   "id": "gen-dev-kyiv-15-0/clean/clean",
+   "simulated": "correct",
+   "real": "question",
+   "realGrade": "question",
+   "simulatedOutcome": {
+    "kind": "resolved",
+    "id": "node/1448786861"
+   }
+  },
+  {
+   "id": "gen-dev-kyiv-15-0/noise_0db/20261128",
+   "simulated": "correct",
+   "real": "question",
+   "realGrade": "question",
+   "simulatedOutcome": {
+    "kind": "resolved",
+    "id": "node/1448786861"
+   }
+  },
+  {
+   "id": "gen-dev-kyiv-15-0/noise_5db/20261129",
+   "simulated": "correct",
+   "real": "question",
+   "realGrade": "question",
+   "simulatedOutcome": {
+    "kind": "resolved",
+    "id": "node/1448786861"
+   }
+  },
+  {
+   "id": "gen-dev-kyiv-15-0/noise_0db/20261129",
+   "simulated": "correct",
+   "real": "question",
+   "realGrade": "question",
+   "simulatedOutcome": {
+    "kind": "resolved",
+    "id": "node/1448786861"
+   }
+  },
+  {
+   "id": "gen-dev-kyiv-22-0/noise_5db/20261129",
+   "simulated": "false_placement",
+   "real": "question",
+   "realGrade": "question",
+   "simulatedOutcome": {
+    "kind": "resolved",
+    "id": "node/14123253111"
+   }
+  },
+  {
+   "id": "gen-dev-izium-30-0/clean/clean",
+   "simulated": "correct",
+   "real": "question",
+   "realGrade": "question",
+   "simulatedOutcome": {
+    "kind": "resolved",
+    "id": "node/868445335"
+   }
+  },
+  {
+   "id": "gen-dev-izium-30-0/noise_5db/20261128",
+   "simulated": "correct",
+   "real": "question",
+   "realGrade": "question",
+   "simulatedOutcome": {
+    "kind": "resolved",
+    "id": "node/868445335"
+   }
+  },
+  {
+   "id": "gen-dev-izium-30-0/noise_0db/20261128",
+   "simulated": "correct",
+   "real": "question",
+   "realGrade": "question",
+   "simulatedOutcome": {
+    "kind": "resolved",
+    "id": "node/868445335"
+   }
+  },
+  {
+   "id": "gen-dev-izium-30-0/noise_5db/20261129",
+   "simulated": "correct",
+   "real": "question",
+   "realGrade": "question",
+   "simulatedOutcome": {
+    "kind": "resolved",
+    "id": "node/868445335"
+   }
+  },
+  {
+   "id": "gen-dev-izium-32-0/clean/clean",
+   "simulated": "correct",
+   "real": "question",
+   "realGrade": "question",
+   "simulatedOutcome": {
+    "kind": "resolved",
+    "id": "way/303604906"
+   }
+  },
+  {
+   "id": "gen-dev-izium-32-0/noise_5db/20261128",
+   "simulated": "correct",
+   "real": "question",
+   "realGrade": "question",
+   "simulatedOutcome": {
+    "kind": "resolved",
+    "id": "way/303604906"
+   }
+  },
+  {
+   "id": "gen-dev-izium-32-0/noise_0db/20261128",
+   "simulated": "correct",
+   "real": "question",
+   "realGrade": "question",
+   "simulatedOutcome": {
+    "kind": "resolved",
+    "id": "way/303604906"
+   }
+  },
+  {
+   "id": "gen-dev-izium-32-0/noise_5db/20261129",
+   "simulated": "correct",
+   "real": "question",
+   "realGrade": "question",
+   "simulatedOutcome": {
+    "kind": "resolved",
+    "id": "way/303604906"
+   }
+  },
+  {
+   "id": "gen-dev-izium-32-0/noise_0db/20261129",
+   "simulated": "correct",
+   "real": "question",
+   "realGrade": "question",
+   "simulatedOutcome": {
+    "kind": "resolved",
+    "id": "way/303604906"
+   }
+  },
+  {
+   "id": "gen-dev-izium-34-0/clean/clean",
+   "simulated": "correct",
+   "real": "question",
+   "realGrade": "question",
+   "simulatedOutcome": {
+    "kind": "resolved",
+    "id": "node/13665630985"
+   }
+  },
+  {
+   "id": "gen-dev-izium-35-0/clean/clean",
+   "simulated": "correct",
+   "real": "question",
+   "realGrade": "unresolved",
+   "simulatedOutcome": {
+    "kind": "resolved",
+    "id": "node/868445230"
+   }
+  },
+  {
+   "id": "gen-dev-izium-38-0/clean/clean",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "ambiguous",
+    "candidates": [
+     "node/12566093477",
+     "node/4897782424"
+    ]
+   }
+  },
+  {
+   "id": "gen-dev-izium-38-0/noise_5db/20261128",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "ambiguous",
+    "candidates": [
+     "node/12566093477",
+     "node/4897782424"
+    ]
+   }
+  },
+  {
+   "id": "gen-dev-izium-38-0/noise_5db/20261129",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "ambiguous",
+    "candidates": [
+     "node/12566093477",
+     "node/4897782424"
+    ]
+   }
+  },
+  {
+   "id": "existing/vincennes-tracks/t5/clean/clean",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "ambiguous",
+    "candidates": [
+     "street/place-de-l-eglise",
+     "street/rue-de-l-eglise"
+    ]
+   }
+  },
+  {
+   "id": "existing/vincennes-tracks/t5/noise_5db/20261128",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "ambiguous",
+    "candidates": [
+     "street/place-de-l-eglise",
+     "street/rue-de-l-eglise"
+    ]
+   }
+  },
+  {
+   "id": "existing/vincennes-tracks/t5/noise_0db/20261128",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "ambiguous",
+    "candidates": [
+     "street/place-de-l-eglise",
+     "street/rue-de-l-eglise"
+    ]
+   }
+  },
+  {
+   "id": "existing/vincennes-tracks/t5/noise_5db/20261129",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "ambiguous",
+    "candidates": [
+     "street/place-de-l-eglise",
+     "street/rue-de-l-eglise"
+    ]
+   }
+  },
+  {
+   "id": "existing/vincennes-tracks/t5/noise_0db/20261129",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "ambiguous",
+    "candidates": [
+     "street/place-de-l-eglise",
+     "street/rue-de-l-eglise"
+    ]
+   }
+  },
+  {
+   "id": "existing/vincennes-tracks/t9/clean/clean",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "ambiguous",
+    "candidates": [
+     "node/2417853128",
+     "way/83816816",
+     "way/147360889"
+    ]
+   }
+  },
+  {
+   "id": "existing/vincennes-tracks/t9/noise_5db/20261128",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "ambiguous",
+    "candidates": [
+     "node/2417853128",
+     "way/83816816",
+     "way/147360889"
+    ]
+   }
+  },
+  {
+   "id": "existing/vincennes-tracks/t9/noise_0db/20261128",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "ambiguous",
+    "candidates": [
+     "node/2417853128",
+     "way/83816816",
+     "way/147360889"
+    ]
+   }
+  },
+  {
+   "id": "existing/vincennes-tracks/t9/noise_5db/20261129",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "ambiguous",
+    "candidates": [
+     "node/2417853128",
+     "way/83816816",
+     "way/147360889"
+    ]
+   }
+  },
+  {
+   "id": "existing/vincennes-tracks/t9/noise_0db/20261129",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "ambiguous",
+    "candidates": [
+     "node/2417853128",
+     "way/83816816",
+     "way/147360889"
+    ]
+   }
+  },
+  {
+   "id": "existing/izium-demo/i7/clean/clean",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "existing/izium-demo/i7/noise_5db/20261129",
+   "simulated": "question",
+   "real": "correct",
+   "realGrade": "correct",
+   "simulatedOutcome": {
+    "kind": "none"
+   }
+  }
+ ]
+}
