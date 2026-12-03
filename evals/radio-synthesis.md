@@ -111,3 +111,25 @@ An untested hypothesis is phase distortion from the idealised 14th-order filter.
 3. For bandpass → Opus, 6 kbps gives 22% WER, 12 kbps 10% and 24 kbps 7%; normalizing the level before 6 kbps does not help (21.8%, 21/28).
 4. Opus 6 kbps alone is 10%, bandpass alone 8%, bandpass + Opus 6 kbps 22%; level and truncation are excluded, the filter + codec coupling cause is not identified, and phase distortion of the 14th-order filter is an untested hypothesis.
 5. The three noise draws at 5 and 0 dB do not differ significantly (p = 1.000); the SNR level dominates.
+
+## Piste d'amélioration des noms propres (non démontrée)
+
+**Protocole.** Quatre variantes de matcher de noms, derrière `NAME_MATCHER` et désactivées par défaut : V0 normalisation seule (casse, accents, apostrophes typographiques, ponctuation, tirets) avec le score actuel comme plancher ; V1 distance d'édition sur le nom normalisé ; V2 clé phonétique par langue ; V3 combinaison V1/V2 avec une règle plus stricte pour les noms courts. La population principale est l'ensemble des exécutions nommées, propre + 5 dB + 0 dB. Le test principal prévu est le McNemar exact apparié par lieu sur les mêmes intentions stockées ; le garde-fou interdit plus de faux placements confiants que le pipeline actuel sur les cas nommés et les 60 négatifs. Les seuils sont réglés sur DEV uniquement. **Aucun TEST bruité n'a été lu.**
+
+**Résultats DEV.** Vrai résolveur (`resolveReport`) exécuté sur les intentions stockées, avec l'état de mission reconstruit ; il reproduit le résultat enregistré sur 356/356 lignes. Les 4 transcriptions vides n'ont pas d'intention et sont comptées à part comme égalités.
+
+| variante | seuil | corrects /356 | faux nommés | faux négatifs /60 | total faux | récupérés | cassés | rappel proches |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| off | — | 165 | 7 | 16 (26,7 %, borne 37,6 %) | 23 | — | — | 59,0 % |
+| V0 | normalisation + score actuel | 165 | 7 | 16 (26,7 %) | 23 | 0 | 0 | 59,0 % |
+| V1 | 0,30 | 191 | 10 | 20 (33,3 %, borne 44,6 %) | 30 | 26 | 0 | 67,3 % |
+| V2 | clé 1 | 198 | 13 | 20 (33,3 %, borne 44,6 %) | 33 | 33 | 0 | 65,9 % |
+| V3 | 0,25 + clé 1 | 200 | 13 | 19 (31,7 %, borne 42,9 %) | 32 | 35 | 0 | 66,3 % |
+
+Les 16 faux négatifs du pipeline actuel sont **tous des variantes d'une lettre d'un nom connu** (Sainte-Bernadetta pour Sainte-Bernadette, Lebour-Araga pour Arago, Університеa pour Університет, etc.). Les négatifs inventés sont non résolus et les négatifs ambigus sont tous des questions. V1, V2 et V3 ajoutent précisément des faux placements sur ce jeu de noms proches : le matcher ne sépare pas une variante d'une lettre d'un vrai nom.
+
+**Compromis.** V1/V2/V3 récupèrent 26/33/35 cas et gagnent 7 à 8 points de rappel sur les noms proches, mais ajoutent 7/10/9 faux placements et dépassent le garde-fou (23). V0 reste dans le garde-fou mais est identique au pipeline. Aucune variante n'est retenue.
+
+**Puissance.** La discordance pipeline→matcher mesurée sur DEV est de 7,2/9,2/9,7 % sur les 360 exécutions nommées. Le plus petit gain détectable à 80 % de puissance est de 9,7/11,0/11,3 points à 60 lieux, 11,1/12,5/12,9 à 46 clips et 11,9/13,4/13,8 à 40 lieux. Les gains observés (7,2/9,2/9,7) sont sous le MDE. Le run TEST bruité n'a pas été lancé.
+
+**Conclusion : non démontré.** Rien n'est adopté, aucun tag de matcher n'est créé, et le TEST bruité n'a jamais été lu.
