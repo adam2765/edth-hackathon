@@ -191,19 +191,38 @@ export function applyClip(pcm: Pcm, gainDb = 12): Pcm {
  * The target is therefore the SNR after the filter, not before it.
  */
 export const NOISE_MIX_GAIN = 0.3;
-export function addFilteredNoiseAtSnr(speech: Pcm, noise: Pcm, snrDb: number, rng: () => number): Pcm {
+export function addFilteredNoiseAtSnr(speech: Pcm, noise: Pcm, snrDb: number, rng: () => number, label = "noise"): Pcm {
   const speechF = bandpassPcm(speech);
   const noiseF = bandpassPcm(noise);
   if (speechF.sampleRate !== noiseF.sampleRate) throw new Error("speech and noise sample rates differ");
   const n = speechF.samples.length;
   if (!n || !noiseF.samples.length) throw new Error("empty speech or noise");
-  const offset = noiseF.samples.length > n ? Math.floor(rng() * (noiseF.samples.length - n)) : 0;
-  const bed = new Float32Array(n);
-  for (let i = 0; i < n; i++) bed[i] = noiseF.samples[(offset + i) % noiseF.samples.length];
+  const maxOffset = Math.max(0, noiseF.samples.length - n);
+  const initial = maxOffset > 0 ? Math.floor(rng() * maxOffset) : 0;
+  const windowAt = (offset: number): Float32Array => {
+    const bed = new Float32Array(n);
+    for (let i = 0; i < n; i++) bed[i] = noiseF.samples[(offset + i) % noiseF.samples.length];
+    return bed;
+  };
+  let bed = windowAt(initial);
+  let noiseLevel = rms(bed);
+  // The same seed can land on a silent stretch of a real recording. Try a fixed set of other
+  // windows; if one has sound, use the first one. A non-silent initial window is never changed.
+  if (!(noiseLevel > 0) && maxOffset > 0) {
+    const samples = 64;
+    for (let k = 1; k <= samples; k++) {
+      const candidate = windowAt(Math.floor((maxOffset * k) / samples));
+      const level = rms(candidate);
+      if (level > 0) {
+        bed = candidate;
+        noiseLevel = level;
+        break;
+      }
+    }
+  }
   const speechLevel = activeRms(speechF.samples, speechF.sampleRate);
-  const noiseLevel = rms(bed);
   if (!(speechLevel > 0)) throw new Error("speech is silent after the filter");
-  if (!(noiseLevel > 0)) throw new Error("noise is silent after the filter");
+  if (!(noiseLevel > 0)) throw new Error(`noise is silent in every sampled window (${n} samples from ${noiseF.samples.length}, ${label})`);
   const gain = speechLevel / 10 ** (snrDb / 20) / noiseLevel;
   const out = new Float32Array(n);
   for (let i = 0; i < n; i++) out[i] = NOISE_MIX_GAIN * (speechF.samples[i] + bed[i] * gain);

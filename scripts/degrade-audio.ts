@@ -135,6 +135,7 @@ function main(): void {
   };
 
   let written = 0;
+  let skipped = 0;
   let totalConditions = 0;
   const manifest: { profile: string; condition: string; scenario: string; step: string; file: string; noise: string | null }[] = [];
   for (const profile of profiles) {
@@ -173,7 +174,13 @@ function main(): void {
           const snr = Number(condition.replace("noise_", "").replace("db", ""));
           noiseFile = pickNoiseFile(noiseFiles, seed, `${condition}/${clip.scenario}/${clip.step}`);
           const rng = rngFrom(degradationSeed(seed, condition, clip.scenario, clip.step, "noise"));
-          processed = addFilteredNoiseAtSnr(speech!, bed(noiseFile), snr, rng);
+          try {
+            processed = addFilteredNoiseAtSnr(speech!, bed(noiseFile), snr, rng, `${condition}/${clip.scenario}/${clip.step} noise=${noiseFile}`);
+          } catch (err) {
+            console.error(`skip ${profile}/${condition}/${clip.scenario}/${clip.step}: ${err instanceof Error ? err.message : err}`);
+            skipped++;
+            continue;
+          }
         } else if (condition === "clip") {
           processed = applyClip(speech!);
         } else if (condition === "dropout") {
@@ -200,7 +207,7 @@ function main(): void {
     mkdirSync(join(outDir, ".."), { recursive: true });
     writeFileSync(join(outDir, "manifest.json"), JSON.stringify(manifest, null, 1) + "\n");
   }
-  console.log(`${dry ? "dry run: " : ""}${list.length} clips x ${profiles.join("+")}, ${totalConditions} conditions, ${written} files written to ${relative(root, outDir)}`);
+  console.log(`${dry ? "dry run: " : ""}${list.length} clips x ${profiles.join("+")}, ${totalConditions} conditions, ${written} files written to ${relative(root, outDir)}${skipped ? `, ${skipped} skipped` : ""}`);
 }
 
 try {

@@ -213,3 +213,25 @@ describe("conditions", () => {
     expect(seedFrom("a", 1)).not.toBe(seedFrom("a", 2));
   });
 });
+
+describe("silent noise windows", () => {
+  it("moves to a deterministic non-silent window", () => {
+    const speechPcm = { sampleRate: RATE, samples: speech(0.5) };
+    const samples = new Float32Array(RATE * 3);
+    samples.set(noise(1.5), RATE);
+    const noisePcm = { sampleRate: RATE, samples };
+    const a = addFilteredNoiseAtSnr(speechPcm, noisePcm, 10, () => 0, "test");
+    const b = addFilteredNoiseAtSnr(speechPcm, noisePcm, 10, () => 0, "test");
+    expect(Array.from(a.samples)).toEqual(Array.from(b.samples));
+    const filtered = bandpassPcm(speechPcm);
+    const residual = new Float32Array(a.samples.length);
+    for (let i = 0; i < residual.length; i++) residual[i] = a.samples[i] - filtered.samples[i] * NOISE_MIX_GAIN;
+    expect(rms(residual)).toBeGreaterThan(0);
+  });
+
+  it("throws a clear error when every window is silent", () => {
+    const speechPcm = { sampleRate: RATE, samples: speech(0.5) };
+    const silent = { sampleRate: RATE, samples: new Float32Array(RATE) };
+    expect(() => addFilteredNoiseAtSnr(speechPcm, silent, 10, () => 0, "test")).toThrow(/noise is silent in every sampled window/);
+  });
+});

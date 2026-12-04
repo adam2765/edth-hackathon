@@ -1,0 +1,1981 @@
+{
+ "files": 493,
+ "before_combined": "41d589da37057807767063fe0d0981d3a007928b4c7078a85e5fe16505df3ba1",
+ "after_combined": "41d589da37057807767063fe0d0981d3a007928b4c7078a85e5fe16505df3ba1",
+ "identical": true,
+ "differences": [],
+ "entries": [
+  {
+   "rel": "analog/bandpass_300_3400/izium-demo/i1.wav",
+   "sha256": "01b325d8a6ae9c9466950d5831b56ddf4a60675f100b19a5b0a3c42ed5149e0f"
+  },
+  {
+   "rel": "analog/bandpass_300_3400/izium-demo/i2.wav",
+   "sha256": "81ea62be1eee48e06d7d6481c5dcd64fba8042ccb1df15004b21e05074030be4"
+  },
+  {
+   "rel": "analog/bandpass_300_3400/izium-demo/i3.wav",
+   "sha256": "bf20ad978e3ad9cb7a531091f690e8be29704144f0dd965d8e12270edf989062"
+  },
+  {
+   "rel": "analog/bandpass_300_3400/izium-demo/i4.wav",
+   "sha256": "86f3718e1e8b55f43eece2d048e7105ac1ccc7d028e74aa2244592346831cdff"
+  },
+  {
+   "rel": "analog/bandpass_300_3400/izium-demo/i5.wav",
+   "sha256": "34e61f99886f3983f267d921312a5e534d86093d2a4078a57a27a045163b44a2"
+  },
+  {
+   "rel": "analog/bandpass_300_3400/izium-demo/i6.wav",
+   "sha256": "312f9a848ec86ff4b6fbbdba523f2013df89e60be0a4c72ab8c2790806643864"
+  },
+  {
+   "rel": "analog/bandpass_300_3400/izium-demo/i7.wav",
+   "sha256": "555577cc7c5792a3f2e21730eb9c7d7bf7de33ed1d40918660d83bbc150f86c7"
+  },
+  {
+   "rel": "analog/bandpass_300_3400/izium-demo/i8.wav",
+   "sha256": "33425aba0185c5f5aba8071dc69269e51e84b895b1946735e8834a21320a9ec4"
+  },
+  {
+   "rel": "analog/bandpass_300_3400/izium-demo/i9.wav",
+   "sha256": "86b2f719bb527398b99b185d34a60d937f42f8e45536f845545ac29c49672c65"
+  },
+  {
+   "rel": "analog/bandpass_300_3400/kyiv-demo/k1.wav",
+   "sha256": "97bbeb0a5c07159d9977a37b217c39ff9a36b77a2089df454e2deab75656dda7"
+  },
+  {
+   "rel": "analog/bandpass_300_3400/kyiv-demo/k2.wav",
+   "sha256": "3edb36ff96967561849504d439f21771717a2bcd38139d6cf8a882bed6f2f9ed"
+  },
+  {
+   "rel": "analog/bandpass_300_3400/kyiv-demo/k3.wav",
+   "sha256": "63d64e484112bbc5997116a3bd6b783d9babce87a1d794abb62059a1f181a413"
+  },
+  {
+   "rel": "analog/bandpass_300_3400/kyiv-demo/k4.wav",
+   "sha256": "68c1049726e6d831bf2e12c2b5525aed5dc1f776c2719535e67bf23e0d3195a7"
+  },
+  {
+   "rel": "analog/bandpass_300_3400/kyiv-demo/k5.wav",
+   "sha256": "5ae05e3750f85dbfdb5ae881b29c4c888e443f37a01efe66cfb4280471bb69eb"
+  },
+  {
+   "rel": "analog/bandpass_300_3400/vincennes-demo/v1.wav",
+   "sha256": "9689487938d08a5fa657b59a48834d8faa176352fa45530840c5113bda5cfea0"
+  },
+  {
+   "rel": "analog/bandpass_300_3400/vincennes-demo/v2.wav",
+   "sha256": "f0cc96fae829d5be918e1662bd0cec7df1ba236cdbef992841b8172b796ffc41"
+  },
+  {
+   "rel": "analog/bandpass_300_3400/vincennes-demo/v3.wav",
+   "sha256": "a3346004bb795da30e80b9756c7a3d79eb037eb29bde830534e89f8b719d0e51"
+  },
+  {
+   "rel": "analog/bandpass_300_3400/vincennes-demo/v4.wav",
+   "sha256": "64b5cd1dc39d352c6dea40f0ba97547883af237ebc568c9d44254c4857ab50c2"
+  },
+  {
+   "rel": "analog/bandpass_300_3400/vincennes-tracks/t1.wav",
+   "sha256": "9689487938d08a5fa657b59a48834d8faa176352fa45530840c5113bda5cfea0"
+  },
+  {
+   "rel": "analog/bandpass_300_3400/vincennes-tracks/t10.wav",
+   "sha256": "2fae7093aa31db150e5a5555224287f93753c6530fc756911697843069a47e2c"
+  },
+  {
+   "rel": "analog/bandpass_300_3400/vincennes-tracks/t11.wav",
+   "sha256": "40db9b92a42d48b3f482bdf865a124cd94aff19752927ba378b405f14b622984"
+  },
+  {
+   "rel": "analog/bandpass_300_3400/vincennes-tracks/t2.wav",
+   "sha256": "904b49927a9f2e0dc0952db839c219d2b7ad139ed4fcf900f17e53767946485c"
+  },
+  {
+   "rel": "analog/bandpass_300_3400/vincennes-tracks/t3.wav",
+   "sha256": "6183cfd3b5a7671ff4e88dcd2ac3b1c643226bf1ccfad2bdf174796e71089140"
+  },
+  {
+   "rel": "analog/bandpass_300_3400/vincennes-tracks/t4.wav",
+   "sha256": "e8d476e9c87acacaa974f24dd73987bdd081d7b689965e1f2cb15cb067d97adb"
+  },
+  {
+   "rel": "analog/bandpass_300_3400/vincennes-tracks/t5.wav",
+   "sha256": "560bcb8f037ae154bc826e053ec50bab55557ce5f244d9f02054b2a725f76d26"
+  },
+  {
+   "rel": "analog/bandpass_300_3400/vincennes-tracks/t6.wav",
+   "sha256": "973cfe55594f4c33e67311aefacdacb4d7bf353b8ca214391633ab75434bf734"
+  },
+  {
+   "rel": "analog/bandpass_300_3400/vincennes-tracks/t7.wav",
+   "sha256": "61592f7a7f5400de13b694b8ce6771ac0c457a290ed2d1a67ff485f366897860"
+  },
+  {
+   "rel": "analog/bandpass_300_3400/vincennes-tracks/t8.wav",
+   "sha256": "0cdaf4a1587e377f0fe93e5593fea6ee4e8daaa6dd1fc3a527c5ab9017b46303"
+  },
+  {
+   "rel": "analog/bandpass_300_3400/vincennes-tracks/t9.wav",
+   "sha256": "1c424bb3b6ad09527c50b64e523b40b68bc0f0f6e51ac088d261a1356fd55dc8"
+  },
+  {
+   "rel": "analog/clean/izium-demo/i1.wav",
+   "sha256": "046bc1aecbcc302516565d5764f4a22034f498d75516f22c5838bad991ebd594"
+  },
+  {
+   "rel": "analog/clean/izium-demo/i2.wav",
+   "sha256": "11047022a7596d16cd228557c1102fbe84286510e6360d0cdebb0acd363e2a56"
+  },
+  {
+   "rel": "analog/clean/izium-demo/i3.wav",
+   "sha256": "ea21b3a4f4f444e00d1397df98ba17828dc351ce42c573618e713facbb1b5f11"
+  },
+  {
+   "rel": "analog/clean/izium-demo/i4.wav",
+   "sha256": "2c7e213c79cf61df872a7169fbfe675bc8fa3743753e8d62b6070be4f9af9826"
+  },
+  {
+   "rel": "analog/clean/izium-demo/i5.wav",
+   "sha256": "ce84011f84cf63e6b5de1bee2f91df1c86e512f9703185e0500f3df0279fa829"
+  },
+  {
+   "rel": "analog/clean/izium-demo/i6.wav",
+   "sha256": "045ce0043d1f8ecf26e7fc2948a26a56a0aaeb4d5a02181121716c5dc6f6dc1f"
+  },
+  {
+   "rel": "analog/clean/izium-demo/i7.wav",
+   "sha256": "7017939c1f2716d5123f2d78516fa023967d2b5b714ece368b188cb277b397b6"
+  },
+  {
+   "rel": "analog/clean/izium-demo/i8.wav",
+   "sha256": "9949050a4be893d57fbb472b2d6f73c28d4dfa29c8de5fd7a904bc2f2d7be0ea"
+  },
+  {
+   "rel": "analog/clean/izium-demo/i9.wav",
+   "sha256": "67654037a5ddccb0f2e8cae79d66d77664a17a3fb95731a0cd33bebe9ca43fb5"
+  },
+  {
+   "rel": "analog/clean/kyiv-demo/k1.wav",
+   "sha256": "130ed1e9de3dc850f6e2a71cc756809a56264fc2efd6ab521249d56698ae4b2f"
+  },
+  {
+   "rel": "analog/clean/kyiv-demo/k2.wav",
+   "sha256": "1d6951075ce712bef5044218453e8334be95a6a63c006cee655d31522cee19bd"
+  },
+  {
+   "rel": "analog/clean/kyiv-demo/k3.wav",
+   "sha256": "7d4fdac19eed029ad130a201ee0b5cee942e39c0e6211225fed30ea09299968e"
+  },
+  {
+   "rel": "analog/clean/kyiv-demo/k4.wav",
+   "sha256": "a65943af8d5daeccca19fa40368c5d45ef8f30bcd0854d9756418ab964b17a93"
+  },
+  {
+   "rel": "analog/clean/kyiv-demo/k5.wav",
+   "sha256": "0780dde5d8dc51e8db558d725e269a9800fd357495b3f625e2d0fa2215558992"
+  },
+  {
+   "rel": "analog/clean/vincennes-demo/v1.wav",
+   "sha256": "6e1b7de376a692ddf927d9b3a6586bdc8cd229ddd911e660373f9e582b13c509"
+  },
+  {
+   "rel": "analog/clean/vincennes-demo/v2.wav",
+   "sha256": "e81ade99fd6ac88ab13f1f27c554aa28dd5506d4b0a70e3bf5709432afa8c7bd"
+  },
+  {
+   "rel": "analog/clean/vincennes-demo/v3.wav",
+   "sha256": "ae6f0eec2f9c95b8caeeef19e44dbdf8aa8ab83fefd4d6b1a7081414e6ce08bf"
+  },
+  {
+   "rel": "analog/clean/vincennes-demo/v4.wav",
+   "sha256": "4a3361b2563447653d1ecc29c80af32cbde619032af939d8083e927ce9e03c2f"
+  },
+  {
+   "rel": "analog/clean/vincennes-tracks/t1.wav",
+   "sha256": "6e1b7de376a692ddf927d9b3a6586bdc8cd229ddd911e660373f9e582b13c509"
+  },
+  {
+   "rel": "analog/clean/vincennes-tracks/t10.wav",
+   "sha256": "ea918756c2069c6bfc8e70b617125479b76ee57213ddc03508dd57e231e28eee"
+  },
+  {
+   "rel": "analog/clean/vincennes-tracks/t11.wav",
+   "sha256": "e1ec5674562557d48694876a6e6cd76889850b5870759eb83844c02ec4664330"
+  },
+  {
+   "rel": "analog/clean/vincennes-tracks/t2.wav",
+   "sha256": "39ec0f973bc9f99507d56fc01941fd6752f53750c6aeb69ec0fdb91862a72e34"
+  },
+  {
+   "rel": "analog/clean/vincennes-tracks/t3.wav",
+   "sha256": "f5cfd98b337860bf17926f02e34e7fad5e6f2a0553aece8e2d2ca95d90246c20"
+  },
+  {
+   "rel": "analog/clean/vincennes-tracks/t4.wav",
+   "sha256": "d55fa5a560a1ebebc42cd62f99c6a196b8ebb4551cbf80d5a2c7c365db698ba4"
+  },
+  {
+   "rel": "analog/clean/vincennes-tracks/t5.wav",
+   "sha256": "c6b50dc7c8707516d6097b7d831078e7240a83584cb28c409ee2d03f08e66a29"
+  },
+  {
+   "rel": "analog/clean/vincennes-tracks/t6.wav",
+   "sha256": "d4a243d20442bcf50f6f6ccf5287bccc6d75bf5c5894c79f4217c4602412f80a"
+  },
+  {
+   "rel": "analog/clean/vincennes-tracks/t7.wav",
+   "sha256": "d2c0bdc8d3f7ca3c101e959082366fde66efd8052c7879236c47ac7b5ba9915a"
+  },
+  {
+   "rel": "analog/clean/vincennes-tracks/t8.wav",
+   "sha256": "144a08abc7b11199752ca15f4b83ea57dd260e4f0145b914516f43f58567f0a2"
+  },
+  {
+   "rel": "analog/clean/vincennes-tracks/t9.wav",
+   "sha256": "f44f74ca6927aa6c48d92785387d551f29b68e7d21a1572e65f71b1aec08784b"
+  },
+  {
+   "rel": "analog/clip/izium-demo/i1.wav",
+   "sha256": "a1c5b1b2a7033e05f72e7fd7da27c3024c5a2a65882aa9babd9c75c11f92fb7f"
+  },
+  {
+   "rel": "analog/clip/izium-demo/i2.wav",
+   "sha256": "467fff4dc320f6e6d4d9121d8738726e012575076e221e68fe342e80660a2746"
+  },
+  {
+   "rel": "analog/clip/izium-demo/i3.wav",
+   "sha256": "844af4489a3e183b82f93afdf7880151e26ad531107fc87e5bbfdd15388a509b"
+  },
+  {
+   "rel": "analog/clip/izium-demo/i4.wav",
+   "sha256": "06c47c57471769ef85d66a3a613624e20fc0f23d65a58d1ea99914577e69c013"
+  },
+  {
+   "rel": "analog/clip/izium-demo/i5.wav",
+   "sha256": "5170649dcbd4c8cf7c2b976d0f65fe36c0fb5a75ae5c21205fd2c6f2fd40bb97"
+  },
+  {
+   "rel": "analog/clip/izium-demo/i6.wav",
+   "sha256": "65121ffc284766d8e75908cd9304e0e310310ad74b0e335a3c40de2e23040df1"
+  },
+  {
+   "rel": "analog/clip/izium-demo/i7.wav",
+   "sha256": "c8c70fb0943846c330301c01f4226d4d5e268fa20d2ff7025c8400ffa0674413"
+  },
+  {
+   "rel": "analog/clip/izium-demo/i8.wav",
+   "sha256": "45934ded2689d318d454c510aa02071b8d9f273a20553598019d7dd1da4ad5d2"
+  },
+  {
+   "rel": "analog/clip/izium-demo/i9.wav",
+   "sha256": "7775231ffea228608854f24f4a91a3a49887f90a561d4107128f837a179c50cc"
+  },
+  {
+   "rel": "analog/clip/kyiv-demo/k1.wav",
+   "sha256": "3f99994d54bb619bc91b7ec890198a88d9ab42db4b51789e3185d0c1770df4f5"
+  },
+  {
+   "rel": "analog/clip/kyiv-demo/k2.wav",
+   "sha256": "bf118edbf0cffffc222d0d71bdd00e290b8be83ac3a41a27486e1b18d30aee59"
+  },
+  {
+   "rel": "analog/clip/kyiv-demo/k3.wav",
+   "sha256": "1737b3d8835e18da601a46e3bbc7aee097d34c3117ea57f6a65346a1ff6c9b60"
+  },
+  {
+   "rel": "analog/clip/kyiv-demo/k4.wav",
+   "sha256": "25223feeeff585d442b642a20ba6a1eb2419011009be7a2187d9ada92933d0cb"
+  },
+  {
+   "rel": "analog/clip/kyiv-demo/k5.wav",
+   "sha256": "701713830bacb61388ecac0aa9529922110bcf4d31cc329cf41babeb7dd99306"
+  },
+  {
+   "rel": "analog/clip/vincennes-demo/v1.wav",
+   "sha256": "0baf8ecf66a5a7fd3685a7a46992c1d6b37e3cd46cecbed3b61dc43b19327bec"
+  },
+  {
+   "rel": "analog/clip/vincennes-demo/v2.wav",
+   "sha256": "b5d9c3365bb26abaacec6e2d250832194c3198a84a2c4e9ccfa2aea9248e50c0"
+  },
+  {
+   "rel": "analog/clip/vincennes-demo/v3.wav",
+   "sha256": "884435b09f2b9be6f1e395a89f8b8cf9923044d9c2700a10e6bec3758970c421"
+  },
+  {
+   "rel": "analog/clip/vincennes-demo/v4.wav",
+   "sha256": "6f0394f1713459bde34448049e24d3f3d124d3a41fa31669ceb8411df6112857"
+  },
+  {
+   "rel": "analog/clip/vincennes-tracks/t1.wav",
+   "sha256": "0baf8ecf66a5a7fd3685a7a46992c1d6b37e3cd46cecbed3b61dc43b19327bec"
+  },
+  {
+   "rel": "analog/clip/vincennes-tracks/t10.wav",
+   "sha256": "a5ec3b9482ed8a6a1bc756ebc121e4ee5fd85039c825e7116d0fd98ffe1286b2"
+  },
+  {
+   "rel": "analog/clip/vincennes-tracks/t11.wav",
+   "sha256": "850316041d374f727d48df057fc3ddb0c313829e0b734496e93a39935a6c812a"
+  },
+  {
+   "rel": "analog/clip/vincennes-tracks/t2.wav",
+   "sha256": "fc93cfbc36cb6deba43c2a1722d536a0a6fbbf6d30d94e7c9434a583e2b63315"
+  },
+  {
+   "rel": "analog/clip/vincennes-tracks/t3.wav",
+   "sha256": "12d81785b03cb5de59204f18f727e8e559b6cd2efc98dc8821b4a294c60eda9a"
+  },
+  {
+   "rel": "analog/clip/vincennes-tracks/t4.wav",
+   "sha256": "7e19083a68c028283e70aeafbf2c5e6ea71a7d426273ece1a479f50e756c555f"
+  },
+  {
+   "rel": "analog/clip/vincennes-tracks/t5.wav",
+   "sha256": "796f507a3e728d8ab12edcda6f8fc8dc71a26ed8464d372343a333c2eb8bacf0"
+  },
+  {
+   "rel": "analog/clip/vincennes-tracks/t6.wav",
+   "sha256": "47ed6890dc395a9d1841bb6a3e610b06036ae1831c3a32e50224e30519396d3f"
+  },
+  {
+   "rel": "analog/clip/vincennes-tracks/t7.wav",
+   "sha256": "0e2da6b8486b2371df6b043a885831b30ea7e15d573adf90db17d410f9bd6f28"
+  },
+  {
+   "rel": "analog/clip/vincennes-tracks/t8.wav",
+   "sha256": "2bf929cc5ff54809286692a190a1c7182ad8f0c28afd36f69bbdf16c9979a992"
+  },
+  {
+   "rel": "analog/clip/vincennes-tracks/t9.wav",
+   "sha256": "97abc9f73859df3b5d14f118587a35a746f71bdd560c66b1a79a40eeff9890b1"
+  },
+  {
+   "rel": "analog/dropout/izium-demo/i1.wav",
+   "sha256": "0365675b3ae6787b68d0f5c7b04e8d7173184dd7a3546e447cfae170c3fd19f3"
+  },
+  {
+   "rel": "analog/dropout/izium-demo/i2.wav",
+   "sha256": "47c94ce910bbe8a63bd7dcc6296e3a738dcdc7ff6011c90ccb13c14171600505"
+  },
+  {
+   "rel": "analog/dropout/izium-demo/i3.wav",
+   "sha256": "6edede6485cfcd12b780dea9dece95d73639b9d6e750632ec0db65faf4310330"
+  },
+  {
+   "rel": "analog/dropout/izium-demo/i4.wav",
+   "sha256": "abafd3e6219da8f84d336a3961d8996e9b79524743f008d400b41a2a4254e463"
+  },
+  {
+   "rel": "analog/dropout/izium-demo/i5.wav",
+   "sha256": "67606f3f54d6d57ac0741bef37fb9bb425663720796c05306ffdd776c49224d2"
+  },
+  {
+   "rel": "analog/dropout/izium-demo/i6.wav",
+   "sha256": "2b55e8b50e4bca8ef04c6a8cb6c35088b0f5adbd2c1da82825b47949b702e6df"
+  },
+  {
+   "rel": "analog/dropout/izium-demo/i7.wav",
+   "sha256": "648b67bf13bfdf4287388a7ef57f1a3c5c2e0a30f7ef88a6114cbff4332d9c05"
+  },
+  {
+   "rel": "analog/dropout/izium-demo/i8.wav",
+   "sha256": "bc0808fc4223395d2d7ab2646768627d1d57fb927027badbab9ec04edafcd676"
+  },
+  {
+   "rel": "analog/dropout/izium-demo/i9.wav",
+   "sha256": "b78840b721f4e569a70c0519a679281e31f29b44004eb8834857ad9899d56284"
+  },
+  {
+   "rel": "analog/dropout/kyiv-demo/k1.wav",
+   "sha256": "49805e4b2892fa9115a49858066f1b9c58d23d6d83292f230361fa813526c3eb"
+  },
+  {
+   "rel": "analog/dropout/kyiv-demo/k2.wav",
+   "sha256": "aa7a29d2a6eafb61d7a69bd5592522e0713ccbf05fe6b63f7f3c77cc854227df"
+  },
+  {
+   "rel": "analog/dropout/kyiv-demo/k3.wav",
+   "sha256": "717cd74d670759020697dbd2f395af1a0a9e5627f87c0379f89db223e62177e1"
+  },
+  {
+   "rel": "analog/dropout/kyiv-demo/k4.wav",
+   "sha256": "ba5ea6cfa9dbb04c6bbdb919657ab5347db7b5a88549f37ae5daff6358df6264"
+  },
+  {
+   "rel": "analog/dropout/kyiv-demo/k5.wav",
+   "sha256": "f36712ec0fcfc540c5e97341393e5d721cc55cdcb2b1de406c31f4b5d178036c"
+  },
+  {
+   "rel": "analog/dropout/vincennes-demo/v1.wav",
+   "sha256": "0902cc9ffd59e592b3850388f5118476d183d72f3e8c743c01006dd0188e6222"
+  },
+  {
+   "rel": "analog/dropout/vincennes-demo/v2.wav",
+   "sha256": "60c211fc87f299e8f7346dc73f62b4babc29ad7564ebcf9a171dc7a9b092196d"
+  },
+  {
+   "rel": "analog/dropout/vincennes-demo/v3.wav",
+   "sha256": "d4f40ae3f09ff82cd602f58f82e8ff45003a6bc5ea1fa3d7ea73a0f8e180ab51"
+  },
+  {
+   "rel": "analog/dropout/vincennes-demo/v4.wav",
+   "sha256": "929f0680fa6b432a4e70d45d2ce181e27bf2950f9e8a0bdb00f2ce867c1dd9d1"
+  },
+  {
+   "rel": "analog/dropout/vincennes-tracks/t1.wav",
+   "sha256": "52ffdb0b75009ce53b45d3d7e7642292f45fddc841b6e4a6cc8925d3dcf73bf3"
+  },
+  {
+   "rel": "analog/dropout/vincennes-tracks/t10.wav",
+   "sha256": "92cb46b6a6bdb3ea8e37e92760b9f757d25bf3ee53a9d7a8c907500f11b4ca49"
+  },
+  {
+   "rel": "analog/dropout/vincennes-tracks/t11.wav",
+   "sha256": "f6caf5e5b4d56762646fc97a05ff4ef7c785f6c0ac01905fb2dd40d5208b36b3"
+  },
+  {
+   "rel": "analog/dropout/vincennes-tracks/t2.wav",
+   "sha256": "cacc4304f4260f40f41583e3310b60ec87d1c54ec330608cd1494fe73e41d8a7"
+  },
+  {
+   "rel": "analog/dropout/vincennes-tracks/t3.wav",
+   "sha256": "4c476f691daad59b0eb56dbb9712de81cf3ae5b82a8bb725ec1512df90f6e576"
+  },
+  {
+   "rel": "analog/dropout/vincennes-tracks/t4.wav",
+   "sha256": "8de9d4e4eeefa66ab22ceb2a5ca76ae7436084236b3d427bf66db043b12cba74"
+  },
+  {
+   "rel": "analog/dropout/vincennes-tracks/t5.wav",
+   "sha256": "4e52dede0d2779e9957b42fb61b8c54f2774194b4b2da03c9602da3951ba21bf"
+  },
+  {
+   "rel": "analog/dropout/vincennes-tracks/t6.wav",
+   "sha256": "7676a606ff9bac1e0f551f359fdf780dec0c2487d7ac3d02ea1210a20e2a5fa7"
+  },
+  {
+   "rel": "analog/dropout/vincennes-tracks/t7.wav",
+   "sha256": "c5d61b846a2cf41ae1155343de450d62de46b4461ffcdd8bfea451ebf2a6d210"
+  },
+  {
+   "rel": "analog/dropout/vincennes-tracks/t8.wav",
+   "sha256": "c882888dd5e2850ff10b7768bb3bf8e73024a6f4e6e139852bfed04cdc8a0b2f"
+  },
+  {
+   "rel": "analog/dropout/vincennes-tracks/t9.wav",
+   "sha256": "125ae361b71f2662d3af2a1ba391d6f800112703c01604f8f494ded68bee7a19"
+  },
+  {
+   "rel": "analog/noise_0db/izium-demo/i1.wav",
+   "sha256": "ea9c4a5b0277f6cd0f9cafee5173be9ab3e8c536d27f39d1afa2cb3bee787125"
+  },
+  {
+   "rel": "analog/noise_0db/izium-demo/i2.wav",
+   "sha256": "a3b8726abd73f36cdb88c45abe62127a763398a93dae3a5c06994bacfcc96919"
+  },
+  {
+   "rel": "analog/noise_0db/izium-demo/i3.wav",
+   "sha256": "6d98befb7ec88c271191250d811723631b01da8efc21133abd23827291ff8ff3"
+  },
+  {
+   "rel": "analog/noise_0db/izium-demo/i4.wav",
+   "sha256": "02bfa6354eae0d3c29126e8ebe1c5f88d131caff8ada7765458b6334f5f45b5d"
+  },
+  {
+   "rel": "analog/noise_0db/izium-demo/i5.wav",
+   "sha256": "9c3cdc50185f5c7ea7c70295b6e97b2c50967c9ddff73f7d711cac8f8f54ccbc"
+  },
+  {
+   "rel": "analog/noise_0db/izium-demo/i6.wav",
+   "sha256": "933a2a334ed7f48f6f5003accbc3fb952c1698a7a1c448cf8ef3f61b245a8796"
+  },
+  {
+   "rel": "analog/noise_0db/izium-demo/i7.wav",
+   "sha256": "ecbb5c4d93ebb9fe3c4d9e159dda99f6deef022bdca083fd238630ad1c8719e9"
+  },
+  {
+   "rel": "analog/noise_0db/izium-demo/i8.wav",
+   "sha256": "f273a8f523d17c7fe394f063891a02c88f2b992a161cf9064346137c8a194c41"
+  },
+  {
+   "rel": "analog/noise_0db/izium-demo/i9.wav",
+   "sha256": "0f6961c19f1b4d00bf4f2e5a4ae64bda65c56bbcc47c705f9d69c8384d43444e"
+  },
+  {
+   "rel": "analog/noise_0db/kyiv-demo/k1.wav",
+   "sha256": "0b42023f55342eb3ea5a8f01c6721ce19f52b10efeb23320d59f7de137b5eaa7"
+  },
+  {
+   "rel": "analog/noise_0db/kyiv-demo/k2.wav",
+   "sha256": "4b04a6cf2339e3929df57865ab5a1a579ac0fecfaa582b9e66efc041034061d9"
+  },
+  {
+   "rel": "analog/noise_0db/kyiv-demo/k3.wav",
+   "sha256": "a1d6f6e7c2db1b09fa1f382a1821ccbdda1a40249be5fd42242d98aa0e087230"
+  },
+  {
+   "rel": "analog/noise_0db/kyiv-demo/k4.wav",
+   "sha256": "b9a5ceed2487c4240de42353d60cc05b3ccc2c885a3e663d0b5347677d5a3bbe"
+  },
+  {
+   "rel": "analog/noise_0db/kyiv-demo/k5.wav",
+   "sha256": "cf3b140c2a215d5912773300c39ef3f8c7d7c6bdcdcd3ef317465d619178912f"
+  },
+  {
+   "rel": "analog/noise_0db/vincennes-demo/v1.wav",
+   "sha256": "8906d860db8172abca8d6af8d70a5ee9f036193a48bd10cc774bdd2f9aebfc22"
+  },
+  {
+   "rel": "analog/noise_0db/vincennes-demo/v2.wav",
+   "sha256": "9b0e1b9d64dd1e5ba6a9c3c9ecbce1a86b4b4799f52c5c8d57d21a924b29e3e1"
+  },
+  {
+   "rel": "analog/noise_0db/vincennes-demo/v3.wav",
+   "sha256": "759ef6657d7b8251381774e3b694aa6efb028e790d093fe3560f6874f7098283"
+  },
+  {
+   "rel": "analog/noise_0db/vincennes-demo/v4.wav",
+   "sha256": "61889122ef0c75deb310bd439c13a3ebdf87b30a53830694f88eee5c93a17d00"
+  },
+  {
+   "rel": "analog/noise_0db/vincennes-tracks/t1.wav",
+   "sha256": "f7311c005f5523a9196fc54056cf86b4421fa12e470f340b76b29937e39f3b02"
+  },
+  {
+   "rel": "analog/noise_0db/vincennes-tracks/t10.wav",
+   "sha256": "5823b98b8e34d25027f5bcad98e0fbcf1639cfb14e50b5d68b0480e5d67882f9"
+  },
+  {
+   "rel": "analog/noise_0db/vincennes-tracks/t11.wav",
+   "sha256": "c521b138de8612195a20d7c47592956af68b3325ae366f0ab73180cfb23e61b0"
+  },
+  {
+   "rel": "analog/noise_0db/vincennes-tracks/t2.wav",
+   "sha256": "cd9e2396a6fd6d3286db0d7e19befcec7c5c84a1e41c377490ae824f61b721e6"
+  },
+  {
+   "rel": "analog/noise_0db/vincennes-tracks/t3.wav",
+   "sha256": "291a118116cbc1c52d171006230d574e3438029710a43f70170d66cd4aaa06e5"
+  },
+  {
+   "rel": "analog/noise_0db/vincennes-tracks/t4.wav",
+   "sha256": "d162815e4f472d46fa5cac7bf4255d89105ea9a1621b765dc912848b590333e8"
+  },
+  {
+   "rel": "analog/noise_0db/vincennes-tracks/t5.wav",
+   "sha256": "ceb189229ca8f5309f78a2c60af7564568ab6eeaed9f63da118e8ef302c791fa"
+  },
+  {
+   "rel": "analog/noise_0db/vincennes-tracks/t6.wav",
+   "sha256": "021664e14697fdb067b7bd8e796485f11cf1916dcd17cf62393768220197c7a9"
+  },
+  {
+   "rel": "analog/noise_0db/vincennes-tracks/t7.wav",
+   "sha256": "c67044d48f0a098931fc2c302f8aa61e0d801ca27903f71dab1f4d28aa17bbd6"
+  },
+  {
+   "rel": "analog/noise_0db/vincennes-tracks/t8.wav",
+   "sha256": "5048706404af40699177ae1baaeb69e41e234efaa31b7736ebfed1dd7ed7120f"
+  },
+  {
+   "rel": "analog/noise_0db/vincennes-tracks/t9.wav",
+   "sha256": "757362ce0a0dcafd247cc8e5b434d918af785b39cff761d7783c0a8f13584673"
+  },
+  {
+   "rel": "analog/noise_10db/izium-demo/i1.wav",
+   "sha256": "639e52585433b5cb182c51f17d0afb8212c921eb37ac7626fab6c54d61bcae15"
+  },
+  {
+   "rel": "analog/noise_10db/izium-demo/i2.wav",
+   "sha256": "44da57860c2723080c30b4d699344720b5267d155d7b765dd0286236e3f4c91a"
+  },
+  {
+   "rel": "analog/noise_10db/izium-demo/i3.wav",
+   "sha256": "5db4de3a78e072004d11a2775c767c2cd4490bb325d93bb1c8d61f624d50d97d"
+  },
+  {
+   "rel": "analog/noise_10db/izium-demo/i4.wav",
+   "sha256": "a0b00553ca6acfcd74c11c1a28cf98148db139b9d4fada9765cb76ab86d57d52"
+  },
+  {
+   "rel": "analog/noise_10db/izium-demo/i5.wav",
+   "sha256": "d204d2b58e51730ca0ebdcc4d290dbcb00eb1e606bcce3662ba9bca19e0c8007"
+  },
+  {
+   "rel": "analog/noise_10db/izium-demo/i6.wav",
+   "sha256": "a7a439ccda87a7d4f73458d04ccb713c76cd483170ce58bcdeee41b4cfb7b721"
+  },
+  {
+   "rel": "analog/noise_10db/izium-demo/i7.wav",
+   "sha256": "cf36fd435995d4b63c6544c46e4fae49561a7f07e8ee64ea052aaa908c462fc0"
+  },
+  {
+   "rel": "analog/noise_10db/izium-demo/i8.wav",
+   "sha256": "d4d7e8a0b1015126cfd2a11be1665451dce9fe21e1487c263f3fa0402c562b42"
+  },
+  {
+   "rel": "analog/noise_10db/izium-demo/i9.wav",
+   "sha256": "768830df8fded51b8e0ee7b6cf4a73d9c1dcb7706254eaafa0da57b6cfdb4332"
+  },
+  {
+   "rel": "analog/noise_10db/kyiv-demo/k1.wav",
+   "sha256": "19d3712c340287b61bcd1c3bccb2331843422d1a3463a5f466a31f977ddcc5be"
+  },
+  {
+   "rel": "analog/noise_10db/kyiv-demo/k2.wav",
+   "sha256": "2bf866e8d96c38e4cbb7333c7bd1ca41de5872145f1d695e0afddef4591bc0c0"
+  },
+  {
+   "rel": "analog/noise_10db/kyiv-demo/k3.wav",
+   "sha256": "830c5e744df6943de390160d222cef37e47157c2e633fcc2c382d41efd58bb79"
+  },
+  {
+   "rel": "analog/noise_10db/kyiv-demo/k4.wav",
+   "sha256": "688d0726a29dc9c77cbf206ed4581eee62dd94f04de91f2d6c8b61bfbcfe3d72"
+  },
+  {
+   "rel": "analog/noise_10db/kyiv-demo/k5.wav",
+   "sha256": "3266a0d98d408704c0ff8779e06889fc7c168f996a5ad7775b3c74daa6f8a21c"
+  },
+  {
+   "rel": "analog/noise_10db/vincennes-demo/v1.wav",
+   "sha256": "0e2ec91fc91d90a61616864cd6a618292520e631d0894b75de750d21e79bfb8d"
+  },
+  {
+   "rel": "analog/noise_10db/vincennes-demo/v2.wav",
+   "sha256": "d04fd39fd4a5f88383c8c8625106b90a139f4c81fd854851706274cd2efc5687"
+  },
+  {
+   "rel": "analog/noise_10db/vincennes-demo/v3.wav",
+   "sha256": "c51cb9d9b5378487d92e592f4446bd73ba87e20e2e40c82cde68d648914febd1"
+  },
+  {
+   "rel": "analog/noise_10db/vincennes-demo/v4.wav",
+   "sha256": "94d9e647216a83970efc0b20db5730793179b7e2ff45fe7fafc97c76a79da558"
+  },
+  {
+   "rel": "analog/noise_10db/vincennes-tracks/t1.wav",
+   "sha256": "691df00108d8909347ed3391c4e3f687659fe636b04d987ea84fb1c3cff62e03"
+  },
+  {
+   "rel": "analog/noise_10db/vincennes-tracks/t10.wav",
+   "sha256": "da42eb23435dfcd5c21e7431593b0d44618e9e55c4f2d294e46821cf33f4fd87"
+  },
+  {
+   "rel": "analog/noise_10db/vincennes-tracks/t11.wav",
+   "sha256": "d124273efd36e33a2f0b43ba2b5d92e2f74bea1288f8bb3701778c27e610d350"
+  },
+  {
+   "rel": "analog/noise_10db/vincennes-tracks/t2.wav",
+   "sha256": "ded879b8a9c09a792cb5283a12372a888860d3ab11431368cff5a5151caec55f"
+  },
+  {
+   "rel": "analog/noise_10db/vincennes-tracks/t3.wav",
+   "sha256": "12e235008eff1b7a3dc790f29dc379813a79d8b17b1629a551f6392365515d10"
+  },
+  {
+   "rel": "analog/noise_10db/vincennes-tracks/t4.wav",
+   "sha256": "87689c1bf078065c1e1dc1d5ee37b2bf3fd270f5b139c55ebe94e9bd537b6596"
+  },
+  {
+   "rel": "analog/noise_10db/vincennes-tracks/t5.wav",
+   "sha256": "1309b27454a183698604ae53e7ed7001a12f0d129d73f507b919d2b638607bd3"
+  },
+  {
+   "rel": "analog/noise_10db/vincennes-tracks/t6.wav",
+   "sha256": "e60bb9096c34cdf8ee29ddeddbcf3cc959e2f536119347139c79995016c7d53c"
+  },
+  {
+   "rel": "analog/noise_10db/vincennes-tracks/t7.wav",
+   "sha256": "cba9fac5940a2f6b5bb6c59e0c03bb48b62862ff997dc606dae569032138922a"
+  },
+  {
+   "rel": "analog/noise_10db/vincennes-tracks/t8.wav",
+   "sha256": "2cff42c531bc339b35406d8197e861bbf540d3919f89911a6636d73f8e45b95d"
+  },
+  {
+   "rel": "analog/noise_10db/vincennes-tracks/t9.wav",
+   "sha256": "5c0e6c7d58422950f98e3c48d7f4d489a632d6b44fffa0303345a793976c1d90"
+  },
+  {
+   "rel": "analog/noise_20db/izium-demo/i1.wav",
+   "sha256": "66ecd1be28d04a068e0f0835f584332ca61ecda9042a16907073e4e0c44cd925"
+  },
+  {
+   "rel": "analog/noise_20db/izium-demo/i2.wav",
+   "sha256": "a754601d095b2570cc21a76368902b996d4673ca89ff173f40bba11d1b1af69a"
+  },
+  {
+   "rel": "analog/noise_20db/izium-demo/i3.wav",
+   "sha256": "78078ce4740e2970c89f769c7ff857798be3c291f8227c7de60b40a720892b13"
+  },
+  {
+   "rel": "analog/noise_20db/izium-demo/i4.wav",
+   "sha256": "00545b3fd0d6d9422eb00fbb6b9fff736e878b8f8dd58b1af5f43521748c0d34"
+  },
+  {
+   "rel": "analog/noise_20db/izium-demo/i5.wav",
+   "sha256": "88529301902bd8a1c5d22e19630fa00e5d87cb32f93156736f3b0f9b357d59de"
+  },
+  {
+   "rel": "analog/noise_20db/izium-demo/i6.wav",
+   "sha256": "7b59ec1c1b1ca78681229889b890ad0ad207d3eb6dcb47ee2e1500be7c17b8b4"
+  },
+  {
+   "rel": "analog/noise_20db/izium-demo/i7.wav",
+   "sha256": "39990ef350f17c010b935f59cbdebab2f8d2c8a2315bd214f91855d0a357b2cc"
+  },
+  {
+   "rel": "analog/noise_20db/izium-demo/i8.wav",
+   "sha256": "2d69d0a9570bd3bb2b32872dea539501057d05cdb9a36295803d8dc1654b6cd9"
+  },
+  {
+   "rel": "analog/noise_20db/izium-demo/i9.wav",
+   "sha256": "b3a1d1b8c7639f26ac9b23f2806361bcc9406d8353c255f614db8ff7869ebd5c"
+  },
+  {
+   "rel": "analog/noise_20db/kyiv-demo/k1.wav",
+   "sha256": "72430e102a0071bfcd7c25e3a9178a65e771b892bf30b3184212fe8ca8997011"
+  },
+  {
+   "rel": "analog/noise_20db/kyiv-demo/k2.wav",
+   "sha256": "721abf5112efa26aecf4265d6aa49ee3cd36a2dd6b3e8670ba7e2de2477c15ab"
+  },
+  {
+   "rel": "analog/noise_20db/kyiv-demo/k3.wav",
+   "sha256": "0f45a8a1eff73145ae8c48d66c1ad4d809ce427e107a03f0eca7fb494ca477f4"
+  },
+  {
+   "rel": "analog/noise_20db/kyiv-demo/k4.wav",
+   "sha256": "32114a5cb878adbc78670d21b618496d6cc6ade695efe67249eafa461de896c5"
+  },
+  {
+   "rel": "analog/noise_20db/kyiv-demo/k5.wav",
+   "sha256": "cdc8a8d3bbc3d35fe7e7f91e20450c0423337adb0afff559642fb25525c6bb59"
+  },
+  {
+   "rel": "analog/noise_20db/vincennes-demo/v1.wav",
+   "sha256": "9b186fe83fe7d7f7fb45d57864b1590dc0e76cc8723fed13eef243f15e476d80"
+  },
+  {
+   "rel": "analog/noise_20db/vincennes-demo/v2.wav",
+   "sha256": "e5f144dfc02fb71928598609419dd5eec8a5037cc108cbe28f306bd6d489d213"
+  },
+  {
+   "rel": "analog/noise_20db/vincennes-demo/v3.wav",
+   "sha256": "1a4c0ea9a884fb04258c2ccf8240438d720d5e85f14d64c8950a6fcfac5ed46c"
+  },
+  {
+   "rel": "analog/noise_20db/vincennes-demo/v4.wav",
+   "sha256": "8b4dac3de067e01010069be1285ede8a4d19f0469890c04b87d75f08746013d8"
+  },
+  {
+   "rel": "analog/noise_20db/vincennes-tracks/t1.wav",
+   "sha256": "592ea94bf060fae3144035473f404ba42ac153fa4a47bec4bf4e34b05b07e52c"
+  },
+  {
+   "rel": "analog/noise_20db/vincennes-tracks/t10.wav",
+   "sha256": "afc98027f975868b153c9a92bcc11cf5e1657419c8ee638cb72f4265bb0af290"
+  },
+  {
+   "rel": "analog/noise_20db/vincennes-tracks/t11.wav",
+   "sha256": "8d1173f2e50d57d86da1eeb0d3f655e42eb912d8616d9830e6e1cf94498b5f63"
+  },
+  {
+   "rel": "analog/noise_20db/vincennes-tracks/t2.wav",
+   "sha256": "d1e9cf623a38cb52c48243335c03241e36e196c6d36f9f18b00d72a884e8eb9c"
+  },
+  {
+   "rel": "analog/noise_20db/vincennes-tracks/t3.wav",
+   "sha256": "f7d40af5284f3e9485bd22fe6ca3be19f6515a21653aa8c6ab22b75fff87848a"
+  },
+  {
+   "rel": "analog/noise_20db/vincennes-tracks/t4.wav",
+   "sha256": "a74d8a1ed0b52dbf887d6d7dca862195ddd63f2fc22bdd09c0a4a6dab7a51eb8"
+  },
+  {
+   "rel": "analog/noise_20db/vincennes-tracks/t5.wav",
+   "sha256": "b38a2b3aec860f3bf556e39d5ade291fb7427d0a3f9e7df5bb8bf4b1a536ab2c"
+  },
+  {
+   "rel": "analog/noise_20db/vincennes-tracks/t6.wav",
+   "sha256": "50134c1a8fae94051f16cf55fe2118839ae0cb2f667bdca0ab75bf2501dc483f"
+  },
+  {
+   "rel": "analog/noise_20db/vincennes-tracks/t7.wav",
+   "sha256": "c5e243288486fa52e9ce138b6bdd5d7c947337e8eae6564e9bbd5de15ab77b50"
+  },
+  {
+   "rel": "analog/noise_20db/vincennes-tracks/t8.wav",
+   "sha256": "9c07fc9741eae923cbd26b7f2966b9ee3295b4d1f23b112efbf3312d868e428e"
+  },
+  {
+   "rel": "analog/noise_20db/vincennes-tracks/t9.wav",
+   "sha256": "999da6a325852ce46dd3fd71ab6ba7b82e7e8a84ce36959a6e700f16b9649758"
+  },
+  {
+   "rel": "analog/noise_5db/izium-demo/i1.wav",
+   "sha256": "b309c2db8fda9334972c3cc6e5812c1babf724428ef8fd6e129b1ed731b8086b"
+  },
+  {
+   "rel": "analog/noise_5db/izium-demo/i2.wav",
+   "sha256": "4c2c31d593fd7b20755978ea7c067a822c9952fffa5ffbc54ffbed3817770aed"
+  },
+  {
+   "rel": "analog/noise_5db/izium-demo/i3.wav",
+   "sha256": "d9b2fe5ed968c84ae127090e61f447d35ede47ca0beff1e2b9de1712dea0fa7c"
+  },
+  {
+   "rel": "analog/noise_5db/izium-demo/i4.wav",
+   "sha256": "5dbbbf5191f1438fa8abf21cf85c3a305ce07b8f066c9beed4d5923bf65f6f64"
+  },
+  {
+   "rel": "analog/noise_5db/izium-demo/i5.wav",
+   "sha256": "c2cfd5868e2d616ee68596a3c518a67c861cc76fc5dc401209a64b2c70c45bf1"
+  },
+  {
+   "rel": "analog/noise_5db/izium-demo/i6.wav",
+   "sha256": "ebe21158ada04edce5d62c6b440f75c57aaafc827ec995147ea06a088cddb449"
+  },
+  {
+   "rel": "analog/noise_5db/izium-demo/i7.wav",
+   "sha256": "aef5934ba633cb068dce794eafdea08bf60cbece8057dfc6eb803bb7bdef40d8"
+  },
+  {
+   "rel": "analog/noise_5db/izium-demo/i8.wav",
+   "sha256": "e312d05eb2e4a65c6b3ab950b813fcc08a2d72ac1c21272052c9000cc17189d6"
+  },
+  {
+   "rel": "analog/noise_5db/izium-demo/i9.wav",
+   "sha256": "cd7836be0ec790c5555daac2b79098bde12817bcfc77071367402c524c5fd409"
+  },
+  {
+   "rel": "analog/noise_5db/kyiv-demo/k1.wav",
+   "sha256": "057a528b2e32668f182bd220b2c831407e57a20169b3c0fc2bb21a22f654ad2f"
+  },
+  {
+   "rel": "analog/noise_5db/kyiv-demo/k2.wav",
+   "sha256": "9b13e0681c8e2d2940c806f5c34bd99a95827a91726f6e385bc0e2fc4a42c7fd"
+  },
+  {
+   "rel": "analog/noise_5db/kyiv-demo/k3.wav",
+   "sha256": "a6342380e17424885f695914534fd23cc5835a17100a09f3bc90cb2824f750db"
+  },
+  {
+   "rel": "analog/noise_5db/kyiv-demo/k4.wav",
+   "sha256": "3bb6ed15bf7d4a0055867689c98ce092f730928756b1793d9919ed96e15dd1bf"
+  },
+  {
+   "rel": "analog/noise_5db/kyiv-demo/k5.wav",
+   "sha256": "47d9633f7f3a35607be22885570dad631fff8134f531eba1259f812cc53b4442"
+  },
+  {
+   "rel": "analog/noise_5db/vincennes-demo/v1.wav",
+   "sha256": "a87c6760775dcbc84f1e0a9f103f9fca6c7b9bf7c16c45d0f3b3fec0dfb7c078"
+  },
+  {
+   "rel": "analog/noise_5db/vincennes-demo/v2.wav",
+   "sha256": "a892cddf009391535379e9701ea0fd17df425d1471a056c814b22b37aa5f52bd"
+  },
+  {
+   "rel": "analog/noise_5db/vincennes-demo/v3.wav",
+   "sha256": "356d1804a598248e8aac9c523492a7545f82583d27699cfbbb5646fa5f26e6c2"
+  },
+  {
+   "rel": "analog/noise_5db/vincennes-demo/v4.wav",
+   "sha256": "18a2cdcf554ae9ffa970851c4126cc9e6399f8ee64b744fcc76343113c19767d"
+  },
+  {
+   "rel": "analog/noise_5db/vincennes-tracks/t1.wav",
+   "sha256": "719863193d112b1ea129d31a517eb885c40fa000c8f0d5b410e454b87bd2faef"
+  },
+  {
+   "rel": "analog/noise_5db/vincennes-tracks/t10.wav",
+   "sha256": "3fd4b6393ab90cde1c3fb9662cddb030f505a17a3d33156d69a0f78136786f35"
+  },
+  {
+   "rel": "analog/noise_5db/vincennes-tracks/t11.wav",
+   "sha256": "b558bb8abc2197928e0432b73b4fbd8ac83702e9dc41cbc894334c994dc07410"
+  },
+  {
+   "rel": "analog/noise_5db/vincennes-tracks/t2.wav",
+   "sha256": "c7ba8725971ef906c4e173026d39c0e47d24655d14641aa6a5600e8175fe36d9"
+  },
+  {
+   "rel": "analog/noise_5db/vincennes-tracks/t3.wav",
+   "sha256": "6962ba85d1b88e20a032eedb9ee3b708ec36cddf0d48985a4890bdd5bb1219fa"
+  },
+  {
+   "rel": "analog/noise_5db/vincennes-tracks/t4.wav",
+   "sha256": "420b6e0a5f811b81b63def8b23a9007583255205ed5926932eb60a25f877c55a"
+  },
+  {
+   "rel": "analog/noise_5db/vincennes-tracks/t5.wav",
+   "sha256": "21892352ccdd6cb0bc96db96bb01ce44ba2ca14aff3f64650d9749f1ee260190"
+  },
+  {
+   "rel": "analog/noise_5db/vincennes-tracks/t6.wav",
+   "sha256": "e9103732bcd43789f0be459505f1fd9c1838b9b1f088ce907ffbef9ba5877faa"
+  },
+  {
+   "rel": "analog/noise_5db/vincennes-tracks/t7.wav",
+   "sha256": "53806966147abc609a1d895c4100b44693b24a333a8eecf4dd284c29baa9556c"
+  },
+  {
+   "rel": "analog/noise_5db/vincennes-tracks/t8.wav",
+   "sha256": "6990f4cba30b976d27d6de4d8e3179b1061a431b7b39573e6170e9133ac4d64f"
+  },
+  {
+   "rel": "analog/noise_5db/vincennes-tracks/t9.wav",
+   "sha256": "aa1278c4fe2e3489e4b89f656c2d126c33e7bf3019929aab89f7876a2cdbd1fb"
+  },
+  {
+   "rel": "digital/clean/izium-demo/i1.wav",
+   "sha256": "046bc1aecbcc302516565d5764f4a22034f498d75516f22c5838bad991ebd594"
+  },
+  {
+   "rel": "digital/clean/izium-demo/i2.wav",
+   "sha256": "11047022a7596d16cd228557c1102fbe84286510e6360d0cdebb0acd363e2a56"
+  },
+  {
+   "rel": "digital/clean/izium-demo/i3.wav",
+   "sha256": "ea21b3a4f4f444e00d1397df98ba17828dc351ce42c573618e713facbb1b5f11"
+  },
+  {
+   "rel": "digital/clean/izium-demo/i4.wav",
+   "sha256": "2c7e213c79cf61df872a7169fbfe675bc8fa3743753e8d62b6070be4f9af9826"
+  },
+  {
+   "rel": "digital/clean/izium-demo/i5.wav",
+   "sha256": "ce84011f84cf63e6b5de1bee2f91df1c86e512f9703185e0500f3df0279fa829"
+  },
+  {
+   "rel": "digital/clean/izium-demo/i6.wav",
+   "sha256": "045ce0043d1f8ecf26e7fc2948a26a56a0aaeb4d5a02181121716c5dc6f6dc1f"
+  },
+  {
+   "rel": "digital/clean/izium-demo/i7.wav",
+   "sha256": "7017939c1f2716d5123f2d78516fa023967d2b5b714ece368b188cb277b397b6"
+  },
+  {
+   "rel": "digital/clean/izium-demo/i8.wav",
+   "sha256": "9949050a4be893d57fbb472b2d6f73c28d4dfa29c8de5fd7a904bc2f2d7be0ea"
+  },
+  {
+   "rel": "digital/clean/izium-demo/i9.wav",
+   "sha256": "67654037a5ddccb0f2e8cae79d66d77664a17a3fb95731a0cd33bebe9ca43fb5"
+  },
+  {
+   "rel": "digital/clean/kyiv-demo/k1.wav",
+   "sha256": "130ed1e9de3dc850f6e2a71cc756809a56264fc2efd6ab521249d56698ae4b2f"
+  },
+  {
+   "rel": "digital/clean/kyiv-demo/k2.wav",
+   "sha256": "1d6951075ce712bef5044218453e8334be95a6a63c006cee655d31522cee19bd"
+  },
+  {
+   "rel": "digital/clean/kyiv-demo/k3.wav",
+   "sha256": "7d4fdac19eed029ad130a201ee0b5cee942e39c0e6211225fed30ea09299968e"
+  },
+  {
+   "rel": "digital/clean/kyiv-demo/k4.wav",
+   "sha256": "a65943af8d5daeccca19fa40368c5d45ef8f30bcd0854d9756418ab964b17a93"
+  },
+  {
+   "rel": "digital/clean/kyiv-demo/k5.wav",
+   "sha256": "0780dde5d8dc51e8db558d725e269a9800fd357495b3f625e2d0fa2215558992"
+  },
+  {
+   "rel": "digital/clean/vincennes-demo/v1.wav",
+   "sha256": "6e1b7de376a692ddf927d9b3a6586bdc8cd229ddd911e660373f9e582b13c509"
+  },
+  {
+   "rel": "digital/clean/vincennes-demo/v2.wav",
+   "sha256": "e81ade99fd6ac88ab13f1f27c554aa28dd5506d4b0a70e3bf5709432afa8c7bd"
+  },
+  {
+   "rel": "digital/clean/vincennes-demo/v3.wav",
+   "sha256": "ae6f0eec2f9c95b8caeeef19e44dbdf8aa8ab83fefd4d6b1a7081414e6ce08bf"
+  },
+  {
+   "rel": "digital/clean/vincennes-demo/v4.wav",
+   "sha256": "4a3361b2563447653d1ecc29c80af32cbde619032af939d8083e927ce9e03c2f"
+  },
+  {
+   "rel": "digital/clean/vincennes-tracks/t1.wav",
+   "sha256": "6e1b7de376a692ddf927d9b3a6586bdc8cd229ddd911e660373f9e582b13c509"
+  },
+  {
+   "rel": "digital/clean/vincennes-tracks/t10.wav",
+   "sha256": "ea918756c2069c6bfc8e70b617125479b76ee57213ddc03508dd57e231e28eee"
+  },
+  {
+   "rel": "digital/clean/vincennes-tracks/t11.wav",
+   "sha256": "e1ec5674562557d48694876a6e6cd76889850b5870759eb83844c02ec4664330"
+  },
+  {
+   "rel": "digital/clean/vincennes-tracks/t2.wav",
+   "sha256": "39ec0f973bc9f99507d56fc01941fd6752f53750c6aeb69ec0fdb91862a72e34"
+  },
+  {
+   "rel": "digital/clean/vincennes-tracks/t3.wav",
+   "sha256": "f5cfd98b337860bf17926f02e34e7fad5e6f2a0553aece8e2d2ca95d90246c20"
+  },
+  {
+   "rel": "digital/clean/vincennes-tracks/t4.wav",
+   "sha256": "d55fa5a560a1ebebc42cd62f99c6a196b8ebb4551cbf80d5a2c7c365db698ba4"
+  },
+  {
+   "rel": "digital/clean/vincennes-tracks/t5.wav",
+   "sha256": "c6b50dc7c8707516d6097b7d831078e7240a83584cb28c409ee2d03f08e66a29"
+  },
+  {
+   "rel": "digital/clean/vincennes-tracks/t6.wav",
+   "sha256": "d4a243d20442bcf50f6f6ccf5287bccc6d75bf5c5894c79f4217c4602412f80a"
+  },
+  {
+   "rel": "digital/clean/vincennes-tracks/t7.wav",
+   "sha256": "d2c0bdc8d3f7ca3c101e959082366fde66efd8052c7879236c47ac7b5ba9915a"
+  },
+  {
+   "rel": "digital/clean/vincennes-tracks/t8.wav",
+   "sha256": "144a08abc7b11199752ca15f4b83ea57dd260e4f0145b914516f43f58567f0a2"
+  },
+  {
+   "rel": "digital/clean/vincennes-tracks/t9.wav",
+   "sha256": "f44f74ca6927aa6c48d92785387d551f29b68e7d21a1572e65f71b1aec08784b"
+  },
+  {
+   "rel": "digital/opus_6k/izium-demo/i1.wav",
+   "sha256": "551c9212f80aa30e5b82c3d6344a104e1e08242257b5f7f14a256eba346567fd"
+  },
+  {
+   "rel": "digital/opus_6k/izium-demo/i2.wav",
+   "sha256": "818f34cccd55d140568506f986e0209824cf441a4a9f0cedf45f9ff287b9d2fa"
+  },
+  {
+   "rel": "digital/opus_6k/izium-demo/i3.wav",
+   "sha256": "854feebb72ed5032252870f9c3c0fbff4e6410c870e9c62b4f89cbadc01c9267"
+  },
+  {
+   "rel": "digital/opus_6k/izium-demo/i4.wav",
+   "sha256": "86fe3c8b4aea9d1548f6b35c9a5715eb4bea9b8d0e7b9505e7409327ec792f3e"
+  },
+  {
+   "rel": "digital/opus_6k/izium-demo/i5.wav",
+   "sha256": "94c5596cea6104c1036492e4721b1623ef9edb6d3cb0f48904a06867855d6aca"
+  },
+  {
+   "rel": "digital/opus_6k/izium-demo/i6.wav",
+   "sha256": "27505345208d3bca42a22d8183706eba88f0eb48f513afcb4e0a0394506e0cba"
+  },
+  {
+   "rel": "digital/opus_6k/izium-demo/i7.wav",
+   "sha256": "70286724ae3b7e7111776085fd32e95ff415430cabb3121a13f86f15b66de38b"
+  },
+  {
+   "rel": "digital/opus_6k/izium-demo/i8.wav",
+   "sha256": "6433f99eedd36599091855552215399922879cb14d9806af649b00e67c868e9c"
+  },
+  {
+   "rel": "digital/opus_6k/izium-demo/i9.wav",
+   "sha256": "357650822bad07b6d280456d87eecc4f4a38ce67a5b59149b0bdf40aa2dbb0f3"
+  },
+  {
+   "rel": "digital/opus_6k/kyiv-demo/k1.wav",
+   "sha256": "9f095277814e44648fb10573d16a220c51c325ba61c3a52989660097c08fbe3e"
+  },
+  {
+   "rel": "digital/opus_6k/kyiv-demo/k2.wav",
+   "sha256": "dbc9d019ff9c15c224f7b0d0f03e036fb65cc3f9fbc0f8338db942e39566f92e"
+  },
+  {
+   "rel": "digital/opus_6k/kyiv-demo/k3.wav",
+   "sha256": "ce7cb6cab5aa82770981968d9420fef2350f1ce1c5cc9a5d5c76d27f51c30eff"
+  },
+  {
+   "rel": "digital/opus_6k/kyiv-demo/k4.wav",
+   "sha256": "70c9879800f00eab12abd9b772342f1a0e94555874c7ccf9f5bb7dab7584ac13"
+  },
+  {
+   "rel": "digital/opus_6k/kyiv-demo/k5.wav",
+   "sha256": "9a37ed92a2941d368f69394e314b229d7afb65b3324e7ffe8dd449af9749e847"
+  },
+  {
+   "rel": "digital/opus_6k/vincennes-demo/v1.wav",
+   "sha256": "80832a066a8af74b48867ae96e9f0dbed6bec5ed6d58448490d17848a0173eac"
+  },
+  {
+   "rel": "digital/opus_6k/vincennes-demo/v2.wav",
+   "sha256": "4851a31c678307abf5f05252501eacf23c5f1cee8529fd2f44959e5246c9e9c1"
+  },
+  {
+   "rel": "digital/opus_6k/vincennes-demo/v3.wav",
+   "sha256": "c11d450273e93e929f64ec137bcde6dfcb693fa760b32ab2c90f5a9667f8a153"
+  },
+  {
+   "rel": "digital/opus_6k/vincennes-demo/v4.wav",
+   "sha256": "bb7d8ffe57c910640e789750bef5ae6a1c9438164edd7161e87650b76550f3e1"
+  },
+  {
+   "rel": "digital/opus_6k/vincennes-tracks/t1.wav",
+   "sha256": "80832a066a8af74b48867ae96e9f0dbed6bec5ed6d58448490d17848a0173eac"
+  },
+  {
+   "rel": "digital/opus_6k/vincennes-tracks/t10.wav",
+   "sha256": "337ca70727c60b729f31fa50f04b79175659e985eafe0192422a43d1afccfd6f"
+  },
+  {
+   "rel": "digital/opus_6k/vincennes-tracks/t11.wav",
+   "sha256": "f561a14e628a465dcadb08d065b433ead2c6a46c2ffec6cb1321a61cd43f4d97"
+  },
+  {
+   "rel": "digital/opus_6k/vincennes-tracks/t2.wav",
+   "sha256": "fc858db595845ecaa2ccc88d638533de41fc79c0730ce5f62d6ce6bc2f1cbed5"
+  },
+  {
+   "rel": "digital/opus_6k/vincennes-tracks/t3.wav",
+   "sha256": "1e154894ae1d5b9d68dbbeabbb44b84eaf27018874b06862539ad22096f34fa9"
+  },
+  {
+   "rel": "digital/opus_6k/vincennes-tracks/t4.wav",
+   "sha256": "650f0f740d140535c41120bc994c36141771800cff67cf2e442b4776e560fdc5"
+  },
+  {
+   "rel": "digital/opus_6k/vincennes-tracks/t5.wav",
+   "sha256": "70c717740a9f1e396d82f2d184f6961d768cb99b6bc7f2927d0850c4c9b30ec3"
+  },
+  {
+   "rel": "digital/opus_6k/vincennes-tracks/t6.wav",
+   "sha256": "a7059d2f3444b8d36682f2a151f4d05371fea3c3aca25416ce21c4e037445664"
+  },
+  {
+   "rel": "digital/opus_6k/vincennes-tracks/t7.wav",
+   "sha256": "5a212d6cb25fa8e118e4362242344060a26ff4d052c2745ddc2b056c45779904"
+  },
+  {
+   "rel": "digital/opus_6k/vincennes-tracks/t8.wav",
+   "sha256": "23500210d4de3981bd35ac30089208b26139c8e1b3f76a4eaa4c606c6cfbf5dc"
+  },
+  {
+   "rel": "digital/opus_6k/vincennes-tracks/t9.wav",
+   "sha256": "5efd944ba80e569c8e3ff4a5b6ebf224d59516050e5025e1c88488eb9560bf1a"
+  },
+  {
+   "rel": "digital/with_opus6k/bandpass_300_3400/izium-demo/i1.wav",
+   "sha256": "5e15d3caf49204b68f002b883bcb7d95049dd1106465e6587e1e6120f28dfe1f"
+  },
+  {
+   "rel": "digital/with_opus6k/bandpass_300_3400/izium-demo/i2.wav",
+   "sha256": "fc4ac3467d34d1a0621d4854a2402fa7eff21de050705bee7ee6a1750ffc7388"
+  },
+  {
+   "rel": "digital/with_opus6k/bandpass_300_3400/izium-demo/i3.wav",
+   "sha256": "6521eb142b3571cd758580098f8b49cab36ec60e8004e066f94b5fd3435df8a2"
+  },
+  {
+   "rel": "digital/with_opus6k/bandpass_300_3400/izium-demo/i4.wav",
+   "sha256": "a37496b80a06052863fd3a4d33b1a84d5559540b239501264adbb528f557468b"
+  },
+  {
+   "rel": "digital/with_opus6k/bandpass_300_3400/izium-demo/i5.wav",
+   "sha256": "30100c55f3cdf0fecbf7a14cc8fb30d94acc1cb48610d2a7d2c6c5b1e5a37d24"
+  },
+  {
+   "rel": "digital/with_opus6k/bandpass_300_3400/izium-demo/i6.wav",
+   "sha256": "8fe120d606a6f96e9013d7a54936181ce61f2735d3369f9a4979716a9b82f8c9"
+  },
+  {
+   "rel": "digital/with_opus6k/bandpass_300_3400/izium-demo/i7.wav",
+   "sha256": "3f1c2bf813e18a07f816e6bbd0e31b956b8e6deb7876c8ad840fc56dcef289fe"
+  },
+  {
+   "rel": "digital/with_opus6k/bandpass_300_3400/izium-demo/i8.wav",
+   "sha256": "d688432848c911b54f359ab3121ca7379b85370de78d682048de9bc065a0f6b6"
+  },
+  {
+   "rel": "digital/with_opus6k/bandpass_300_3400/izium-demo/i9.wav",
+   "sha256": "40424092397aa1c429f37d65513802e722859a0e2dde400912ff728f94ff4c80"
+  },
+  {
+   "rel": "digital/with_opus6k/bandpass_300_3400/kyiv-demo/k1.wav",
+   "sha256": "b3bd9f3de99740c07115e4406c5f6bb52feaadca6ec67de46d080f4234f23c34"
+  },
+  {
+   "rel": "digital/with_opus6k/bandpass_300_3400/kyiv-demo/k2.wav",
+   "sha256": "bcd11df3d18c33c3d68caabd41438c25be376b2cb07f7e2c72c4d6854cc9dac2"
+  },
+  {
+   "rel": "digital/with_opus6k/bandpass_300_3400/kyiv-demo/k3.wav",
+   "sha256": "db58fe88562aeebeafce955a52e1257b7cb5a6c8348def4ff235140474827805"
+  },
+  {
+   "rel": "digital/with_opus6k/bandpass_300_3400/kyiv-demo/k4.wav",
+   "sha256": "5d49e2328f8289cc7020186788b776bc85cb6e328185693d9d7686d9f987f088"
+  },
+  {
+   "rel": "digital/with_opus6k/bandpass_300_3400/kyiv-demo/k5.wav",
+   "sha256": "a58d970b237bbb48cb92fc44ef97557457b48953a148623994b080b67e0e1f08"
+  },
+  {
+   "rel": "digital/with_opus6k/bandpass_300_3400/vincennes-demo/v1.wav",
+   "sha256": "7b46264b35fa3a4de3faa1ad2bb98b0d6c5a280f1651d113c118969d6208ab3c"
+  },
+  {
+   "rel": "digital/with_opus6k/bandpass_300_3400/vincennes-demo/v2.wav",
+   "sha256": "afa8fe3aadea10bc53ad4b453e4c3ed759f354ee2fdd980b3601c2b6f9fe06a2"
+  },
+  {
+   "rel": "digital/with_opus6k/bandpass_300_3400/vincennes-demo/v3.wav",
+   "sha256": "0a99b5ab098a33a3131688e697d13088795350bd87062d419c728d5fe93c41ff"
+  },
+  {
+   "rel": "digital/with_opus6k/bandpass_300_3400/vincennes-demo/v4.wav",
+   "sha256": "83c706e647e9aead11d140dbea00cebbe14712625249822a0f442b44b83fddd2"
+  },
+  {
+   "rel": "digital/with_opus6k/bandpass_300_3400/vincennes-tracks/t1.wav",
+   "sha256": "7b46264b35fa3a4de3faa1ad2bb98b0d6c5a280f1651d113c118969d6208ab3c"
+  },
+  {
+   "rel": "digital/with_opus6k/bandpass_300_3400/vincennes-tracks/t10.wav",
+   "sha256": "9205ade2773c307d2bb29d046d8e17a43fd3d8e5cc2b11b0c235cfd3a57f5853"
+  },
+  {
+   "rel": "digital/with_opus6k/bandpass_300_3400/vincennes-tracks/t11.wav",
+   "sha256": "d7101a6580e8c1751c056118f03328be0f87cafe153f148df8961e244757b09f"
+  },
+  {
+   "rel": "digital/with_opus6k/bandpass_300_3400/vincennes-tracks/t2.wav",
+   "sha256": "4f38524a85c6674f6b30002df4c1327774b17cc9d1b86d60af3bbc308d128e29"
+  },
+  {
+   "rel": "digital/with_opus6k/bandpass_300_3400/vincennes-tracks/t3.wav",
+   "sha256": "489454d346a3752e44264defdeb15e2d2f9a1bf8ce0bf0cb7f84360223e2f542"
+  },
+  {
+   "rel": "digital/with_opus6k/bandpass_300_3400/vincennes-tracks/t4.wav",
+   "sha256": "56bb2f453a98a336cc5641da8e64cba56aaa12328123c86dc9c49934f4199177"
+  },
+  {
+   "rel": "digital/with_opus6k/bandpass_300_3400/vincennes-tracks/t5.wav",
+   "sha256": "00eaf01eddf63e3444ff7df50a081e4130f1ab26c73688a18f47284ed4cbb396"
+  },
+  {
+   "rel": "digital/with_opus6k/bandpass_300_3400/vincennes-tracks/t6.wav",
+   "sha256": "609493e2788ecd82a01edb447093607ba89a7e30f5abbd5f4e1ddc7ca4539f9d"
+  },
+  {
+   "rel": "digital/with_opus6k/bandpass_300_3400/vincennes-tracks/t7.wav",
+   "sha256": "41ae4fc30c8fddddea3b82a4f50c20bf887a7d3b1ff48bc6e3de23efe1925563"
+  },
+  {
+   "rel": "digital/with_opus6k/bandpass_300_3400/vincennes-tracks/t8.wav",
+   "sha256": "b4fcba0695f17da6ffa83c5ae24abc5a1aa38b0a5903c63e157bce29306bac32"
+  },
+  {
+   "rel": "digital/with_opus6k/bandpass_300_3400/vincennes-tracks/t9.wav",
+   "sha256": "692d0f7b8f4e9201e1ea404f7731062357df1d90be01b9abc77eb8b05ac73ae3"
+  },
+  {
+   "rel": "digital/with_opus6k/clip/izium-demo/i1.wav",
+   "sha256": "dd3f075c69f812020fe571f2bb7a77d1f56721af212213ae291a6b94dd47c0a7"
+  },
+  {
+   "rel": "digital/with_opus6k/clip/izium-demo/i2.wav",
+   "sha256": "a6255cab7ceb0674351f272c0c2a6f916f0d72b5b6ed47334d02b466da5cfef8"
+  },
+  {
+   "rel": "digital/with_opus6k/clip/izium-demo/i3.wav",
+   "sha256": "f27d7af2bd4c066e2a5fd2cbd77ba5be910604628279c7f36bc62c15834e2767"
+  },
+  {
+   "rel": "digital/with_opus6k/clip/izium-demo/i4.wav",
+   "sha256": "0d7c1a38b30153060e88ca9320ba15b209e131710fb9c831842281148ef6c6f3"
+  },
+  {
+   "rel": "digital/with_opus6k/clip/izium-demo/i5.wav",
+   "sha256": "bc9b9a53f2f069db82d755ed309f6094f70cf03acb26a85b28efc4d7ca6a0a4f"
+  },
+  {
+   "rel": "digital/with_opus6k/clip/izium-demo/i6.wav",
+   "sha256": "c804d269f6c0e94c1a5381b3e113a1e822e1c63e1a5145e0e4cc00d6a3932c04"
+  },
+  {
+   "rel": "digital/with_opus6k/clip/izium-demo/i7.wav",
+   "sha256": "373f98a8fc8cdbc3237fba147a316342789bd2820d03fa3c8cf36912100aa67f"
+  },
+  {
+   "rel": "digital/with_opus6k/clip/izium-demo/i8.wav",
+   "sha256": "f89d5d4094c9657ffd51c53ece53373bf64eacce31c0dfd22ed4b21e3ddc2e27"
+  },
+  {
+   "rel": "digital/with_opus6k/clip/izium-demo/i9.wav",
+   "sha256": "0a9afc79be0edd8b30dc72e5d2e2d67cc8cb0854c158268eb8847af09ff5ccfd"
+  },
+  {
+   "rel": "digital/with_opus6k/clip/kyiv-demo/k1.wav",
+   "sha256": "e60cd7ad8e9673d9b5ebc23c72b6873be2987bbf61dd89be1543ce674428b17c"
+  },
+  {
+   "rel": "digital/with_opus6k/clip/kyiv-demo/k2.wav",
+   "sha256": "ffb80d45d4dfb9d720d319cd462e170e1fb7a840add407df5608b6b5443173c0"
+  },
+  {
+   "rel": "digital/with_opus6k/clip/kyiv-demo/k3.wav",
+   "sha256": "6528c5d7e972ae42f645313bd0bf11bc345f4f1f115f83c54657619a9674e1d3"
+  },
+  {
+   "rel": "digital/with_opus6k/clip/kyiv-demo/k4.wav",
+   "sha256": "e774be4d83ca089291b832b0d3c0cc11a96c73ad0a8c978d738d7d9555cff88a"
+  },
+  {
+   "rel": "digital/with_opus6k/clip/kyiv-demo/k5.wav",
+   "sha256": "091dfffe488f9a40b6a6447c49adb91255743c076655a634dbc306a4aec7a9e0"
+  },
+  {
+   "rel": "digital/with_opus6k/clip/vincennes-demo/v1.wav",
+   "sha256": "d8aca03e5216ae8ba81149cc11b707e0970756d0765a41496999bdcb5e34b7dd"
+  },
+  {
+   "rel": "digital/with_opus6k/clip/vincennes-demo/v2.wav",
+   "sha256": "3c2568bd77d1df8f13dfc68b9dff6d8d2ea44291d6c3c93c0ac47fa9585eec29"
+  },
+  {
+   "rel": "digital/with_opus6k/clip/vincennes-demo/v3.wav",
+   "sha256": "e69bc2f2a7a679fe1d906abc754848dc5682eb2bfc5bd367fce65311d5237895"
+  },
+  {
+   "rel": "digital/with_opus6k/clip/vincennes-demo/v4.wav",
+   "sha256": "9f677c65d5b58f0ed87f8b8a5f61593f4f27e439aa33d3fe40b2181adb7eb450"
+  },
+  {
+   "rel": "digital/with_opus6k/clip/vincennes-tracks/t1.wav",
+   "sha256": "d8aca03e5216ae8ba81149cc11b707e0970756d0765a41496999bdcb5e34b7dd"
+  },
+  {
+   "rel": "digital/with_opus6k/clip/vincennes-tracks/t10.wav",
+   "sha256": "dfaca1206568fefb4c1873d3747ae23a1a5863ca52cc2ec89081164ce1a8cc9e"
+  },
+  {
+   "rel": "digital/with_opus6k/clip/vincennes-tracks/t11.wav",
+   "sha256": "1c70e531f347e3b2c7dcd3cf631a61708485189a92ce468731873190101d9df8"
+  },
+  {
+   "rel": "digital/with_opus6k/clip/vincennes-tracks/t2.wav",
+   "sha256": "b59296bd056cbe33e2dfaa78e94928878a9013d6b8674497355d48642a784bee"
+  },
+  {
+   "rel": "digital/with_opus6k/clip/vincennes-tracks/t3.wav",
+   "sha256": "4c981bdd7a5bd31a81e738d79a4d97f7804aa28e322adc07ec3ad8aaab319179"
+  },
+  {
+   "rel": "digital/with_opus6k/clip/vincennes-tracks/t4.wav",
+   "sha256": "22fea4e781856a03ba5873be235795b406ff3adec02451c81dcfa8d6b6be35f8"
+  },
+  {
+   "rel": "digital/with_opus6k/clip/vincennes-tracks/t5.wav",
+   "sha256": "bddcaa74c8ee90a1dd81ab073b482891b48a2892575901ca1120aeda00e2727e"
+  },
+  {
+   "rel": "digital/with_opus6k/clip/vincennes-tracks/t6.wav",
+   "sha256": "f2f6526bfdc338ca71503539dc73b72338d7611bdbcc36efc3945a7c72c62eb8"
+  },
+  {
+   "rel": "digital/with_opus6k/clip/vincennes-tracks/t7.wav",
+   "sha256": "93395900d1029b1c8300c4f3edf8d18f0610fe762e52430a03cde7b605d588ba"
+  },
+  {
+   "rel": "digital/with_opus6k/clip/vincennes-tracks/t8.wav",
+   "sha256": "5458d0fc2f12edcfb67c7f60b60bcf4b859813e67aa9c90c43946e9589d29bd3"
+  },
+  {
+   "rel": "digital/with_opus6k/clip/vincennes-tracks/t9.wav",
+   "sha256": "487cc52f88eb2228fe44cdca3cb5f3bfd17fd1d157e1754d67c845b8c98cae2a"
+  },
+  {
+   "rel": "digital/with_opus6k/dropout/izium-demo/i1.wav",
+   "sha256": "e659de38ca027d75775cdb5c7fab1dc7e8251644dc67c5abe267d2d9d0397359"
+  },
+  {
+   "rel": "digital/with_opus6k/dropout/izium-demo/i2.wav",
+   "sha256": "1ce645c37c8c2c7bde62d0656caddf039a6a8d68d46c5a6fa3d34796fd8b3e2a"
+  },
+  {
+   "rel": "digital/with_opus6k/dropout/izium-demo/i3.wav",
+   "sha256": "71471f570431212f522278a74f80688b3a71abc0c5f932f65a5d8e7b61a64157"
+  },
+  {
+   "rel": "digital/with_opus6k/dropout/izium-demo/i4.wav",
+   "sha256": "b0229cf8f33b7d59f9d8b43812e9aa5fc6acb4764867996b8e2e0ca4a08a5b42"
+  },
+  {
+   "rel": "digital/with_opus6k/dropout/izium-demo/i5.wav",
+   "sha256": "637a3d35394d205ce65d318d8eec589e85c668021eb29cb959c2f9abc2b9510b"
+  },
+  {
+   "rel": "digital/with_opus6k/dropout/izium-demo/i6.wav",
+   "sha256": "21e46ff354104964ecbc98d05544bec157f4decfc29d7860202972eac2fbbe6d"
+  },
+  {
+   "rel": "digital/with_opus6k/dropout/izium-demo/i7.wav",
+   "sha256": "341a19635a6bbf158059a18cc8984b59942f57fda89b69df9bddbb941262fa57"
+  },
+  {
+   "rel": "digital/with_opus6k/dropout/izium-demo/i8.wav",
+   "sha256": "cc2d9b14316f32a5e9ee1cba58ce00ee2af4071829676efc7844d73ddd86dbdb"
+  },
+  {
+   "rel": "digital/with_opus6k/dropout/izium-demo/i9.wav",
+   "sha256": "b9578ea78ba2a199bb2efd8d2390926a513bd2f21ae6013237d57227e7edc5a7"
+  },
+  {
+   "rel": "digital/with_opus6k/dropout/kyiv-demo/k1.wav",
+   "sha256": "caca07865f0ebb58158a664435ad58935d2c895684a8067154f2f4fbb69399f5"
+  },
+  {
+   "rel": "digital/with_opus6k/dropout/kyiv-demo/k2.wav",
+   "sha256": "264e8bb06c10729480391a14e044eeffd86c99dcb9d53aee700ad2864ccec809"
+  },
+  {
+   "rel": "digital/with_opus6k/dropout/kyiv-demo/k3.wav",
+   "sha256": "df88fd5cd78c0f842fec939e46d391d17c75ebc060309f63930851e0bb900d61"
+  },
+  {
+   "rel": "digital/with_opus6k/dropout/kyiv-demo/k4.wav",
+   "sha256": "26d5ca57bef978c17c63d54fef39676cdf47bda2967bb2d28189ec5a8d04428c"
+  },
+  {
+   "rel": "digital/with_opus6k/dropout/kyiv-demo/k5.wav",
+   "sha256": "086a557650c498133ccceb7ed9e9474babbbb216dc54dca3874a983dcd88780f"
+  },
+  {
+   "rel": "digital/with_opus6k/dropout/vincennes-demo/v1.wav",
+   "sha256": "a0c22a55dc12100f2b263bc70f182afa75e69e1c4f1be9a48cbb8b263456887c"
+  },
+  {
+   "rel": "digital/with_opus6k/dropout/vincennes-demo/v2.wav",
+   "sha256": "c8e5d79950d8256f94691ad4f1674c69e7707ec70e8a8b73756840aa15ccbc48"
+  },
+  {
+   "rel": "digital/with_opus6k/dropout/vincennes-demo/v3.wav",
+   "sha256": "66518f072ddaf37d995c26021ae3ea195daf685d4becd48a2bf80de49ac5124a"
+  },
+  {
+   "rel": "digital/with_opus6k/dropout/vincennes-demo/v4.wav",
+   "sha256": "7f9e53d841307dc59bcae4b6190ec104ff6717d3117f02840ffdf588279584f0"
+  },
+  {
+   "rel": "digital/with_opus6k/dropout/vincennes-tracks/t1.wav",
+   "sha256": "68463d6f248210ff60c01adeb2c510e0387f7b62827bb5e449cd20d13694769d"
+  },
+  {
+   "rel": "digital/with_opus6k/dropout/vincennes-tracks/t10.wav",
+   "sha256": "c1b5e2a772f01e74fdc9f0cd8e6f33cbf937686a456e4d6b8379e82105bfec3e"
+  },
+  {
+   "rel": "digital/with_opus6k/dropout/vincennes-tracks/t11.wav",
+   "sha256": "6eaf0eca79c305683eae19992795549d77ed4ad43edfd7e00884e0662bf5e7ee"
+  },
+  {
+   "rel": "digital/with_opus6k/dropout/vincennes-tracks/t2.wav",
+   "sha256": "e8bef2e47b8d3e171c4bab6c2c8b76c5e83799f259e6a6a00cd5a05792817480"
+  },
+  {
+   "rel": "digital/with_opus6k/dropout/vincennes-tracks/t3.wav",
+   "sha256": "8cfebb4f0e6dd0ac4fd5d5652811a11547194860d0a04dfd1661dc3dfd71fa20"
+  },
+  {
+   "rel": "digital/with_opus6k/dropout/vincennes-tracks/t4.wav",
+   "sha256": "5f4c5b6d97ee428230747998aab1467f39485fad9ec55eb98d0bd84f1eaeb301"
+  },
+  {
+   "rel": "digital/with_opus6k/dropout/vincennes-tracks/t5.wav",
+   "sha256": "16a7ccd9cbc9b2234a5c7f982368dd8ba48c48e53f689990d51b24a0cbdcc376"
+  },
+  {
+   "rel": "digital/with_opus6k/dropout/vincennes-tracks/t6.wav",
+   "sha256": "2bd8231f9c3812718057f5a66e9ecc0a6cbc9da0e2800c2347900f2649a1ce5f"
+  },
+  {
+   "rel": "digital/with_opus6k/dropout/vincennes-tracks/t7.wav",
+   "sha256": "7e3aaa82d42836fab5d568fc0009c8fe735c6c41d02584996a02ac61c642e536"
+  },
+  {
+   "rel": "digital/with_opus6k/dropout/vincennes-tracks/t8.wav",
+   "sha256": "83c0472c8be097744300a7bbe831f0a1f41fe32ff5efb75654288447b5228d9c"
+  },
+  {
+   "rel": "digital/with_opus6k/dropout/vincennes-tracks/t9.wav",
+   "sha256": "03aecb3ff58485db9449d0ff086ced4869603d0dd36d392579bed40c9a254359"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_0db/izium-demo/i1.wav",
+   "sha256": "ab2c6692b1761986195ef84fb75c7dc26704a6d923b472ec298c09e0a8ead979"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_0db/izium-demo/i2.wav",
+   "sha256": "2fc880f02ee83697e98ad9ac3fd8ed6fa4feb5550bbf1a5544ecee2d3a897fad"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_0db/izium-demo/i3.wav",
+   "sha256": "794c6de581888e4dcba66bd3db917107948ce0391004f4ebfbf91e8274e62333"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_0db/izium-demo/i4.wav",
+   "sha256": "0ab1ffe42ab71da78685b96f7eedd1f1ae33977bcb606065899f064c89756e87"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_0db/izium-demo/i5.wav",
+   "sha256": "cbc8ca62f933b213b25645a265b7b2fec66c65531ba37db30a31197dc035d593"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_0db/izium-demo/i6.wav",
+   "sha256": "69152e197714538c6a04d1f6ad97894fc7609c8731f373cdf82fb1674db0900c"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_0db/izium-demo/i7.wav",
+   "sha256": "874c2fe0cb28ec88821798c109de4abbfceed06713eaf0e1f0d89da7c9fd5f11"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_0db/izium-demo/i8.wav",
+   "sha256": "03c57cdc3cfe0c08af902f783f6f59171e975933936cab97e14f7e25709798f4"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_0db/izium-demo/i9.wav",
+   "sha256": "68e70e77a19a44576929fba8bf014db61de39a93b85d49bc51246e669e6cdd3f"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_0db/kyiv-demo/k1.wav",
+   "sha256": "fa813827f039c18c09122f6e3d45bfb937754fc1be67183793e7ca8a2403b1c8"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_0db/kyiv-demo/k2.wav",
+   "sha256": "f74edbae81218d6815ab712316347504cfde63ed8a07bbcf55d146bab9a176ba"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_0db/kyiv-demo/k3.wav",
+   "sha256": "c3d748eabab108929e9c80c1a0fcad2309c9cc5ade3f6da4e09de917318ffbf8"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_0db/kyiv-demo/k4.wav",
+   "sha256": "82f54b26c50ed4a5ce515246036ea4839abede33fcaeab7fb8f42e522b01e2a9"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_0db/kyiv-demo/k5.wav",
+   "sha256": "51d495027a3769ab5fdb6d51ee922569dd0277b874e0681a274deb4c38e854eb"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_0db/vincennes-demo/v1.wav",
+   "sha256": "cee6dbf9168908a261696a4798606d4ce0787b909ac4ceee98de420b9d81f045"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_0db/vincennes-demo/v2.wav",
+   "sha256": "62856852e3dd47ecb335a4d68eec252f7f2d6b82f9b046dd2d7b7439b36a4fc2"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_0db/vincennes-demo/v3.wav",
+   "sha256": "644e4d8a9fc51a97d863e7191e92c6775e93b6d05e2966e81830d0e82222dc1b"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_0db/vincennes-demo/v4.wav",
+   "sha256": "064fdc2c82d858b29398573c3dbc1757338652eeafe648fa48147ded911b05e6"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_0db/vincennes-tracks/t1.wav",
+   "sha256": "9204a512452659fd11836b0b126407f76d04fc4d15926386aabd1ec29e121c1b"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_0db/vincennes-tracks/t10.wav",
+   "sha256": "53a36811a17f67a8b7e0942bd1893c45751629e6534b2c1704897a7df283bc38"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_0db/vincennes-tracks/t11.wav",
+   "sha256": "d1db761f12f80b053fcb3a567a40569e1da4860884de75bf5cc3ace7ef4a580c"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_0db/vincennes-tracks/t2.wav",
+   "sha256": "4ddee019e4c68cb8f57112ec9131d4e94ae3ed64b520d0922e650423971a0f3e"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_0db/vincennes-tracks/t3.wav",
+   "sha256": "ee73041961d633f0c08985f827e0c13e6903f9303a669fe96336c86cd535a461"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_0db/vincennes-tracks/t4.wav",
+   "sha256": "5c978488a7589d345e6242f58ffda20b7bc2c7130c789bc1754d4ead5002902c"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_0db/vincennes-tracks/t5.wav",
+   "sha256": "5f69d5d88d34cbac46b0d92184130f86d0c062642de066ecaba95099ecad5366"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_0db/vincennes-tracks/t6.wav",
+   "sha256": "a79f45ef5c424522917d82d926215e6c96abafb308e5db26ae4988b17efe1dd3"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_0db/vincennes-tracks/t7.wav",
+   "sha256": "2d7e10602d2ae6a94b62f59fb43d776fb4e0106728510548922aa4616311fc31"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_0db/vincennes-tracks/t8.wav",
+   "sha256": "4c303b7fcad7e779a1f8d9c50c25bda9bc66924353330418051eb857e18f5b2a"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_0db/vincennes-tracks/t9.wav",
+   "sha256": "ca8ab066e326f4e565d20e022ece507797d6e9eabbe1250ee52b34e557494d26"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_10db/izium-demo/i1.wav",
+   "sha256": "b2911a5659ba465aaee0e3ea1ca8ba8d0cea06eff6ad14038f9f3504a7807bdb"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_10db/izium-demo/i2.wav",
+   "sha256": "12a7897d21edca5570afb73e6c8a33006da3511cfb22080071607cfbe5608655"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_10db/izium-demo/i3.wav",
+   "sha256": "338859aba42840dbeae7f7e3c90e6fbee1d6ca3745a5aefb2ae4722a54a91adf"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_10db/izium-demo/i4.wav",
+   "sha256": "2ebe09bc2426dee770de6d6ff4fc7edc8d3707c9fe9bb3c0d3564f49d5a6360f"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_10db/izium-demo/i5.wav",
+   "sha256": "366ef16249a5d1469643d7016508972e38cd6eda9adfccb0414f4ef451ed97b2"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_10db/izium-demo/i6.wav",
+   "sha256": "ba899d01157e9f0f084fa3e71909b903a3c62fdf9298f0fcd8d1956fef0e6fba"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_10db/izium-demo/i7.wav",
+   "sha256": "fd550ca95860615ecdb4b8f8614a32049e89265a7ff65790771b0b80356bd2db"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_10db/izium-demo/i8.wav",
+   "sha256": "8438e3ee8829a00da6075e426fdc64c5f5775e5a12aab252c907712a9c6f2ad2"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_10db/izium-demo/i9.wav",
+   "sha256": "3874521d2ccc6e33f0cb4611bdbb798bdbf7a51df63d00cf68e8be257d2bb364"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_10db/kyiv-demo/k1.wav",
+   "sha256": "ee4ed596d89204ea80fffa918e964191801bb577c980a555681affc66b99b0ac"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_10db/kyiv-demo/k2.wav",
+   "sha256": "86a01dbda5b123d9bf32510919218ca797f0081a44cb8c9a3cc498e6f64641e5"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_10db/kyiv-demo/k3.wav",
+   "sha256": "ff67ffe9706e1ca974effb60ec7b674a9b7ce9d55bba677afa4b7d365e6aa1cf"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_10db/kyiv-demo/k4.wav",
+   "sha256": "9a8700965439becf72ba6db1f1bbb8f07d7bbc9bcb84f2933e874698f2e1d016"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_10db/kyiv-demo/k5.wav",
+   "sha256": "9d1bf50b54c100b58c798bfc0fcc23f61eac215ef03aeaec95a84cc8f98a2988"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_10db/vincennes-demo/v1.wav",
+   "sha256": "33730ae30bfcd7d6c535abc9f18a7eab6887eb56b787f360e41777aa870f95ba"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_10db/vincennes-demo/v2.wav",
+   "sha256": "ca11ca2fd681733c73cc2114fc07235d881013e5a53b61c5a03a953781bb8805"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_10db/vincennes-demo/v3.wav",
+   "sha256": "aae014803d63c9410f2ba0b74f4e7951669c25118a41e7339349f7eea0113fde"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_10db/vincennes-demo/v4.wav",
+   "sha256": "5ab4e0c657446b7aa06110a2af383d9bdb5f7a7ea2caeb792e60eba8110ad0c7"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_10db/vincennes-tracks/t1.wav",
+   "sha256": "c21f93bacf2dbdb47804705e54d3bee5b4b84f4ca29c1e6f643bcdedc7f50a04"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_10db/vincennes-tracks/t10.wav",
+   "sha256": "d9e1990ad665c452c45fb269926243d3211e627219f19197f2b28d6c13cd46c2"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_10db/vincennes-tracks/t11.wav",
+   "sha256": "b07771c75956c3550fb547262f9a78ebb7c192e5ecffd4a0cdc7e4997289aab2"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_10db/vincennes-tracks/t2.wav",
+   "sha256": "080ba0edb3471f9a3f9322b82a287ecd0b1244c44e3d0fb8993d8ba51fe721dd"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_10db/vincennes-tracks/t3.wav",
+   "sha256": "66f935b12884c7d6f2b6c12f450e40c3752c2a6ac4dc9e4145e90b3a4e25f16a"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_10db/vincennes-tracks/t4.wav",
+   "sha256": "e60860a6460b3cef9b72770da62a397048b00bff492fedb509b21a1f87139321"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_10db/vincennes-tracks/t5.wav",
+   "sha256": "69afb7ddd740cca9c625cb498ad91e6e7066b33e27252b6e8cc95c71361b2162"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_10db/vincennes-tracks/t6.wav",
+   "sha256": "296f157ff0952c2a57e22472fc0c62fbc839ee77744cbd376812cd4ca566808a"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_10db/vincennes-tracks/t7.wav",
+   "sha256": "3d49cfb4691e9e6e0246c402913d056a773b6c4286c08204b2cc81224bbeed45"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_10db/vincennes-tracks/t8.wav",
+   "sha256": "12d898af008357de5b614d4faca662377c40801f2ca1bfce54f462a16505e553"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_10db/vincennes-tracks/t9.wav",
+   "sha256": "6ea3a9deaa0c3810bcab1daca3d72c4838af80828a967c03a71d69b5e8f6e744"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_20db/izium-demo/i1.wav",
+   "sha256": "061a068d3168375203d0474bb9f9a4966e9a45b35d59b2222ef558e34b4aff0a"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_20db/izium-demo/i2.wav",
+   "sha256": "0cf13610214349d900c0a1a425b43cb1a68835a7d5d419a912f33c83805b14e7"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_20db/izium-demo/i3.wav",
+   "sha256": "53d8615112f5f2e65fe72fb39425c1540658f232cb7f41d09c1e0deceff4be55"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_20db/izium-demo/i4.wav",
+   "sha256": "8edd8a40033305ef3a3a1b1398bdea7c6f62823b198c00e011bc14c6fdc66bbc"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_20db/izium-demo/i5.wav",
+   "sha256": "079650dcb1459a46262cb55f9cca33850f4da99f2ffd95c798cca185513fd31c"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_20db/izium-demo/i6.wav",
+   "sha256": "408e25938e4d2e7bbc5c0ff8807d23e10da932157338306f8de2ccf73683eea3"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_20db/izium-demo/i7.wav",
+   "sha256": "a91c69cc3f5355dd67174a7835f78edf81d828f6366125524ff02ce6f7dbd0ea"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_20db/izium-demo/i8.wav",
+   "sha256": "38db4122ad3cb29fd34ed7b84dcabdf9cf8f682e8f379493591bf00027d04e23"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_20db/izium-demo/i9.wav",
+   "sha256": "a0c80ebdfc00890d6ebb202cbdc399e7859f68efca42e83a8f6fc72b53cbee1c"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_20db/kyiv-demo/k1.wav",
+   "sha256": "bfd8a5d01b5b3987041af1411d38d64f3e076c54b20c2d0ef0ede77b7f702c43"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_20db/kyiv-demo/k2.wav",
+   "sha256": "1bf06362ce156e55539ba6339307a2d74e7de9cda3bd14d2fa3151add120cb51"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_20db/kyiv-demo/k3.wav",
+   "sha256": "20b080ea776b4f6131136a93595cc90a75f17421fd38d0b5b03f6f00068e3fa4"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_20db/kyiv-demo/k4.wav",
+   "sha256": "73efd152128ade16a917b5220234fc97e3b6f275516737a36f5d5f5cfefb142c"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_20db/kyiv-demo/k5.wav",
+   "sha256": "834e5c2af1b936563289e6460d8d1262816bc2a03583a5553924b206648bf855"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_20db/vincennes-demo/v1.wav",
+   "sha256": "f4e9d3d3d2f2c6ee435777e46d91356ffa9e60b6ebd4eae356437cc3caba62e9"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_20db/vincennes-demo/v2.wav",
+   "sha256": "987b58b5da938d855bfeaa16bf91e38a729b375392282f56d01327594201a331"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_20db/vincennes-demo/v3.wav",
+   "sha256": "f1d6d281754277b632d4ea252cad8228a8f49b50071c75b65f762f968d69322b"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_20db/vincennes-demo/v4.wav",
+   "sha256": "d299e03a78f30ff7f4fe540672bede61f238c54d699371852d74f709ba04b771"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_20db/vincennes-tracks/t1.wav",
+   "sha256": "d34e168073ad0ad2b00db73c9ba33dbd9a6614f8763e79c75f3aafca860e34c2"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_20db/vincennes-tracks/t10.wav",
+   "sha256": "6504df2fae9d67680a815f6a7f6caf7c7d692f4278335f9a173f6359a994879a"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_20db/vincennes-tracks/t11.wav",
+   "sha256": "1b7713f5bdc0f2943d40b7c68679de37f7b3de6994da30cf6909981e2694a564"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_20db/vincennes-tracks/t2.wav",
+   "sha256": "f776dba654de085b83ea07e43b32120e4a97844f08f5da9c2413452a1177ee2b"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_20db/vincennes-tracks/t3.wav",
+   "sha256": "3d3705f0f54c497e6cff54f845960af947a2a933dd9469501f2a4eda6de7eb38"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_20db/vincennes-tracks/t4.wav",
+   "sha256": "b7223f1024f667d3b113d529e6f693515c559dcb88f2bb185e2b65804525abac"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_20db/vincennes-tracks/t5.wav",
+   "sha256": "7e5e912585ebf9e8297f9720518b70c603f6e9bf802f2d0530e479780d8bd014"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_20db/vincennes-tracks/t6.wav",
+   "sha256": "c7bd05f360c2bab4e3624b2014e37bfcfcc94f38c7030609b37af896dcd65bbc"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_20db/vincennes-tracks/t7.wav",
+   "sha256": "0bd177ffd600cf098ce395717d530cb5b2020fd60d6742b31f398e4a41a5904e"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_20db/vincennes-tracks/t8.wav",
+   "sha256": "cb544ee90d49000f2d9e40e567be26ba91b36dc9180f5872d8998ad371603d74"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_20db/vincennes-tracks/t9.wav",
+   "sha256": "6affb966c0b6ec7de5970f55b08279ab8d2b4b676d1931d6719a2834e37326f7"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_5db/izium-demo/i1.wav",
+   "sha256": "71355305786ab343c8bfb26bb109305bba2d86e9deed3c01026d22a88469c44f"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_5db/izium-demo/i2.wav",
+   "sha256": "a48843fd418bc8099dd5ca6cbf75ad4769d56cee7f9274c0647a8a3005ad103c"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_5db/izium-demo/i3.wav",
+   "sha256": "ab2a495c1c02c2f502b417d83f63776b0270d8138c40c768ee7c3c6eb2559a45"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_5db/izium-demo/i4.wav",
+   "sha256": "06f1ec9a4265c21c458720ea5e29696bf20726d6e93dc4088a4adbc91ddc230f"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_5db/izium-demo/i5.wav",
+   "sha256": "14e513814acacb6408aba7b6fc459484bf7fddb67a2abe0248c13a81f00996cc"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_5db/izium-demo/i6.wav",
+   "sha256": "bc888e6d4c7c2f3c14bb926d5d2e5a9e086c72870dd88558f5fbbe287d393ab8"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_5db/izium-demo/i7.wav",
+   "sha256": "f2e165bdf2f6781466d43b5e9f5369062531a98e3fa405c82b4ce6478d65809c"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_5db/izium-demo/i8.wav",
+   "sha256": "193bc6e961e4a23b26a923b08680fe9ed0503d423e8d8211cea25af2d8cf069d"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_5db/izium-demo/i9.wav",
+   "sha256": "f8854dcbaa861ddf1fe1076a230d56b5c9f208154d7216b227a516a89b748ed8"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_5db/kyiv-demo/k1.wav",
+   "sha256": "60f46e5baf3aac253388ebc93d40c6fac75196092cf6bb5c38f6726d2696b67f"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_5db/kyiv-demo/k2.wav",
+   "sha256": "9c3c6b6449569123298db30c81f298b553e2d4f1be0d7d2dd701b494ccf194ec"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_5db/kyiv-demo/k3.wav",
+   "sha256": "2f7be6234d7b838478a595d7cf1725d170705d6dd1fd8473786d5b8c733f66a3"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_5db/kyiv-demo/k4.wav",
+   "sha256": "4711da9c3bcfd0e89665b37d67acfcc21d6b58e581894e7b1f1a57a57cc9d2b3"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_5db/kyiv-demo/k5.wav",
+   "sha256": "36daf9e8849fd4586b8f97f1c854893aa2cf9d7e89036fb5ee2a5f401dc37d13"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_5db/vincennes-demo/v1.wav",
+   "sha256": "219f264089a64bbb7a1012edeeabc0fd01bd273dc6c760df49c41e7fd6be3fb6"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_5db/vincennes-demo/v2.wav",
+   "sha256": "01ce9d7b6800804b4b07b3d8451d8f59e59e2a906b3fa9c2bd0c9396ec4ba9e4"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_5db/vincennes-demo/v3.wav",
+   "sha256": "e5fc76e0e228d0c2a9ac61682bb0d2d3b359f842ddb39e85f8cb605787d06217"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_5db/vincennes-demo/v4.wav",
+   "sha256": "e8d327440bdf11f33436097775fa16483c88afb5e522fcc049ddf4acee903ae5"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_5db/vincennes-tracks/t1.wav",
+   "sha256": "88505cef2313c8d2baeb3ec0b8df0857cf74041b5dbfcab7d6255de94bfa4929"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_5db/vincennes-tracks/t10.wav",
+   "sha256": "1c7bb30e195927b5570debc7174f4a54d958d6c5400817ff05dc1c472390fa7a"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_5db/vincennes-tracks/t11.wav",
+   "sha256": "5b198da55186754cea921c40a08e62a9acc22eb93284d02633ad3af0b7b66ef2"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_5db/vincennes-tracks/t2.wav",
+   "sha256": "2a417ae48230eea09659ecefc961b348bb476456d8afc4f8792e9274d661d37d"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_5db/vincennes-tracks/t3.wav",
+   "sha256": "3312bfa55706e94b9fb9b6b282d77e901fa4942d792d27ef4d17ec6618dd81c2"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_5db/vincennes-tracks/t4.wav",
+   "sha256": "6e418b398a156c33205cb0706e266b3dfc037bc37e51fcde0ca7cfde4b5a3c68"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_5db/vincennes-tracks/t5.wav",
+   "sha256": "71913faa160f44333b59a0f96552ea1fc8f74fa16fec96e84c63d06b65f06c39"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_5db/vincennes-tracks/t6.wav",
+   "sha256": "bd93e6116e1ffb0d7e59ddc52ae27b0750d724a50b9daa64866a96d5b0502c1b"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_5db/vincennes-tracks/t7.wav",
+   "sha256": "2c7b0b849ef3d060a5523833f850ca94a16088dbb2f2c48683497d17f2d9f5f4"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_5db/vincennes-tracks/t8.wav",
+   "sha256": "e34beb62d1332c56400bf20c42122df5ee8ca7b0a5c8601dda1146b991e6ccf3"
+  },
+  {
+   "rel": "digital/with_opus6k/noise_5db/vincennes-tracks/t9.wav",
+   "sha256": "0536e2e8114b57a8ca7bdff7689ab88ca0398503dd7cadf9a66281d72171c520"
+  }
+ ]
+}
