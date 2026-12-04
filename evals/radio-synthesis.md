@@ -126,10 +126,10 @@ An untested hypothesis is phase distortion from the idealised 14th-order filter.
 | V2 | clé 1 | 198 | 13 | 20 (33,3 %, borne 44,6 %) | 33 | 33 | 0 | 65,9 % |
 | V3 | 0,25 + clé 1 | 200 | 13 | 19 (31,7 %, borne 42,9 %) | 32 | 35 | 0 | 66,3 % |
 
-Les 16 faux placements sur négatifs du pipeline actuel sont **tous des variantes d'une lettre d'un nom connu** (Sainte-Bernadetta pour Sainte-Bernadette, Lebour-Araga pour Arago, Університеa pour Університет, etc.). Les négatifs inventés sont non résolus et les négatifs ambigus sont tous des questions. V1, V2 et V3 ajoutent précisément des faux placements sur ce jeu de noms proches : le matcher ne sépare pas une variante d'une lettre d'un vrai nom.
+Les 16 faux placements sur négatifs du pipeline actuel sont **tous des variantes d'une lettre d'un nom connu** (Sainte-Bernadetta pour Sainte-Bernadette, Lebour-Araga pour Arago, Університеa pour Університет, etc.). Les négatifs inventés sont non résolus et les négatifs ambigus sont tous des questions. V1, V2 et V3 ajoutent précisément des faux placements sur ce jeu de noms proches : le matcher ne sépare pas une variante d'une lettre d'un vrai nom. Le compromis est **structurel** : ces 16 noms sont à une lettre près d'un nom connu, et un matcher qui les récupère récupère aussi des faux placements sur les négatifs proches.
 
-**Compromis.** V1/V2/V3 récupèrent 26/33/35 cas et gagnent 7 à 8 points de rappel sur les noms proches, mais ajoutent 7/10/9 faux placements et dépassent le garde-fou (23). V0 reste dans le garde-fou mais est identique au pipeline. Aucune variante n'est retenue.
+**Compromis.** V1/V2/V3 récupèrent 26/33/35 cas et gagnent 7 à 8 points de rappel sur les noms proches, mais ajoutent 7/10/9 faux placements et dépassent le garde-fou (23). V0 reste dans le garde-fou mais est identique au pipeline. Aucune variante n'est retenue. Les seuils ont été choisis sur DEV : le gain DEV est donc **optimiste**, et le TEST bruité n'a pas été lu.
 
 **Puissance.** La discordance pipeline→matcher mesurée sur DEV est de 7,2/9,2/9,7 % sur les 360 exécutions nommées. Le plus petit gain détectable à 80 % de puissance est de 9,7/11,0/11,3 points à 60 lieux, 11,1/12,5/12,9 à 46 clips et 11,9/13,4/13,8 à 40 lieux. Les gains observés (7,2/9,2/9,7) sont sous le MDE. Le run TEST bruité n'a pas été lancé.
 
-**Conclusion : non démontré.** Rien n'est adopté, aucun tag de matcher n'est créé, et le TEST bruité n'a jamais été lu.
+**Conclusion : non démontré.** Cela signifie que le gain observé est **inférieur au MDE** et que le **garde-fou est dépassé**, pas que l'effet est nul. Rien n'est adopté, aucun tag de matcher n'est créé, et le TEST bruité n'a jamais été lu.

@@ -297,3 +297,9 @@ the highest line present at that moment. This table is the reminder, not a decis
 - The 60 DEV negatives, through the real resolver with the current matcher (name cut from the template, minimal position intent, no LLM): close names 20, 16 resolved to a gazetteer place (false matches), 4 unresolved; invented names 20, 0 resolved, 20 unresolved; ambiguous names 20, 0 resolved, 20 ambiguous (the app asks).
 - All 16 baseline false matches are one-letter variants of a known name: Chapelle Sainte-Bernadetta -> Sainte-Bernadette, Jardin Lebour-Araga -> Arago, Університеa -> Університет, Porte de Montempoivra -> Montempoivre, Crèche Miriam Makebo -> Makeba, etc. The invented and ambiguous negatives are safe.
 - This is why V1, V2 and V3 add false matches on the close negatives when they lower the threshold, and why they fail the guardrail. Details: `improve-dev-2026-12-01-20-27-06-negatives-dev.json`.
+
+## 2026-12-04, correction: the first simulation is withdrawn
+
+- The first matcher-level simulation agreed with the recorded pipeline on only 73.1% of the 305 named rows with a name query. It is invalidated. Its numbers are **withdrawn**: V0 -25, V1 +21, V2 +20, V3 +28. They are superseded by the real-resolver table: V0 0, V1 +26, V2 +33, V3 +35.
+- The column is **false placements sur négatifs /60** (false placements on negatives): a place is pinned for a name that does not exist. It is not a missed detection.
+- The synthesis now states that "non démontré" means the observed gain is below the MDE and the guardrail is exceeded, not a zero effect; that the thresholds were chosen on DEV and the DEV gain is therefore optimistic; and that the 16 baseline false placements are all one-letter-close names, a structural trade-off rather than a threshold accident.
