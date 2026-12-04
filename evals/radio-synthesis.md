@@ -66,7 +66,7 @@ not a name match. The seventh is a substitution: `gen-dev-kyiv-17-0` says "Кл�
 The five partial matches are a limit of the **current resolver's name matching**: a name contained in
 a longer gazetteer name can win before the full name, and the qualifier that tells two places apart is
 not required. This is not only a speech-to-text problem, and a fuzzy matcher that lowers the match
-threshold can make it worse (see the DEV negative false-match rate in the improvement journal).
+threshold can make it worse (see the DEV false-placement rate on negatives in the improvement journal).
 
 ## WER by SNR
 
@@ -118,7 +118,7 @@ An untested hypothesis is phase distortion from the idealised 14th-order filter.
 
 **Résultats DEV.** Vrai résolveur (`resolveReport`) exécuté sur les intentions stockées, avec l'état de mission reconstruit ; il reproduit le résultat enregistré sur 356/356 lignes. Les 4 transcriptions vides n'ont pas d'intention et sont comptées à part comme égalités.
 
-| variante | seuil | corrects /356 | faux nommés | faux négatifs /60 | total faux | récupérés | cassés | rappel proches |
+| variante | seuil | corrects /356 | faux nommés | faux placements sur négatifs /60 | total faux | récupérés | cassés | rappel proches |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | off | — | 165 | 7 | 16 (26,7 %, borne 37,6 %) | 23 | — | — | 59,0 % |
 | V0 | normalisation + score actuel | 165 | 7 | 16 (26,7 %) | 23 | 0 | 0 | 59,0 % |
@@ -126,7 +126,7 @@ An untested hypothesis is phase distortion from the idealised 14th-order filter.
 | V2 | clé 1 | 198 | 13 | 20 (33,3 %, borne 44,6 %) | 33 | 33 | 0 | 65,9 % |
 | V3 | 0,25 + clé 1 | 200 | 13 | 19 (31,7 %, borne 42,9 %) | 32 | 35 | 0 | 66,3 % |
 
-Les 16 faux négatifs du pipeline actuel sont **tous des variantes d'une lettre d'un nom connu** (Sainte-Bernadetta pour Sainte-Bernadette, Lebour-Araga pour Arago, Університеa pour Університет, etc.). Les négatifs inventés sont non résolus et les négatifs ambigus sont tous des questions. V1, V2 et V3 ajoutent précisément des faux placements sur ce jeu de noms proches : le matcher ne sépare pas une variante d'une lettre d'un vrai nom.
+Les 16 faux placements sur négatifs du pipeline actuel sont **tous des variantes d'une lettre d'un nom connu** (Sainte-Bernadetta pour Sainte-Bernadette, Lebour-Araga pour Arago, Університеa pour Університет, etc.). Les négatifs inventés sont non résolus et les négatifs ambigus sont tous des questions. V1, V2 et V3 ajoutent précisément des faux placements sur ce jeu de noms proches : le matcher ne sépare pas une variante d'une lettre d'un vrai nom.
 
 **Compromis.** V1/V2/V3 récupèrent 26/33/35 cas et gagnent 7 à 8 points de rappel sur les noms proches, mais ajoutent 7/10/9 faux placements et dépassent le garde-fou (23). V0 reste dans le garde-fou mais est identique au pipeline. Aucune variante n'est retenue.
 

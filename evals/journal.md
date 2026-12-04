@@ -252,11 +252,11 @@ the highest line present at that moment. This table is the reminder, not a decis
 
 - Implemented `lib/geo/nameMatcher.ts`: V0 normalisation-exact, V1 folded edit distance, V2 language-specific phonetic key, V3 combined with a tighter rule for short names. `searchByName` uses `NAME_MATCHER` when set; the default is off, so the app is unchanged. 16 unit tests, including invented and close negatives.
 - Method: matcher-level on the 305 stored DEV intent rows that carry a name query. The resolver name decision is simulated with `GOOD_SCORE=0.7` and `SCORE_MARGIN=0.1`; lastPosition and track state are not replayed, so the numbers are a matcher contrast, not a full resolver replay. 75 of the 380 rows have no extracted intent or no name query and are ties.
-- Baseline off: 117/305 correct, 8 simulated named false placements, 16/60 negative false matches (26.7%, exact 95% upper bound 37.6%), total 24. Close-name recall 109/189 = 57.7%.
-- V0: 92 correct, 14 named false, 0/60 negative false (upper 4.9%), total 14. Recovered 9, broken 34, net -25. Close recall 89/189 = 47.1%.
-- V1, threshold 0.20: 138 correct, 15 named false, 19/60 negative false (31.7%, upper 42.9%), total 34. Recovered 32, broken 11, net +21. Close recall 135/189 = 71.4%.
-- V2, key distance 1: 137 correct, 26 named false, 29/60 negative false (48.3%, upper 59.7%), total 55. Recovered 39, broken 19, net +20. Close recall 123/189 = 65.1%.
-- V3, threshold 0.15 with key distance 1: 145 correct, 26 named false, 21/60 negative false (35.0%, upper 46.4%), total 47. Recovered 45, broken 17, net +28. Close recall 126/189 = 66.7%.
+- Baseline off: 117/305 correct, 8 simulated named false placements, 16/60 false placements on negatives (26.7%, exact 95% upper bound 37.6%), total 24. Close-name recall 109/189 = 57.7%.
+- V0: 92 correct, 14 named false, 0/60 false placements on negatives (upper 4.9%), total 14. Recovered 9, broken 34, net -25. Close recall 89/189 = 47.1%.
+- V1, threshold 0.20: 138 correct, 15 named false, 19/60 false placements on negatives (31.7%, upper 42.9%), total 34. Recovered 32, broken 11, net +21. Close recall 135/189 = 71.4%.
+- V2, key distance 1: 137 correct, 26 named false, 29/60 false placements on negatives (48.3%, upper 59.7%), total 55. Recovered 39, broken 19, net +20. Close recall 123/189 = 65.1%.
+- V3, threshold 0.15 with key distance 1: 145 correct, 26 named false, 21/60 false placements on negatives (35.0%, upper 46.4%), total 47. Recovered 45, broken 17, net +28. Close recall 126/189 = 66.7%.
 - Choice rule: only V0 stays within the baseline false total (14 <= 24), but V0 is worse than the current pipeline (92 < 117). V1, V2 and V3 improve the correct count and the close-name recall but exceed the guardrail (34, 55 and 47 false placements). **No variant is retained.**
 - Pipeline→matcher discordance over all 380 rows, counting the 75 skipped rows as ties: V0/V1 43/380 = 11.3%, V2 58/380 = 15.3%, V3 62/380 = 16.3%. On the 305 matcher-evaluable rows: 14.1%, 19.0% and 20.3%. The net gains are +5.5, +5.3 and +7.4 points over 380 rows.
 - No STT or LLM call. Files: improve-dev-2026-12-01-20-27-06-matcher.json, lib/geo/nameMatcher.ts, tests/nameMatcher.test.ts, scripts/eval-matcher-dev.ts.
@@ -282,9 +282,9 @@ the highest line present at that moment. This table is the reminder, not a decis
 ## 2026-12-03, verification 2: V0 and the real-resolver table
 
 - The old V0 was exact-only. It dropped the current matcher's score, including the Ukrainian case variants and the spelling tolerance, so it broke 34 rows over 14 cases. The 10 distinct examples are in `improve-dev-2026-12-01-20-27-06-v0-broken.json`: i2 (Європейської -> Європейська), i3 (Свято-Вознесенського -> Свято-Вознесенський), i6 (центральній -> Центральна), k1 (Хрещатик, off ambiguous correct, old V0 resolved the wrong feature), vincennes-0-0 and -0-1 (Joffrey -> Joffre), vincennes-2-1 (Giraud -> Giroud), vincennes-10-0 (Pharmacy -> Pharmacie), kyiv-15-0 (partial building name), kyiv-18-0 (госпіталь -> госпіталь СБУ).
-- Fix: `searchByName` now uses the current matcher score as a floor for every feature, and V0 adds the exact normalised match on top. A variant may add a match but never lower a current one. In the real-resolver table V0 is identical to off: 165 correct, 7 named false, 16/60 negative false, total 23, 0 recovered, 0 broken. The 34 broken rows are gone.
+- Fix: `searchByName` now uses the current matcher score as a floor for every feature, and V0 adds the exact normalised match on top. A variant may add a match but never lower a current one. In the real-resolver table V0 is identical to off: 165 correct, 7 named false, 16/60 false placements on negatives, total 23, 0 recovered, 0 broken. The 34 broken rows are gone.
 - Real-resolver table, 356 named rows with an intent (4 empty transcripts have no intent and are ties). The replay agrees with the recorded pipeline on 356/356 rows by category and by status:
-  - off: 165 correct, 7 named false, 16/60 negative false (26.7%, exact 95% upper 37.6%), total 23, close recall 121/205 = 59.0%.
+  - off: 165 correct, 7 named false, 16/60 false placements on negatives (26.7%, exact 95% upper 37.6%), total 23, close recall 121/205 = 59.0%.
   - V0: 165, 7, 16, total 23, recovered 0, broken 0, close 59.0%.
   - V1 threshold 0.30: 191, 10, 20/60 (33.3%, upper 44.6%), total 30, recovered 26, broken 0, close 138/205 = 67.3%.
   - V2 key distance 1: 198, 13, 20/60 (33.3%, upper 44.6%), total 33, recovered 33, broken 0, close 135/205 = 65.9%.
@@ -292,7 +292,7 @@ the highest line present at that moment. This table is the reminder, not a decis
 - Choice rule: V1, V2 and V3 exceed the baseline false total (30, 33, 32 against 23); V0 is eligible but identical to the current pipeline. No variant is retained.
 - Power with the real-resolver discordance over 360 named rows (the 4 empty rows are ties): V1 net +7.2 points, discordance 7.2%, MDE 9.7 at 60 places, 11.1 at 46 clips, 11.9 at 40 places; V2 +9.2, 11.0/12.5/13.4; V3 +9.7, 11.3/12.9/13.8. Every observed gain is below the MDE; (b2) remains not worth the expense. `improve-dev-2026-12-01-20-27-06-matcher-resolver-power.json`.
 
-## 2026-12-03, verification 3: the 16 baseline negative false matches are all close names
+## 2026-12-03, verification 3: the 16 baseline false placements on negatives are all close names
 
 - The 60 DEV negatives, through the real resolver with the current matcher (name cut from the template, minimal position intent, no LLM): close names 20, 16 resolved to a gazetteer place (false matches), 4 unresolved; invented names 20, 0 resolved, 20 unresolved; ambiguous names 20, 0 resolved, 20 ambiguous (the app asks).
 - All 16 baseline false matches are one-letter variants of a known name: Chapelle Sainte-Bernadetta -> Sainte-Bernadette, Jardin Lebour-Araga -> Arago, Університеa -> Університет, Porte de Montempoivra -> Montempoivre, Crèche Miriam Makebo -> Makeba, etc. The invented and ambiguous negatives are safe.
