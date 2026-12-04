@@ -153,7 +153,10 @@ describe("clipping and dropouts", () => {
 
 describe("noise catalogue and choice", () => {
   it("names a source and a licence for each set", () => {
-    expect(NOISE_SETS).toHaveLength(3);
+    expect(NOISE_SETS).toHaveLength(4);
+    const hf = NOISE_SETS.find((set) => set.id === "musan-hf");
+    expect(hf?.source).toBe("https://huggingface.co/datasets/FluidInference/musan");
+    expect(hf?.what).toContain("774");
     for (const set of NOISE_SETS) {
       expect(set.source).toMatch(/^https:\/\//);
       expect(set.licence.length).toBeGreaterThan(3);

@@ -80,12 +80,21 @@ the downloader and this catalogue are committed.
 |---|---|---|---|
 | ESC-50 | 2,000 five-second environmental recordings | https://github.com/karoldvl/ESC-50 | CC BY-NC 3.0 (non-commercial) |
 | DEMAND | 16 kHz environmental scenes | https://zenodo.org/records/1227121 | CC BY-SA 3.0 per the dataset description; Zenodo metadata says CC BY 4.0 |
-| MUSAN noise | The noise subset of MUSAN | https://www.openslr.org/17/ | CC BY 4.0 |
+| MUSAN noise | The full MUSAN noise archive | https://www.openslr.org/17/ | CC BY 4.0 |
+| MUSAN noise (HF subset) | The 774-file noise subset used by the radio reports (free-sound and sound-bible), 584,547,646 bytes | https://huggingface.co/datasets/FluidInference/musan | CC BY 4.0 |
 
 ESC-50 and four DEMAND scenes (STRAFFIC, NPARK, OOFFICE, TMETRO) are the default. The full MUSAN
-archive is about 10.3 GB and needs `--yes`. The copy used on this computer is the 774-file MUSAN
-noise subset (557 MB) from the FluidInference/musan Hugging Face mirror; the full archive was not
-downloaded. Its licence is the one above (CC BY 4.0 overall, mixed by source inside MUSAN).
+archive is about 10.3 GB and needs `--yes`. The reported numbers use the **774-file MUSAN noise
+subset**, not the default ESC-50/DEMAND set, because the default set contains silent windows that
+make `degrade:audio` stop. Download the subset and regenerate the reported chain with:
+
+```bash
+npx tsx scripts/download-noise.ts --sets musan-hf --out .data/noise-musan --yes
+npm run degrade:audio -- --noise .data/noise-musan
+```
+
+`musan-hf` lists the `noise/` folder of the FluidInference/musan mirror, checks that it has 774 WAV
+files, and downloads them under `<out>/musan/noise/...`. The full archive is not needed.
 
 ## Run it
 

@@ -46,7 +46,7 @@ export function isDegradation(value: string): value is Degradation {
 
 /** The noise the benchmark may use. The licences are quoted from each source. */
 export interface NoiseSet {
-  id: "esc50" | "musan" | "demand";
+  id: "esc50" | "musan" | "musan-hf" | "demand";
   name: string;
   what: string;
   source: string;
@@ -75,8 +75,16 @@ export const NOISE_SETS: NoiseSet[] = [
   {
     id: "musan",
     name: "MUSAN noise",
-    what: "The noise subset of MUSAN (free sound, technical and ambient recordings)",
+    what: "The full MUSAN noise archive (free sound, technical and ambient recordings)",
     source: "https://www.openslr.org/17/",
+    licence: "CC BY 4.0",
+    byDefault: false,
+  },
+  {
+    id: "musan-hf",
+    name: "MUSAN noise (HF subset)",
+    what: "The 774-file MUSAN noise subset used by the radio reports (free-sound and sound-bible), 584,547,646 bytes",
+    source: "https://huggingface.co/datasets/FluidInference/musan",
     licence: "CC BY 4.0",
     byDefault: false,
   },

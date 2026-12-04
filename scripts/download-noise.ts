@@ -4,6 +4,7 @@
  *   npx tsx scripts/download-noise.ts                 ESC-50 and four DEMAND scenes
  *   npx tsx scripts/download-noise.ts --list          names, sizes and licences only
  *   npx tsx scripts/download-noise.ts --sets esc50,demand,musan --yes
+ *   npx tsx scripts/download-noise.ts --sets musan-hf --out .data/noise-musan --yes   # 774-file subset used by the reports
  *   npx tsx scripts/download-noise.ts --demand-scenes STRAFFIC,NPARK
  *
  * Nothing downloaded here is committed: .data/ is ignored. MUSAN is 11 GB and is not in the
@@ -85,6 +86,19 @@ function main(): void {
       const archive = join(work, "musan.tar.gz");
       download(MUSAN, archive);
       extract(archive, join(out, "musan"));
+    } else if (set === "musan-hf") {
+      if (!flag("yes")) throw new Error("the MUSAN HF noise subset is about 585 MB; add --yes to download it");
+      const api = "https://huggingface.co/api/datasets/FluidInference/musan/tree/main/noise?recursive=true";
+      const listing = spawnSync("curl", ["-sS", "--fail", api], { encoding: "utf8" });
+      if (listing.error || listing.status !== 0) throw new Error(`could not list the MUSAN HF dataset: ${listing.stderr || listing.error}`);
+      const entries = JSON.parse(listing.stdout) as { path: string; type: string }[];
+      const files = entries.filter((e) => e.type === "file" && /\.wav$/i.test(e.path));
+      if (files.length !== 774) throw new Error(`expected 774 MUSAN noise files, got ${files.length}`);
+      for (const e of files) {
+        const dest = join(out, "musan", e.path);
+        mkdirSync(join(dest, ".."), { recursive: true });
+        download(`https://huggingface.co/datasets/FluidInference/musan/resolve/main/${e.path}`, dest);
+      }
     }
   }
   const count = countAudio(out);
